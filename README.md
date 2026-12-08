@@ -1,35 +1,21 @@
 # OpenWorks
 
-Open source ideas, designs and guides for off-grid communications.
+Open source builds for off-grid communications.
 
-The site is built with [Jekyll](https://jekyllrb.com/) and the [Just the Docs](https://just-the-docs.com/) theme, and published with GitHub Pages.
+**Read the site: <https://tthhaaddddeeuuss.github.io/openworks/>**
 
-## Structure
+## Builds
 
-```
-_config.yml              Site settings (title, colours, navigation, search, footer)
-index.md                 Home page
-docs/
-  getting-started.md
-  builds/                One page per build (index.md is the section page)
-  hardware/
-  software/
-  guides/
-  faq.md
-  contributing.md
-_templates/build-template.md  Copy this to start a new build page (not published)
-assets/images/           Logo, favicon and images
-_sass/custom/custom.scss Custom CSS overrides
-.github/workflows/pages.yml   Builds and deploys the site
-```
+- **[LoRa](https://tthhaaddddeeuuss.github.io/openworks/docs/builds/lora.html)**: one body-worn 868 MHz Meshtastic radio in a rugged aluminium box, paired to an iPhone or iPad through iTAK.
+- **[HaLow](https://tthhaaddddeeuuss.github.io/openworks/docs/builds/halow.html)**: a two-node Wi-Fi HaLow mesh on OpenMANET, built on a Raspberry Pi 4.
+- **[Ridar](https://tthhaaddddeeuuss.github.io/openworks/docs/builds/ridar.html)**: a receive-only box that puts Remote ID drones and ADS-B aircraft on an ATAK map.
+- **[RNode](https://tthhaaddddeeuuss.github.io/openworks/docs/builds/rnode.html)**: Reticulum over a €20 LoRa radio, spanning HaLow, LoRa and the internet.
 
-## Publishing
+All builds are drafts written for builders in France and the EU. Ideas and corrections are welcome: see [Contributing](https://tthhaaddddeeuuss.github.io/openworks/docs/contributing.html).
 
-1. Merge into `main`.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. The site is published at <https://tthhaaddddeeuuss.github.io/openworks/>.
+## Working on the site
 
-## Previewing locally
+The site is built with [Jekyll](https://jekyllrb.com/) and [Just the Docs](https://just-the-docs.com/), and published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`. Pages live in `docs/`, and downloadable files and 3D views in `assets/`.
 
 ```bash
 bundle install

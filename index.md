@@ -2,47 +2,31 @@
 title: Home
 layout: home
 nav_order: 1
-description: "OpenWorks: open source ideas for off-grid communications."
+description: "OpenWorks: open source builds for off-grid communications."
 permalink: /
 ---
 
 # Off-grid comms, built in the open
 {: .fs-9 }
 
-OpenWorks collects open source ideas, designs and how-to guides for communicating when the grid, the cell network and the internet aren't available.
+Open source radios and networks you can build, own and run yourself, for when the grid, the cell network and the internet aren't there.
 {: .fs-6 .fw-300 }
 
-[Get started](docs/getting-started){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[See the builds]({% link docs/builds/index.md %}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [View on GitHub](https://github.com/tthhaaddddeeuuss/openworks){: .btn .fs-5 .mb-4 .mb-md-0 }
 
 ---
 
-## What is OpenWorks?
+## Our four builds
 
-OpenWorks is a place to share and develop practical ideas for **resilient, independent communications**: networks that people can build, own and run themselves with open hardware and open source software.
+- **[LoRa]({% link docs/builds/lora.md %})**: one body-worn 868 MHz Meshtastic radio in a rugged aluminium box, paired to an iPhone or iPad through iTAK.
+- **[HaLow]({% link docs/builds/halow.md %})**: a two-node Wi-Fi HaLow mesh on OpenMANET, built on a Raspberry Pi 4 with an 868 MHz radio and a battery UPS.
+- **[Ridar]({% link docs/builds/ridar.md %})**: a receive-only box that puts Remote ID drones and ADS-B aircraft on an ATAK map, over one USB-C cable to an Android phone.
+- **[RNode]({% link docs/builds/rnode.md %})**: Reticulum over a €20 LoRa radio, an encrypted layer that spans HaLow, LoRa and the internet.
 
-Everything here is open. You can read it, build it, change it and contribute back.
+Each build is written for builders in France and the EU. Supporting notes live under [Hardware]({% link docs/hardware/index.md %}), [Software]({% link docs/software/index.md %}), [Guides]({% link docs/guides/index.md %}) and [Regulations]({% link docs/regulations.md %}).
 
-## Focus areas
-
-| Area | What it covers |
-|:-----|:---------------|
-| [Builds](docs/builds/) | Off-grid comms builds: LoRa, HaLow, RNode and more |
-| [Hardware](docs/hardware/) | Radios, antennas, enclosures and off-grid power |
-| [Software](docs/software/) | Firmware, mesh routing, messaging apps and tools |
-| [Guides](docs/guides/) | Step-by-step builds and deployment notes |
-| [Regulations](docs/regulations/) | Radio rules for builders in France and the EU |
-
-## Principles
-
-- **Off-grid first.** It should work with no internet, no cell service and no mains power.
-- **Open by default.** Open source software, open hardware designs and open documentation.
-- **Built from available parts.** Use affordable, easy-to-find components wherever possible.
-- **Easy to repeat.** Write down enough detail that someone else can build it too.
-
-## Get involved
-
-OpenWorks is just getting started. If you have an idea, a build log or a correction, see [Contributing](docs/contributing) to find out how to add it.
+Everything here is open: read it, build it, change it, and [contribute back]({% link docs/contributing.md %}).
 
 {: .note }
-This site is a work in progress. Pages marked *draft* are early ideas and may change.
+This site is a work in progress. Pages marked *draft* are early plans and may change.
