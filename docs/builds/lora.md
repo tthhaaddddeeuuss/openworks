@@ -10,7 +10,7 @@ nav_order: 1
 Draft
 {: .label .label-yellow }
 
-Four body-worn 868 MHz Meshtastic radios in rugged aluminium boxes, paired to iPhones and iPads through iTAK.
+One body-worn 868 MHz Meshtastic radio in a rugged aluminium box, paired to an iPhone or iPad through iTAK.
 {: .fs-6 .fw-300 }
 
 This EUD (end-user device) build plan (October 2026) is written for builders in France: suppliers, prices and radio rules are French and EU. For linking these radios with a HaLow mesh, see [HaLow ↔ LoRa bridging]({% link docs/builds/halow-bridging.md %}).
@@ -26,7 +26,7 @@ This EUD (end-user device) build plan (October 2026) is written for builders in 
 
 ## Summary
 
-Build four body-worn EUD radios on Meshtastic (EU\_868), each a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €785 in parts for the four radios, plus about €215 of tools and kit, and six weeks of evenings from first order to a field exercise. The 1 W repeater is a separate build.
+Build one body-worn EUD radio on Meshtastic (EU\_868): a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €200 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. The 1 W repeater is a separate build.
 
 The tactical look comes from the enclosure and accessories; the radio layer is open-source LoRa. That trade gives you iOS TAK integration and RAK parts, but not the frequency hopping, VHF/UHF power or low-detectability claims of commercial tactical mesh radios.
 
@@ -104,13 +104,13 @@ This is a summary of published limits, not legal advice; check ARCEP's current S
 
 Each operator's iPhone pairs over Bluetooth with one EUD radio; the radios form a private LoRa mesh. A base radio on a Mac or Pi can later feed the same picture to TAK screens on a LAN.
 
-![System architecture: four EUDs and an optional base station]({{ '/assets/images/lora/architecture.svg' | relative_url }})
+![System architecture: one EUD and an optional base station]({{ '/assets/images/lora/architecture.svg' | relative_url }})
 
 TAK traffic never leaves the phone except through its own radio, because the Meshtastic app's TAK server only accepts connections from the same device.
 
 | Node | Hardware | Meshtastic role | Paired with |
 | --- | --- | --- | --- |
-| EUD × 4 | RAK19007 + RAK4631 + RAK12501 | TAK (TAK\_TRACKER when no phone) | One operator iPhone or iPad |
+| EUD × 1 | RAK19007 + RAK4631 + RAK12501 | TAK (TAK\_TRACKER when no phone) | One operator iPhone or iPad |
 | Base radio (optional) | RAK19007 + RAK4631 on USB | TAK | Mac or Raspberry Pi |
 
 Meshtastic is chosen over MeshCore because it is the only one with a native TAK bridge on iOS; MeshCore can still be flashed to the same RAK hardware later if you change your mind.
@@ -119,7 +119,7 @@ Meshtastic is chosen over MeshCore because it is the only one with a native TAK 
 
 Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK12501 GNSS bundle ($42.99), in the Hammond box with the panel hardware below.
 
-### EUD (per node, build 4)
+### EUD (per node)
 
 | Part | Item | Qty | Notes |
 | --- | --- | --- | --- |
@@ -202,38 +202,38 @@ Buy the box, print the two end plates, fit the connectors to the plates, then sl
 | hammond1455J\_endplate\_B\_bottom\_USB.stl | Bottom | USB-C Ø16.2 (placeholder) | USB |
 | hammond1455J\_endplate\_D\_blank.stl | Spare | Screw holes only | None |
 
-Each STL has a matching STEP file, and endplate.py regenerates them with new hole sizes or positions. These files are not published on this site yet. hammond1455J\_drilling\_template\_1to1.pdf is a 1:1 template for drilling Hammond's aluminium plates instead.
+Each STL has a matching STEP file, and endplate.py regenerates them with new hole sizes or positions. hammond1455J\_drilling\_template\_1to1.pdf is a 1:1 template for drilling Hammond's aluminium plates instead. These files are not published on this site yet.
 
-Print in black ASA (UV-stable outdoors) or PETG, outside face down as exported, 0.2 mm layers, 5 walls or 100 % infill; each plate takes about 30 minutes. Test-fit the N bulkhead, SMA bulkhead, switch and screws on one printed set before printing four.
+Print in black ASA (UV-stable outdoors) or PETG, outside face down as exported, 0.2 mm layers, 5 walls or 100 % infill; each plate takes about 30 minutes. Test-fit the N bulkhead, SMA bulkhead, switch and screws on a first print before the final one.
 
-### Parts to buy (4 EUDs + spares)
+### Parts to buy (1 EUD + spares)
 
-Quantities are for four radios plus spares. Every shop below lists France or the EU in its shipping options, but stock changes: check the cart before paying.
+Quantities are for one radio plus spares. Every shop below lists France or the EU in its shipping options, but stock changes: check the cart before paying.
 
 **Electronics**
 
-- [ ] **WisBlock Meshtastic Starter Kit, EU868, with RAK12501 GNSS + RAK1904** × 4 — [RAK store](https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit) ($42.99 bundle, ships worldwide). The RAK12500 is sold out, so buy the RAK12501. EU alternative for the kit without GNSS: [PileupDX](https://pileupdx.com/product/wisblock-meshtastic-starter-kit/) (€45.90, backorder)
-- [ ] **RAK12501 GNSS**, only if the kit is bought without it × 5 — [OpenELAB](https://openelab.io/products/rakwireless-rak12501-quectel-l76k-gnss-gps-location-module) (€13.64 incl. VAT, duties paid, 5–10 working days) or [Hexaspot](https://hexaspot.com/products/gnss-gps-location-module-quectel-l76k) (€9.89, backorder 1–3 weeks)
-- [ ] **Grayhill 56SD36-01-2-AJN** sealed rotary switch × 4 (+1 spare) — Mouser.fr, or Farnell France (order code 1190380)
-- [ ] **3.7 V LiPo with protection board and JST PH 2.0 plug** × 4 (+1) — 504050 size, from any EU LiPo shop; or [BerryBase LP-503562, 1,200 mAh](https://www.berrybase.de/en/lp-503562-lithium-polymer-lipo-battery-3.7v-1200mah-with-2-pin-jst-connector) (Germany) if it fits beside the board on a test fit. Check polarity against the RAK socket
-- [ ] **2.0 mm JST PH male/female lead pair** × 4 (+2) — any EU electronics shop; spliced through the switch
+- [ ] **WisBlock Meshtastic Starter Kit, EU868, with RAK12501 GNSS + RAK1904** × 1 — [RAK store](https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit) ($42.99 bundle, ships worldwide). The RAK12500 is sold out, so buy the RAK12501. EU alternative for the kit without GNSS: [PileupDX](https://pileupdx.com/product/wisblock-meshtastic-starter-kit/) (€45.90, backorder)
+- [ ] **RAK12501 GNSS**, only if the kit is bought without it × 1 — [OpenELAB](https://openelab.io/products/rakwireless-rak12501-quectel-l76k-gnss-gps-location-module) (€13.64 incl. VAT, duties paid, 5–10 working days) or [Hexaspot](https://hexaspot.com/products/gnss-gps-location-module-quectel-l76k) (€9.89, backorder 1–3 weeks)
+- [ ] **Grayhill 56SD36-01-2-AJN** sealed rotary switch × 1 (+1 spare) — Mouser.fr, or Farnell France (order code 1190380)
+- [ ] **3.7 V LiPo with protection board and JST PH 2.0 plug** × 1 (+1) — 504050 size, from any EU LiPo shop; or [BerryBase LP-503562, 1,200 mAh](https://www.berrybase.de/en/lp-503562-lithium-polymer-lipo-battery-3.7v-1200mah-with-2-pin-jst-connector) (Germany) if it fits beside the board on a test fit. Check polarity against the RAK socket
+- [ ] **2.0 mm JST PH male/female lead pair** × 1 (+1) — any EU electronics shop; spliced through the switch
 
 **Antennas and RF**
 
-- [ ] **868 MHz flexible whip, SMA male** × 4 (+2) — [Hexaspot GIZONT GT-800](https://hexaspot.com/products/flexible-lora-antenna-868mhz) (Netherlands), tuned for 868 MHz
-- [ ] **GPS antenna (go-to): Waveshare Q23 GNSS helix antenna, SMA male** × 4 — [Waveshare](https://www.waveshare.com/gnss-helical-antenna.htm?sku=35087) ($15.99) or [OpenELAB](https://openelab.io/products/waveshare-gnss-multi-band-quadrifilar-helix-antenna) (€17.80 incl. VAT, sold out at last check). 56 × 23 mm, IP67, active: 28 dB amplifier, 3.3–16 V, 13 mA. Before mounting all four, check on one radio that it gets a fix through the G port (RAK does not document whether the RAK12501 powers active antennas, and 3.3 V is the bottom of the Q23's range) and that its 23 mm body clears the knob
+- [ ] **868 MHz flexible whip, SMA male** × 1 (spare) — [Hexaspot GIZONT GT-800](https://hexaspot.com/products/flexible-lora-antenna-868mhz) (Netherlands), tuned for 868 MHz
+- [ ] **GPS antenna (go-to): Waveshare Q23 GNSS helix antenna, SMA male** × 1 — [Waveshare](https://www.waveshare.com/gnss-helical-antenna.htm?sku=35087) ($15.99) or [OpenELAB](https://openelab.io/products/waveshare-gnss-multi-band-quadrifilar-helix-antenna) (€17.80 incl. VAT, sold out at last check). 56 × 23 mm, IP67, active: 28 dB amplifier, 3.3–16 V, 13 mA. Before mounting it, check it gets a fix through the G port (RAK does not document whether the RAK12501 powers active antennas, and 3.3 V is the bottom of the Q23's range) and that its 23 mm body clears the knob
 - [ ] **Back-up GPS antennas** (only if the Q23 gets no fix or does not clear the knob) — [Uputronics GPS Stubby](https://store.uputronics.com/products/gps-stubby-antenna-sma-male-straight) (active, 18.5 × 67 mm, £25.20, ships from the UK so expect customs; the slimmest), passive [Taoglas TS.15.0111](https://www.taoglas.com/product/ts-15-0111-accura-passive-direct-mount-antenna-covering-all-gps-glonass-galileo-beidou-bands/) (27 × 60 mm, IP67, needs no power from the GPS module; order from a Taoglas distributor), or active [Siretta Delta 60](https://es.rs-online.com/web/p/antenas-gps/0790436) (12.4 × 50.4 mm, €141 excl. VAT at RS, RS no. 790-436)
-- [ ] **GCT CAB412RF-0100-A-1-E pigtail, I-PEX to SMA bulkhead, 100 mm** × 4 (+2) — [DigiKey](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137). One per radio for the GNSS SMA; confirm plain SMA female and fit an O-ring under each nut
-- [ ] **ALFA AOA-868-5ACM, 868 MHz 5 dBi, N-male** × 4 (+1) — [Galaxus](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769) or Getic (about €8.58 ex VAT); Ø21.8 × 177 mm, screws onto the top plate's N bulkhead
-- [ ] **N female D-flat bulkhead to I-PEX pigtail, 100–150 mm** × 4 (+1) — any EU RF shop; 5/8-24 thread with one flat, to match the top plate's D-hole
+- [ ] **GCT CAB412RF-0100-A-1-E pigtail, I-PEX to SMA bulkhead, 100 mm** × 1 (+1) — [DigiKey](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137). One per radio for the GNSS SMA; confirm plain SMA female and fit an O-ring under each nut
+- [ ] **ALFA AOA-868-5ACM, 868 MHz 5 dBi, N-male** × 1 — [Galaxus](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769) or Getic (about €8.58 ex VAT); Ø21.8 × 177 mm, screws onto the top plate's N bulkhead
+- [ ] **N female D-flat bulkhead to I-PEX pigtail, 100–150 mm** × 1 (+1) — any EU RF shop; 5/8-24 thread with one flat, to match the top plate's D-hole
 
 **Case hardware**
 
-- [ ] **Hammond 1455J1201BK** × 4 (+1) — [RS](https://ie.rs-online.com/web/p/general-purpose-enclosures/7732953), stock no. 773-2953 (€17.80 ex VAT); black anodised aluminium, 120 × 78 × 27 mm, comes with two aluminium end plates, ABS bezels and screws
-- [ ] **Kilo DDS-50-4-6 metal knob** × 4 — [DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), part 226-4020-ND (€14.44 ex VAT at DigiKey FR); black matte, knurled, arrow on the skirt, 1/8" bore for the Grayhill shaft, two 6-32 set screws
-- [ ] **CAZN rugged USB-C rear-mount panel connector with cap** × 4 (+2) — [CAZN](https://www.caznelectrics.com/); confirm the model and its panel cutout before printing the bottom plate
-- [ ] **#6 × 1/2" countersunk self-tapping screws** (or ST3.5 × 13 countersunk, ISO 7050) × 32 (+8) — any fastener shop; the box's own 3/8" screws are 1.5 mm short with a 3 mm printed plate
-- [ ] **O-rings for the N and SMA bulkheads** × 8 (+4) — sized to the 5/8-24 and 1/4-36 threads
+- [ ] **Hammond 1455J1201BK** × 1 — [RS](https://ie.rs-online.com/web/p/general-purpose-enclosures/7732953), stock no. 773-2953 (€17.80 ex VAT); black anodised aluminium, 120 × 78 × 27 mm, comes with two aluminium end plates, ABS bezels and screws
+- [ ] **Kilo DDS-50-4-6 metal knob** × 1 — [DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), part 226-4020-ND (€14.44 ex VAT at DigiKey FR); black matte, knurled, arrow on the skirt, 1/8" bore for the Grayhill shaft, two 6-32 set screws
+- [ ] **CAZN rugged USB-C rear-mount panel connector with cap** × 1 (+1) — [CAZN](https://www.caznelectrics.com/); confirm the model and its panel cutout before printing the bottom plate
+- [ ] **#6 × 1/2" countersunk self-tapping screws** (or ST3.5 × 13 countersunk, ISO 7050) × 8 (+4) — any fastener shop; the box's own 3/8" screws are 1.5 mm short with a 3 mm printed plate
+- [ ] **O-rings for the N and SMA bulkheads** × 2 (+2) — sized to the 5/8-24 and 1/4-36 threads
 
 **Filament**
 
@@ -404,11 +404,11 @@ Load offline map tiles into iTAK before going out; the phones will have no data 
 
 ## Build, test and action plan
 
-Buy two kits first and prove the iPhone-to-iTAK chain on bare boards before printing anything; then design, seal-test one case, and only then build the full set. Five core phases take about six weeks, each closed by a pass/fail gate, with the base station as an optional sixth.
+Prove the iPhone-to-iTAK chain on the bare board before printing anything; then print and seal-test the case, and only then do the final build. Five core phases take about six weeks, each closed by a pass/fail gate, with the base station as an optional sixth.
 
 ![Action plan: six phases and five gates]({{ '/assets/images/lora/action-plan.svg' | relative_url }})
 
-Order only two starter kits, two whips and filament for phase 1; place the full order after gate G1, and the panel hardware after G2 fixes the exact sizes.
+Order only the starter kit, a whip and filament for phase 1; place the rest of the order after gate G1, and the panel hardware after G2 fixes the exact sizes.
 
 ### Assembly order (per EUD)
 
@@ -429,37 +429,36 @@ Order only two starter kits, two whips and filament for phase 1; place the full 
 
 ### Field exercise (phase 5)
 
-- Range walk with two EUDs on SHORT\_FAST and then MEDIUM\_FAST, logging SNR and distance at each hop.
-- 72-hour soak with all four radios active, logging battery voltage from telemetry.
+- Range walk against a second Meshtastic node (borrowed, or the base-station kit) on SHORT\_FAST and then MEDIUM\_FAST, logging SNR and distance at each hop.
+- 72-hour soak with the radio active, logging battery voltage from telemetry.
 - Check channel utilisation and airtime in the app; stay well below the 10% duty cycle with the team's update rate.
 - Night test of light discipline and glove test of switch and SMA.
 
 ## Budget
 
-Four EUDs come to roughly €785 in parts, about €165 per EUD against $275 for an assembled 900 MHz Sunkworks unit, plus about €215 in tools and kit you keep; a Beartooth MKII Plus starts at $1,250 ([GoTAK](https://getgotak.com/)). RAK prices are the store's USD list prices; everything else is an approximate EU street price before shipping and VAT differences.
+One EUD comes to roughly €200 in parts, against $275 for an assembled 900 MHz Sunkworks unit, plus about €165 in tools and kit you keep; a Beartooth MKII Plus starts at $1,250 ([GoTAK](https://getgotak.com/)). RAK prices are the store's USD list prices; everything else is an approximate EU street price before shipping and VAT differences.
 
 | Line | Qty | Unit (approx.) | Total (approx.) |
 | --- | --- | --- | --- |
-| Starter kit RAK19007 + RAK4631 + RAK12501 + RAK1904, EU868 | 4 | $42.99 | €160 |
-| Hammond 1455J1201BK enclosure | 4 | €17.80 | €71 |
-| Grayhill 56SD36-01-2-AJN sealed rotary switch | 4 | €30 (check DigiKey) | €120 |
-| Kilo DDS-50-4-6 metal knob | 4 | €14.44 | €58 |
-| LiPo 504050 (or larger) with PCM and JST PH | 4 | €8 | €32 |
-| N bulkhead to I-PEX pigtail (LoRa) | 4 | €6 | €24 |
-| GCT CAB412RF-0100-A-1-E pigtail, I-PEX to SMA (GNSS) | 6 | €6 | €36 |
-| CAZN rugged USB-C panel connector with cap | 6 | €10 (estimate) | €60 |
-| Countersunk screws and O-rings | 4 sets | €2.50 | €10 |
-| ALFA AOA-868-5ACM, N-male | 4 | €8.58 | €34 |
-| 868-tuned flexible whip (SMA) | 6 | €15 | €90 |
-| Waveshare Q23 GNSS helix antenna, SMA male | 4 | €17.80 | €71 |
+| Starter kit RAK19007 + RAK4631 + RAK12501 + RAK1904, EU868 | 1 | $42.99 | €40 |
+| Hammond 1455J1201BK enclosure | 1 | €17.80 | €18 |
+| Grayhill 56SD36-01-2-AJN sealed rotary switch | 1 | €30 (check DigiKey) | €30 |
+| Kilo DDS-50-4-6 metal knob | 1 | €14.44 | €14 |
+| LiPo 504050 (or larger) with PCM and JST PH | 1 | €8 | €8 |
+| N bulkhead to I-PEX pigtail (LoRa) | 1 | €6 | €6 |
+| GCT CAB412RF-0100-A-1-E pigtail, I-PEX to SMA (GNSS) | 1 | €6 | €6 |
+| CAZN rugged USB-C panel connector with cap | 1 | €10 (estimate) | €10 |
+| Countersunk screws and O-rings | 1 set | €2.50 | €3 |
+| ALFA AOA-868-5ACM, N-male | 1 | €8.58 | €9 |
+| Waveshare Q23 GNSS helix antenna, SMA male | 1 | €17.80 | €18 |
 | Black ASA or PETG filament | 1 spool | €25 | €25 |
-| Remote shoulder antenna parts (RG316, bulkhead, clip) | 2 | €12 | €24 |
-| **Parts subtotal** |  |  | **≈ €785** |
+| Remote shoulder antenna parts (RG316, bulkhead, clip) | 1 | €12 | €12 |
+| **Parts subtotal** |  |  | **≈ €200** |
 | NanoVNA-H4 | 1 | €60 | €60 |
 | Hardened 0.4 mm nozzle, countersink bit | 1 | €35 | €35 |
 | USB-C power meter, crimp tool for SMA | 1 | €40 | €40 |
-| Kit case with foam, 6-port charger | 1 | €80 | €80 |
-| **Tools and kit subtotal** |  |  | **≈ €215** |
+| Padded pouch, USB-C charger | 1 | €30 | €30 |
+| **Tools and kit subtotal** |  |  | **≈ €165** |
 | Optional base station: Raspberry Pi 5 + spare starter kit | 1 | €110 | €110 |
 
 If you already own a printer with an enclosure and a VNA, the cash outlay drops to the parts subtotal.
