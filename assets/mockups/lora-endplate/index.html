@@ -53,7 +53,7 @@ pre,.scroll{overflow-x:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script type="importmap">{"imports":{"three":"../vendor/three-0.160.0/build/three.module.js","three/addons/":"../vendor/three-0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"../lib/three-0.160.0/build/three.module.js","three/addons/":"../lib/three-0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <header class="band wrap">
