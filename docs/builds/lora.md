@@ -376,7 +376,7 @@ Prove the iPhone-to-iTAK chain on the bare board before printing anything; then 
 
 ![Action plan: six phases and five gates]({{ '/assets/images/lora/action-plan.svg' | relative_url }})
 
-Order only the starter kit, a whip and filament for phase 1; place the rest of the order after gate G1, and the panel hardware after G2 fixes the exact sizes.
+Order only the starter kit and a whip for phase 1; place the rest of the order after gate G1, and the panel hardware after G2 fixes the exact sizes.
 
 ### Assembly order (per EUD)
 

@@ -21,7 +21,7 @@ This procurement survey (December 2026) compares Taoglas, Southwest Antennas (SW
 
 Taoglas covers every band here for €4–€51 a piece. Southwest Antennas (SWA) is rugged but costs US$150–525 and is mostly built for the US 902–928 MHz band.
 
-- **LoRa / HaLow:** keep the Alfa AOA-868-5ACM for fixed nodes. Use the Taoglas TD.95.6H31 for the same screw-on N mount.
+- **LoRa / HaLow:** on an N mount, the Alfa AOA-868-5ACM used in the LoRa build, then the Taoglas Meteor FW.86.B.NTY.M and TD.95.6H31 Blade. On an SMA socket, the Taoglas Meteor FW.86.B.SMA.M or TI.89.B.
 - **Wi-Fi:** Taoglas GW.49.A153 covers 2.4, 5 and 6 GHz in one IP67 dipole.
 - **Bluetooth:** Taoglas GW.15.2113 for SMA sockets, or GW.39.A153 for RP-SMA and outdoor use.
 - **GPS:** keep the Waveshare Q23 used in the [LoRa build]({% link docs/builds/lora.md %}) (L1/L2/L5, US$15.99); the Taoglas TS.16.0111 is the screw-on Taoglas alternative.
@@ -31,20 +31,28 @@ Prices are per piece at quantity 1, ex VAT, from EU distributor listings in Dece
 
 ## LoRa / HaLow (868 MHz)
 
-The Taoglas TD.95.6H31 matches the Alfa's screw-on N mount at lower gain and needs no ground plane. The Meteor FW.86.B.NTY.M also screws onto N, but needs a metal ground plane.
+### N-type mount
 
-| Buy | Part | Coverage, gain, size | Connector | Pros | Cons | Price (ex VAT, qty 1) |
-| :-: | --- | --- | --- | --- | --- | --- |
-|  | [Alfa AOA-868-5ACM](https://www.alfa.com.tw/products/aoa-868-5acm) (used in the LoRa build) | 863–870 MHz omni, 5 dBi, 180 × 22 mm | N-male, screws straight on | Compact, 5 dBi, no cable, very cheap | VSWR spec only ≤ 2.0 | €8.58 ([Getic](https://www.getic.com/product/alfa-lora-halow-antenna-868mhz-5-dbi), VAT status not shown) |
-| ✓ | [Taoglas TD.95.6H31 Blade](https://www.digikey.ie/en/products/detail/taoglas-limited/TD-95-6H31/13534304) | 868/915 MHz dipole, 1.33 dBi, 57% efficiency, 228 mm, IP67 | N-male, screws straight on | Same setup as the Alfa, no ground plane needed, Taoglas lists mesh networks as a use | About 3.7 dB less peak gain than the Alfa | €14.21 (DigiKey IE) |
-| ✓ | [Taoglas TI.89.B](https://www.mouser.li/new/taoglas/taoglas-ti-89-b-antennas) (new) | 860–930 MHz dipole, 1.8–2.07 dBi listed, Ø13 × 180 mm, IP67; also sold in white | SMA-male, fixed straight | Ground-independent dipole, so no metal plate needed; one part covers 863–870 and 902–928 MHz; 23 mm shorter than the TI.82 | Not hinged; efficiency not published on the pages checked; new part, not yet priced at the EU distributors checked | Not listed yet |
-| ✓ | [Taoglas TI.82.A113](https://www.taoglas.com/product/860-870mhz-ip67-terminal-antenna-smam-hinged-2/) | 862–874 MHz hinged terminal antenna, 86.3% efficiency and 2.0 dBi in free space (straight), 84–88% and up to 2.98 dBi on a 15 × 9 cm ground plane, 203 mm, IP67 | SMA-male, hinged | Same size, IP67 and hinged SMA as the older TI.84.A113, but about 1 dB more gain in free space; covers all EU HaLow channels | New part (datasheet July 2026), not yet listed at the EU distributors checked | Not listed yet; the TI.84.A113 is €9.92 (RS BE) as a fallback |
-| ✓ | [Taoglas TI.85.2113](https://ie.rs-online.com/web/p/multi-band-antennas/2883890) | 860–870 MHz hinged dipole, up to 76% efficiency, 198 mm | SMA-male, hinged | Cheapest decent dipole | No IP rating, indoor use | €5.67 (RS IE) |
-| ✓ | [Taoglas FW.86.B.SMA.M Meteor](https://www.digikey.it/en/products/detail/taoglas-limited/FW-86-B-SMA-M/6362785) | 850–890 MHz flexible whip monopole, 2.82 dBi and over 70% efficiency on a 30 × 30 cm ground plane, 240 mm, IP65 | SMA-male, screws straight on | Flexible steel-core whip shrugs off knocks; fits SMA radios directly | Needs a metal enclosure or plate as ground plane; Taoglas recommends the TI.18 where there is none | €14.10 (DigiKey IT) |
-| ✓ | [Taoglas FW.86.B.NTY.M Meteor](https://www.digikey.gr/en/products/detail/taoglas-limited/FW-86-B-NTY-M/7035227) | Same 868 MHz whip, 3.5 dBi listed, 243 mm, IP67 | N-male, screws straight on | Same N mount as the Alfa, fully weatherproof | Needs a metal ground plane, unlike the Alfa | €18.11 (DigiKey GR) |
-| ✓ | [Taoglas FW.79.SMA.A Meteor](https://www.mouser.co.uk/taoglas-fw-79-meteor-antennas) (new) | 700–930 MHz flexible monopole, 1.54–3.25 dBi peak across its bands, overmoulded polyurethane, IP67 | SMA-male, screws straight on | One part covers 863–870 MHz and 902–928 MHz; fully weatherproof | Monopole, so it relies on a ground plane; new part with few stockists | €15.72 (Mouser BE) |
-| ✓ | [Taoglas GSK.868.A.1E1 gooseneck](https://www.taoglas.com/product/gsk-868-ism-lora-868-mhz-flexible-gooseneck-antenna/) | 862–874 MHz omni dipole on a flexible gooseneck, 92.2% efficiency, 1.77 dBi peak, 370 mm long, Ø18 mm, 126 g, IP68 | SMA-male, screws straight on | Omni dipole, so no aiming; bends upright from any socket angle; covers all EU HaLow channels; IP68 | 370 mm long; new part (released Nov 2026), not yet listed at the EU distributors checked; gain test setup not stated | Not listed yet |
+These screw straight onto an N-female bulkhead, like the top plate of the [LoRa build]({% link docs/builds/lora.md %}). The Alfa is the pick: 5 dBi, compact and cheap. The Meteor is the tough flexible whip, but needs a metal ground plane. The Blade needs no ground plane, at lower gain.
 
+| Pick | Part | Coverage, gain, size | Connector | Pros | Cons | Price (ex VAT, qty 1) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Recommended** | [Alfa AOA-868-5ACM](https://www.alfa.com.tw/products/aoa-868-5acm) (used in the LoRa build) | 863–870 MHz omni, 5 dBi, 180 × 22 mm | N-male, screws straight on | Compact, 5 dBi, no cable, very cheap | VSWR spec only ≤ 2.0 | €8.58 ([Getic](https://www.getic.com/product/alfa-lora-halow-antenna-868mhz-5-dbi), VAT status not shown) |
+| 2nd | [Taoglas FW.86.B.NTY.M Meteor](https://www.digikey.gr/en/products/detail/taoglas-limited/FW-86-B-NTY-M/7035227) | Same 868 MHz whip, 3.5 dBi listed, 243 mm, IP67 | N-male, screws straight on | Same N mount as the Alfa, fully weatherproof | Needs a metal ground plane, unlike the Alfa | €18.11 (DigiKey GR) |
+| 3rd | [Taoglas TD.95.6H31 Blade](https://www.digikey.ie/en/products/detail/taoglas-limited/TD-95-6H31/13534304) | 868/915 MHz dipole, 1.33 dBi, 57% efficiency, 228 mm, IP67 | N-male, screws straight on | Same setup as the Alfa, no ground plane needed, Taoglas lists mesh networks as a use | About 3.7 dB less peak gain than the Alfa | €14.21 (DigiKey IE) |
+
+### SMA mount
+
+For radios with an SMA-female socket. The Meteor SMA and the TI.89.B are the top picks: the Meteor is a rugged flexible whip for metal cases, and the TI.89.B a ground-independent dipole that also works on plastic ones. The others are alternates.
+
+| Pick | Part | Coverage, gain, size | Connector | Pros | Cons | Price (ex VAT, qty 1) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Recommended** | [Taoglas FW.86.B.SMA.M Meteor](https://www.digikey.it/en/products/detail/taoglas-limited/FW-86-B-SMA-M/6362785) | 850–890 MHz flexible whip monopole, 2.82 dBi and over 70% efficiency on a 30 × 30 cm ground plane, 240 mm, IP65 | SMA-male, screws straight on | Flexible steel-core whip shrugs off knocks; fits SMA radios directly | Needs a metal enclosure or plate as ground plane; Taoglas recommends the TI.18 where there is none | €14.10 (DigiKey IT) |
+| **Recommended** | [Taoglas TI.89.B](https://www.mouser.li/new/taoglas/taoglas-ti-89-b-antennas) (new) | 860–930 MHz dipole, 1.8–2.07 dBi listed, Ø13 × 180 mm, IP67; also sold in white | SMA-male, fixed straight | Ground-independent dipole, so no metal plate needed; one part covers 863–870 and 902–928 MHz; 23 mm shorter than the TI.82 | Not hinged; efficiency not published on the pages checked; new part, not yet priced at the EU distributors checked | Not listed yet |
+| Alternate | [Taoglas TI.82.A113](https://www.taoglas.com/product/860-870mhz-ip67-terminal-antenna-smam-hinged-2/) | 862–874 MHz hinged terminal antenna, 86.3% efficiency and 2.0 dBi in free space (straight), 84–88% and up to 2.98 dBi on a 15 × 9 cm ground plane, 203 mm, IP67 | SMA-male, hinged | Same size, IP67 and hinged SMA as the older TI.84.A113, but about 1 dB more gain in free space; covers all EU HaLow channels | New part (datasheet July 2026), not yet listed at the EU distributors checked | Not listed yet; the TI.84.A113 is €9.92 (RS BE) as a fallback |
+| Alternate | [Taoglas FW.79.SMA.A Meteor](https://www.mouser.co.uk/taoglas-fw-79-meteor-antennas) (new) | 700–930 MHz flexible monopole, 1.54–3.25 dBi peak across its bands, overmoulded polyurethane, IP67 | SMA-male, screws straight on | One part covers 863–870 MHz and 902–928 MHz; fully weatherproof | Monopole, so it relies on a ground plane; new part with few stockists | €15.72 (Mouser BE) |
+| Alternate | [Taoglas GSK.868.A.1E1 gooseneck](https://www.taoglas.com/product/gsk-868-ism-lora-868-mhz-flexible-gooseneck-antenna/) | 862–874 MHz omni dipole on a flexible gooseneck, 92.2% efficiency, 1.77 dBi peak, 370 mm long, Ø18 mm, 126 g, IP68 | SMA-male, screws straight on | Omni dipole, so no aiming; bends upright from any socket angle; covers all EU HaLow channels; IP68 | 370 mm long; new part (released Nov 2026), not yet listed at the EU distributors checked; gain test setup not stated | Not listed yet |
+| Alternate | [Taoglas TI.85.2113](https://ie.rs-online.com/web/p/multi-band-antennas/2883890) | 860–870 MHz hinged dipole, up to 76% efficiency, 198 mm | SMA-male, hinged | Cheapest decent dipole | No IP rating, indoor use | €5.67 (RS IE) |
 
 ## Wi-Fi (2.4 GHz and dual-band)
 
