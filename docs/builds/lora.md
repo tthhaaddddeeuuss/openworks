@@ -19,7 +19,7 @@ This EUD (end-user device) build plan (October 2026) is written for builders in 
 
 ## Summary
 
-Build one body-worn EUD radio on Meshtastic (EU\_868): a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €190 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. The 1 W repeater is a separate build.
+Build one body-worn radio on Meshtastic: a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €190 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. The 1 W repeater is a separate build.
 
 The tactical look comes from the enclosure and accessories; the radio layer is open-source LoRa. That trade gives you iOS TAK integration and RAK parts, but not the frequency hopping, VHF/UHF power or low-detectability claims of commercial tactical mesh radios.
 
@@ -33,11 +33,11 @@ The tactical look comes from the enclosure and accessories; the radio layer is o
 
 Assumptions: you are in France, want text, position and markers (not voice), and your team uses Apple devices; Android ATAK users can join the same mesh with the Meshtastic ATAK plugin.
 
-## Chosen design: Hammond 1455J1201BK with printed end plates
+## Design: Hammond 1455 with printed end plates
 
 Each EUD lives in a [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk), a black anodised extruded aluminium box of 120 × 78 × 27 mm, with Hammond's two aluminium end plates swapped for 3D-printed ones. The top plate carries the LoRa N-type bulkhead, the GNSS SMA bulkhead and the Grayhill switch with a Kilo metal knob; the bottom plate carries the rugged USB-C.
 
-The 3D mock-up below shows the box with the ALFA antenna, the Q23 and the knob fitted. Drag to orbit, scroll or pinch to zoom. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
+The 3D mock-up below shows the box with the ALFA 868 antenna, the Waveshare Q23 GPS antenna and the rotary knob fitted. Drag to orbit, scroll or pinch to zoom. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
 
 <iframe id="lora-endplate-mockup" src="{{ '/assets/mockups/lora-endplate/' | relative_url }}" title="3D mock-up of the Hammond 1455J1201BK end plates" loading="lazy" style="width:100%;height:562px;border:1px solid #eeebee;border-radius:4px;"></iframe>
 <div class="mockup-controls" data-mockup-frame="lora-endplate-mockup">
@@ -108,7 +108,7 @@ The RAK4631 3D models (STEP) for every board are linked from the starter-kit pag
 
 ## Antennas and RF
 
-The single biggest range upgrade is an antenna actually tuned to 868 MHz and worn high: Hexaspot measured about VSWR 3.5 on typical stock stubs against about 1.3 on a tuned whip ([Hexaspot](https://hexaspot.com/blogs/news/meshtastic-meshcore-whip-antenna-now-available-in-europe)). Gain matters less than tuning; a well-matched 3 dBi antenna beats a mistuned 6 dBi one ([EU868 antenna guide](https://hexaspot.com/blogs/news/maximise-your-meshtastic-range-the-complete-eu868-antenna-guide)).
+The single biggest range upgrade is an antenna actually tuned to 868 MHz and worn high. Gain matters less than tuning; a well-matched 3 dBi antenna beats a mistuned 6 dBi one.
 
 At 869.5 MHz the wavelength is about 34.5 cm, so a quarter-wave element is about 8.6 cm and a half-wave about 17 cm.
 
@@ -117,7 +117,7 @@ At 869.5 MHz the wavelength is about 34.5 cm, so a quarter-wave element is about
 | Daily carry (default) | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 863–870 MHz omni, N-male | Ø21.8 × 177 mm, 5 dBi | Compact, screws straight onto the N bulkhead, no cable, very cheap | \~€9 |
 | Tactical alternate | [Taoglas FW.86.B.NTY.M Meteor](https://www.digikey.gr/en/products/detail/taoglas-limited/FW-86-B-NTY-M/7035227), 868 MHz flexible whip, N-male | 243 mm, 3.5 dBi, IP67 | Flexible steel-core whip shrugs off knocks and snags; same N mount as the ALFA, fully weatherproof | \~€18 |
 
-The Meteor needs a metal ground plane to perform; the ALFA does not. Both stay within the EU 868 MHz ERP limit (see [Regulations]({% link docs/regulations.md %})).
+The Meteor needs a metal ground plane to perform; the ALFA does not.
 
 More options: see the [Antennas]({% link docs/hardware/antennas.md %}) page.
 
@@ -153,8 +153,7 @@ How the RAK19007 handles power:
 Rules:
 
 - Never charge LiPo below 0 °C; expect noticeably less capacity in winter. Keep EUDs inside a jacket or pouch in the cold.
-- Fit the cell with foam tape and a printed retaining rib so a drop cannot pull the JST plug; add a strain loop on the leads.
-- Avoid leaving LiPo EUDs on a dashboard in summer; that is also why PLA is excluded below.
+- You can fit the cell with foam tape and a printed retaining rib so a drop cannot pull the JST plug; add a strain loop on the leads.
 
 ## Enclosure: Hammond 1455J1201BK with printed end plates
 
