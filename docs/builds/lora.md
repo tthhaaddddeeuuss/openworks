@@ -30,7 +30,7 @@ The tactical look comes from the enclosure and accessories; the radio layer is o
 | Modem preset | SHORT\_FAST (250 kHz), MEDIUM\_FAST for range | SHORT\_TURBO is 500 kHz and does not fit the 250 kHz EU sub-band |
 | Apple stack | Meshtastic iOS app + iTAK or TAK Aware | TAK server runs inside the Meshtastic app; no plugin needed |
 | Enclosure | Hammond 1455J1201BK black aluminium box (120 × 78 × 27 mm) with 3D-printed end plates, sealed Grayhill rotary switch, Kilo metal knob | Off-the-shelf metal body; only the two end plates are printed, and the top plate carries both antennas and the switch |
-| Antenna | ALFA AOA-868-5ACM 5 dBi on the N bulkhead, plus remote shoulder antenna option | Tuned whips show VSWR near 1.3 vs about 3.5 for stock stubs |
+| Antenna | ALFA AOA-868-5ACM 5 dBi on the N bulkhead for daily carry, Taoglas Meteor FW.86.B.NTY.M flexible whip as the tactical alternate, plus remote shoulder antenna option | Tuned whips show VSWR near 1.3 vs about 3.5 for stock stubs |
 | Power | LiPo inside the box (504050, or larger if it fits), CAZN USB-C with cap on the bottom plate | About 2–4 days per charge on the stock cell |
 
 Assumptions: you are in France, want text, position and markers (not voice), and your team uses Apple devices; Android ATAK users can join the same mesh with the Meshtastic ATAK plugin.
@@ -149,11 +149,12 @@ At 869.5 MHz the wavelength is about 34.5 cm, so a quarter-wave element is about
 
 | Role | Antenna | Length / gain | Why | Approx. price |
 | --- | --- | --- | --- | --- |
-| Daily carry (default) | [GIZONT GT-800 flexible whip](https://hexaspot.com/products/flexible-lora-antenna-868mhz), 868-tuned, SMA male | 16.7 cm, VSWR ≤ 1.5 | Bendable, survives snagging, looks like a PRC-style flex whip | \~€15 |
-| Daily carry (alt) | [RAK 20 cm SMA whip](https://store.rakwireless.com/products/sma-male-915mhz-868mhz-whip-antenna-20cm) | 20 cm, VSWR ≤ 1.5 | Same supplier as the boards | \~€10 |
-| Low profile | Linx ANT-868-CW-HW or RF Solutions [FLEXI-SMA90-868](https://benl.rs-online.com/web/p/telemetry-antennas/0542563) right-angle | Short, \~0–2 dBi | Lies along the plate carrier; accept less range | €8–15 |
-| Remote shoulder antenna | Whip on an SMA-female bulkhead in a printed shoulder-strap clip, fed by 40–60 cm RG316 | Adds height above the head | Copies the remote-antenna kits of manpack radios; about 0.5 dB cable loss | \~€12 |
-| DIY tape antenna | Steel measuring-tape quarter-wave on an SMA male crimp, heat-shrunk | \~8.2 cm after trimming | Classic field look; must be trimmed on a NanoVNA | \~€5 |
+| Daily carry (default) | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 863–870 MHz omni, N-male | Ø21.8 × 177 mm, 5 dBi | Compact, screws straight onto the N bulkhead, no cable, very cheap | \~€9 |
+| Tactical alternate | [Taoglas FW.86.B.NTY.M Meteor](https://www.digikey.gr/en/products/detail/taoglas-limited/FW-86-B-NTY-M/7035227), 868 MHz flexible whip, N-male | 243 mm, 3.5 dBi, IP67 | Flexible steel-core whip shrugs off knocks and snags; same N mount as the ALFA, fully weatherproof | \~€18 |
+
+The Meteor needs a metal ground plane to perform; the ALFA does not. Both stay within the ERP limit above.
+
+More options: see the [Antennas]({% link docs/hardware/antennas.md %}) page.
 
 Connector discipline:
 
