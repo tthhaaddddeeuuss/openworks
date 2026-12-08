@@ -82,9 +82,9 @@ TAK traffic never leaves the phone except through its own radio, because the Mes
 
 Meshtastic is chosen over MeshCore because it is the only one with a native TAK bridge on iOS; MeshCore can still be flashed to the same RAK hardware later if you change your mind.
 
-## Electronics bill of materials
+## Bill of materials
 
-Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK12501 GNSS bundle ($42.99), in the Hammond box with the panel hardware below.
+Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK12501 GNSS bundle, in the Hammond box with the panel hardware below.
 
 ### EUD (per node)
 
@@ -121,23 +121,16 @@ The Meteor needs a metal ground plane to perform; the ALFA does not.
 
 More options: see the [Antennas]({% link docs/hardware/antennas.md %}) page.
 
-Connector discipline:
+Connector discipline and testing:
 
 - Standardise on N female for LoRa and SMA female for GNSS on every radio; label anything RP-SMA and keep it out of the kit.
-- Tighten SMA by hand or with a torque wrench at about 0.5 N·m; overtightening cracks printed bosses.
 - Fit each bulkhead from the inside with an O-ring under the nut; the printed plate is 3 mm thick, thinned to 2 mm around the SMA so its short thread reaches the nut.
-- Use a right-angle SMA adapter only with a strain-relief bracket; it acts as a lever on the bulkhead.
-
-Placement and testing:
-
 - Wear the antenna vertical and above shoulder height; the body absorbs strongly at 868 MHz.
 - Keep the GPS patch facing the sky under 2 mm or less of plastic, at least 20 mm from the LoRa feed.
-- Buy one NanoVNA-H4 and sweep each antenna on its actual case and in hand; reject anything above VSWR 2.0 at 869.5 MHz.
-- An inline SAW filter (as ZBM2 sells) is optional for EUDs and worth it near cell masts.
 
 ## Power
 
-A 504050 cell, typically 1,000–1,200 mAh, would give roughly 2–4 days per EUD with GPS on smart-position, based on screenless RAK builds reporting about a week on 1,800–2,000 mAh without GPS. The flat \~3,000 mAh cell this build uses sits under the RAK19007 and has about 2.5–3× that capacity, so expect roughly 6–10 days if the stack fits the box's 24 mm height; treat both as estimates and measure in phase 5.
+A 504050 cell, typically 1,000–1,200 mAh, would give roughly 2–4 days per EUD with GPS on smart-position, based on screenless RAK builds reporting about a week on 1,800–2,000 mAh without GPS. The flat \~3,000 mAh cell this build uses sits under the RAK19007 and has about 2.5–3× that capacity, so expect roughly 6–10 days.
 
 How the RAK19007 handles power:
 
@@ -190,9 +183,6 @@ There are three ways to make the end plates:
 - **CNC machine them** in aluminium through [JLCPCB's CNC service](https://jlccnc.com/) for a metal finish like Hammond's own plates. JLCPCB recommends STEP files for CNC work rather than STL ([JLCCNC file formats](https://jlccnc.com/help/article/introduction-of-stl-stp-file-formats)). The original design has a STEP file for each plate, and endplate.py, which regenerates them with new hole sizes or positions; these are not on this site yet.
 - **Drill Hammond's own plates.** The box comes with two 1.5 mm aluminium end plates. Print the [1:1 drilling template]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }}) (PDF, A4) at 100 %, check its 100 mm scale bar with a ruler, tape each drawing to the outside of a plate over the screw holes, then centre-punch and drill. The template's "How to use" notes list each step.
 
-[![The top and bottom plate drawings from the 1:1 drilling template, with hole positions and sizes]({{ '/assets/images/lora-drilling-template.png' | relative_url }})]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }})
-{: .drilling-template }
-
 Whichever way you choose, test-fit the N bulkhead, SMA bulkhead, switch and screws on a first plate before making the final set.
 
 ### Parts to buy (1 EUD + spares)
@@ -209,11 +199,10 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 
 **Antennas and RF**
 
-- [ ] **GPS antenna (go-to): Waveshare Q23 GNSS helix antenna, SMA male** × 1 — [Waveshare](https://www.waveshare.com/gnss-helical-antenna.htm?sku=35087) ($15.99) or [OpenELAB](https://openelab.io/products/waveshare-gnss-multi-band-quadrifilar-helix-antenna) (€17.80 incl. VAT, sold out at last check). 56 × 23 mm, IP67, active: 28 dB amplifier, 3.3–16 V, 13 mA. Before mounting it, check it gets a fix through the G port (RAK does not document whether the RAK12501 powers active antennas, and 3.3 V is the bottom of the Q23's range) and that its 23 mm body clears the knob
-- [ ] **Back-up GPS antennas** (only if the Q23 gets no fix or does not clear the knob) — [Uputronics GPS Stubby](https://store.uputronics.com/products/gps-stubby-antenna-sma-male-straight) (active, 18.5 × 67 mm, £25.20, ships from the UK so expect customs; the slimmest), passive [Taoglas TS.15.0111](https://www.taoglas.com/product/ts-15-0111-accura-passive-direct-mount-antenna-covering-all-gps-glonass-galileo-beidou-bands/) (27 × 60 mm, IP67, needs no power from the GPS module; order from a Taoglas distributor), or active [Siretta Delta 60](https://es.rs-online.com/web/p/antenas-gps/0790436) (12.4 × 50.4 mm, €141 excl. VAT at RS, RS no. 790-436)
-- [ ] **GCT CAB412RF-0100-A-1-E pigtail, I-PEX to SMA bulkhead, 100 mm** × 1 (+1) — [DigiKey](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137). One per radio for the GNSS SMA; confirm plain SMA female and fit an O-ring under each nut
 - [ ] **ALFA AOA-868-5ACM, 868 MHz 5 dBi, N-male** × 1 — [Galaxus](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769) or Getic (about €8.58 ex VAT); Ø21.8 × 177 mm, screws onto the top plate's N bulkhead
-- [ ] **N female D-flat bulkhead to I-PEX pigtail, 100–150 mm** × 1 (+1) — any EU RF shop; 5/8-24 thread with one flat, to match the top plate's D-hole
+- [ ] - [ ] **GPS antenna (go-to): Waveshare Q23 GNSS helix antenna, SMA male** × 1 — [Waveshare](https://www.waveshare.com/gnss-helical-antenna.htm?sku=35087) ($15.99) or [OpenELAB](https://openelab.io/products/waveshare-gnss-multi-band-quadrifilar-helix-antenna) (€17.80 incl. VAT, sold out at last check). 56 × 23 mm, IP67, active: 28 dB amplifier, 3.3–16 V, 13 mA. Before mounting it, check it gets a fix through the G port (RAK does not document whether the RAK12501 powers active antennas, and 3.3 V is the bottom of the Q23's range) and that its 23 mm body clears the knob
+- [ ] **I-PEX to SMA bulkhead, 100 mm** × 1 (+1) — [DigiKey](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137). One per radio for the GNSS SMA; confirm plain SMA female and fit an O-ring under each nut
+- [ ] **I-PEX to N female, 100–150 mm** × 1 (+1) — any EU RF shop; 5/8-24 thread with one flat, to match the top plate's D-hole
 
 **Case hardware**
 
