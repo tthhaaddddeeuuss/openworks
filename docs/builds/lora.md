@@ -13,7 +13,7 @@ Draft
 One body-worn 868 MHz Meshtastic radio in a rugged aluminium box, paired to an iPhone or iPad through iTAK.
 {: .fs-6 .fw-300 }
 
-This EUD (end-user device) build plan (October 2026) is written for builders in France: suppliers, prices and radio rules are French and EU. For linking these radios with a HaLow mesh, see [HaLow ↔ LoRa bridging]({% link docs/builds/halow-bridging.md %}).
+This EUD (end-user device) build plan (October 2026) is written for builders in France: suppliers, prices and radio rules are French and EU (see [Regulations]({% link docs/regulations.md %})). For linking these radios with a HaLow mesh, see [HaLow ↔ LoRa bridging]({% link docs/builds/halow-bridging.md %}).
 
 ---
 
@@ -67,29 +67,6 @@ All holes sit on the plate's centre line. With the ALFA (Ø21.8 mm base), the Q2
 - The aluminium box shields the RAK's BLE PCB antenna: mount it directly behind a printed end plate and check pairing with the box closed.
 - The box is IP54: splash and dust resistant, not submersible. Fit an O-ring under every bulkhead nut.
 
-## 868 MHz rules in France and the EU
-
-Meshtastic's EU\_868 region uses 869.40–869.65 MHz at up to 27 dBm ERP with a 10% duty cycle, which is licence-free in France as a short-range device band. The firmware enforces the duty cycle on a rolling hour; never enable "Override Duty Cycle Limit" ([Meshtastic LoRa config](https://meshtastic.org/docs/configuration/radio/lora/)).
-
-| Parameter | Value | Practical effect |
-| --- | --- | --- |
-| Sub-band | ETSI band P, 869.40–869.65 MHz ([TTN EU868 summary](https://www.thethingsnetwork.org/docs/lorawan/regional-parameters/eu868/)) | One frequency slot only, centre 869.525 MHz ([radio settings](https://meshtastic.org/docs/overview/radio-settings/)) |
-| Max power | 500 mW (27 dBm) ERP | RAK4631 tops out at 22 dBm, so EUDs are always compliant with normal antennas |
-| Duty cycle | 10% per rolling hour | 360 s of airtime per node per hour; TAK traffic must stay lean |
-| Bandwidth | 250 kHz wide | SHORT\_TURBO and LONG\_TURBO (500 kHz) cannot be used; SHORT\_FAST and MEDIUM\_FAST (250 kHz) fit |
-
-ERP check, used for every antenna choice:
-
-```text
-ERP (dBm) = TX power (dBm) + antenna gain (dBi) − cable loss (dB) − 2.15
-```
-
-- EUD: 22 dBm + 2 dBi whip − 0.3 dB − 2.15 ≈ 21.6 dBm ERP. Antennas up to about 7 dBi stay legal.
-
-Preset airtime matters because of the 10% limit: SHORT\_FAST moves about 10.9 kbps and MEDIUM\_FAST about 3.5 kbps, against 1.1 kbps for the default LONG\_FAST ([preset table](https://d-central.tech/fr/meshtastic-modem-presets/)). A faster preset means shorter packets, more messages per hour, and less range per hop.
-
-This is a summary of published limits, not legal advice; check ARCEP's current SRD decision before raising TX power or fitting a higher-gain antenna.
-
 ## System architecture
 
 Each operator's iPhone pairs over Bluetooth with one EUD radio; the radios form a private LoRa mesh. A base radio on a Mac or Pi can later feed the same picture to TAK screens on a LAN.
@@ -140,7 +117,7 @@ At 869.5 MHz the wavelength is about 34.5 cm, so a quarter-wave element is about
 | Daily carry (default) | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 863–870 MHz omni, N-male | Ø21.8 × 177 mm, 5 dBi | Compact, screws straight onto the N bulkhead, no cable, very cheap | \~€9 |
 | Tactical alternate | [Taoglas FW.86.B.NTY.M Meteor](https://www.digikey.gr/en/products/detail/taoglas-limited/FW-86-B-NTY-M/7035227), 868 MHz flexible whip, N-male | 243 mm, 3.5 dBi, IP67 | Flexible steel-core whip shrugs off knocks and snags; same N mount as the ALFA, fully weatherproof | \~€18 |
 
-The Meteor needs a metal ground plane to perform; the ALFA does not. Both stay within the ERP limit above.
+The Meteor needs a metal ground plane to perform; the ALFA does not. Both stay within the EU 868 MHz ERP limit (see [Regulations]({% link docs/regulations.md %})).
 
 More options: see the [Antennas]({% link docs/hardware/antennas.md %}) page.
 

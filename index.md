@@ -31,6 +31,7 @@ Everything here is open. You can read it, build it, change it and contribute bac
 | [Hardware](docs/hardware/) | Radios, antennas, enclosures and off-grid power |
 | [Software](docs/software/) | Firmware, mesh routing, messaging apps and tools |
 | [Guides](docs/guides/) | Step-by-step builds and deployment notes |
+| [Regulations](docs/regulations/) | Radio rules for builders in France and the EU |
 
 ## Principles
 
