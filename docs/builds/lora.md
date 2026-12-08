@@ -13,13 +13,13 @@ Draft
 One body-worn 868 MHz Meshtastic radio in a rugged aluminium box, paired to an iPhone or iPad through iTAK.
 {: .fs-6 .fw-300 }
 
-This EUD (end-user device) build plan (October 2026) is written for builders in France: suppliers, prices and radio rules are French and EU (see [Regulations]({% link docs/regulations.md %})). For linking these radios with a HaLow mesh, see [HaLow ↔ LoRa bridging]({% link docs/builds/halow-bridging.md %}).
+This EUD (end-user device) build plan (October 2026) is written for builders in France: suppliers, prices and radio rules are French and EU (see [Regulations]({% link docs/regulations.md %})).
 
 ---
 
 ## Summary
 
-Build one body-worn EUD radio on Meshtastic (EU\_868): a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €190 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. The 1 W repeater is a separate build.
+Build one body-worn radio on Meshtastic: a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €190 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. I will ultimately present a 1W repeater as a separate build.
 
 The tactical look comes from the enclosure and accessories; the radio layer is open-source LoRa. That trade gives you iOS TAK integration and RAK parts, but not the frequency hopping, VHF/UHF power or low-detectability claims of commercial tactical mesh radios.
 
@@ -33,11 +33,11 @@ The tactical look comes from the enclosure and accessories; the radio layer is o
 
 Assumptions: you are in France, want text, position and markers (not voice), and your team uses Apple devices; Android ATAK users can join the same mesh with the Meshtastic ATAK plugin.
 
-## Chosen design: Hammond 1455J1201BK with printed end plates
+## Design: Hammond 1455 with printed end plates
 
 Each EUD lives in a [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk), a black anodised extruded aluminium box of 120 × 78 × 27 mm, with Hammond's two aluminium end plates swapped for 3D-printed ones. The top plate carries the LoRa N-type bulkhead, the GNSS SMA bulkhead and the Grayhill switch with a Kilo metal knob; the bottom plate carries the rugged USB-C.
 
-The 3D mock-up below shows the box with the ALFA antenna, the Q23 and the knob fitted. Drag to orbit, scroll or pinch to zoom. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
+The 3D mock-up below shows the box with the ALFA 868 antenna, the Waveshare Q23 GPS antenna and the rotary knob fitted. Drag to orbit, scroll or pinch to zoom. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
 
 <iframe id="lora-endplate-mockup" src="{{ '/assets/mockups/lora-endplate/' | relative_url }}" title="3D mock-up of the Hammond 1455J1201BK end plates" loading="lazy" style="width:100%;height:562px;border:1px solid #eeebee;border-radius:4px;"></iframe>
 <div class="mockup-controls" data-mockup-frame="lora-endplate-mockup">
@@ -82,9 +82,9 @@ TAK traffic never leaves the phone except through its own radio, because the Mes
 
 Meshtastic is chosen over MeshCore because it is the only one with a native TAK bridge on iOS; MeshCore can still be flashed to the same RAK hardware later if you change your mind.
 
-## Electronics bill of materials
+## Bill of materials
 
-Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK12501 GNSS bundle ($42.99), in the Hammond box with the panel hardware below.
+Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK12501 GNSS bundle, in the Hammond box with the panel hardware below.
 
 ### EUD (per node)
 
@@ -108,7 +108,7 @@ The RAK4631 3D models (STEP) for every board are linked from the starter-kit pag
 
 ## Antennas and RF
 
-The single biggest range upgrade is an antenna actually tuned to 868 MHz and worn high: Hexaspot measured about VSWR 3.5 on typical stock stubs against about 1.3 on a tuned whip ([Hexaspot](https://hexaspot.com/blogs/news/meshtastic-meshcore-whip-antenna-now-available-in-europe)). Gain matters less than tuning; a well-matched 3 dBi antenna beats a mistuned 6 dBi one ([EU868 antenna guide](https://hexaspot.com/blogs/news/maximise-your-meshtastic-range-the-complete-eu868-antenna-guide)).
+The single biggest range upgrade is an antenna actually tuned to 868 MHz and worn high. Gain matters less than tuning; a well-matched 3 dBi antenna beats a mistuned 6 dBi one.
 
 At 869.5 MHz the wavelength is about 34.5 cm, so a quarter-wave element is about 8.6 cm and a half-wave about 17 cm.
 
@@ -117,27 +117,20 @@ At 869.5 MHz the wavelength is about 34.5 cm, so a quarter-wave element is about
 | Daily carry (default) | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 863–870 MHz omni, N-male | Ø21.8 × 177 mm, 5 dBi | Compact, screws straight onto the N bulkhead, no cable, very cheap | \~€9 |
 | Tactical alternate | [Taoglas FW.86.B.NTY.M Meteor](https://www.digikey.gr/en/products/detail/taoglas-limited/FW-86-B-NTY-M/7035227), 868 MHz flexible whip, N-male | 243 mm, 3.5 dBi, IP67 | Flexible steel-core whip shrugs off knocks and snags; same N mount as the ALFA, fully weatherproof | \~€18 |
 
-The Meteor needs a metal ground plane to perform; the ALFA does not. Both stay within the EU 868 MHz ERP limit (see [Regulations]({% link docs/regulations.md %})).
+The Meteor needs a metal ground plane to perform; the ALFA does not.
 
 More options: see the [Antennas]({% link docs/hardware/antennas.md %}) page.
 
-Connector discipline:
+Connector discipline and testing:
 
 - Standardise on N female for LoRa and SMA female for GNSS on every radio; label anything RP-SMA and keep it out of the kit.
-- Tighten SMA by hand or with a torque wrench at about 0.5 N·m; overtightening cracks printed bosses.
 - Fit each bulkhead from the inside with an O-ring under the nut; the printed plate is 3 mm thick, thinned to 2 mm around the SMA so its short thread reaches the nut.
-- Use a right-angle SMA adapter only with a strain-relief bracket; it acts as a lever on the bulkhead.
-
-Placement and testing:
-
 - Wear the antenna vertical and above shoulder height; the body absorbs strongly at 868 MHz.
 - Keep the GPS patch facing the sky under 2 mm or less of plastic, at least 20 mm from the LoRa feed.
-- Buy one NanoVNA-H4 and sweep each antenna on its actual case and in hand; reject anything above VSWR 2.0 at 869.5 MHz.
-- An inline SAW filter (as ZBM2 sells) is optional for EUDs and worth it near cell masts.
 
 ## Power
 
-A 504050 cell, typically 1,000–1,200 mAh, would give roughly 2–4 days per EUD with GPS on smart-position, based on screenless RAK builds reporting about a week on 1,800–2,000 mAh without GPS. The flat \~3,000 mAh cell this build uses sits under the RAK19007 and has about 2.5–3× that capacity, so expect roughly 6–10 days if the stack fits the box's 24 mm height; treat both as estimates and measure in phase 5.
+A 504050 cell, typically 1,000–1,200 mAh, would give roughly 2–4 days per EUD with GPS on smart-position, based on screenless RAK builds reporting about a week on 1,800–2,000 mAh without GPS. The flat \~3,000 mAh cell this build uses sits under the RAK19007 and has about 2.5–3× that capacity, so expect roughly 6–10 days.
 
 How the RAK19007 handles power:
 
@@ -153,8 +146,7 @@ How the RAK19007 handles power:
 Rules:
 
 - Never charge LiPo below 0 °C; expect noticeably less capacity in winter. Keep EUDs inside a jacket or pouch in the cold.
-- Fit the cell with foam tape and a printed retaining rib so a drop cannot pull the JST plug; add a strain loop on the leads.
-- Avoid leaving LiPo EUDs on a dashboard in summer; that is also why PLA is excluded below.
+- You can fit the cell with foam tape and a printed retaining rib so a drop cannot pull the JST plug; add a strain loop on the leads.
 
 ## Enclosure: Hammond 1455J1201BK with printed end plates
 
@@ -191,9 +183,6 @@ There are three ways to make the end plates:
 - **CNC machine them** in aluminium through [JLCPCB's CNC service](https://jlccnc.com/) for a metal finish like Hammond's own plates. JLCPCB recommends STEP files for CNC work rather than STL ([JLCCNC file formats](https://jlccnc.com/help/article/introduction-of-stl-stp-file-formats)). The original design has a STEP file for each plate, and endplate.py, which regenerates them with new hole sizes or positions; these are not on this site yet.
 - **Drill Hammond's own plates.** The box comes with two 1.5 mm aluminium end plates. Print the [1:1 drilling template]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }}) (PDF, A4) at 100 %, check its 100 mm scale bar with a ruler, tape each drawing to the outside of a plate over the screw holes, then centre-punch and drill. The template's "How to use" notes list each step.
 
-[![The top and bottom plate drawings from the 1:1 drilling template, with hole positions and sizes]({{ '/assets/images/lora-drilling-template.png' | relative_url }})]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }})
-{: .drilling-template }
-
 Whichever way you choose, test-fit the N bulkhead, SMA bulkhead, switch and screws on a first plate before making the final set.
 
 ### Parts to buy (1 EUD + spares)
@@ -210,11 +199,10 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 
 **Antennas and RF**
 
-- [ ] **GPS antenna (go-to): Waveshare Q23 GNSS helix antenna, SMA male** × 1 — [Waveshare](https://www.waveshare.com/gnss-helical-antenna.htm?sku=35087) ($15.99) or [OpenELAB](https://openelab.io/products/waveshare-gnss-multi-band-quadrifilar-helix-antenna) (€17.80 incl. VAT, sold out at last check). 56 × 23 mm, IP67, active: 28 dB amplifier, 3.3–16 V, 13 mA. Before mounting it, check it gets a fix through the G port (RAK does not document whether the RAK12501 powers active antennas, and 3.3 V is the bottom of the Q23's range) and that its 23 mm body clears the knob
-- [ ] **Back-up GPS antennas** (only if the Q23 gets no fix or does not clear the knob) — [Uputronics GPS Stubby](https://store.uputronics.com/products/gps-stubby-antenna-sma-male-straight) (active, 18.5 × 67 mm, £25.20, ships from the UK so expect customs; the slimmest), passive [Taoglas TS.15.0111](https://www.taoglas.com/product/ts-15-0111-accura-passive-direct-mount-antenna-covering-all-gps-glonass-galileo-beidou-bands/) (27 × 60 mm, IP67, needs no power from the GPS module; order from a Taoglas distributor), or active [Siretta Delta 60](https://es.rs-online.com/web/p/antenas-gps/0790436) (12.4 × 50.4 mm, €141 excl. VAT at RS, RS no. 790-436)
-- [ ] **GCT CAB412RF-0100-A-1-E pigtail, I-PEX to SMA bulkhead, 100 mm** × 1 (+1) — [DigiKey](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137). One per radio for the GNSS SMA; confirm plain SMA female and fit an O-ring under each nut
 - [ ] **ALFA AOA-868-5ACM, 868 MHz 5 dBi, N-male** × 1 — [Galaxus](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769) or Getic (about €8.58 ex VAT); Ø21.8 × 177 mm, screws onto the top plate's N bulkhead
-- [ ] **N female D-flat bulkhead to I-PEX pigtail, 100–150 mm** × 1 (+1) — any EU RF shop; 5/8-24 thread with one flat, to match the top plate's D-hole
+- [ ] - [ ] **GPS antenna (go-to): Waveshare Q23 GNSS helix antenna, SMA male** × 1 — [Waveshare](https://www.waveshare.com/gnss-helical-antenna.htm?sku=35087) ($15.99) or [OpenELAB](https://openelab.io/products/waveshare-gnss-multi-band-quadrifilar-helix-antenna) (€17.80 incl. VAT, sold out at last check). 56 × 23 mm, IP67, active: 28 dB amplifier, 3.3–16 V, 13 mA. Before mounting it, check it gets a fix through the G port (RAK does not document whether the RAK12501 powers active antennas, and 3.3 V is the bottom of the Q23's range) and that its 23 mm body clears the knob
+- [ ] **I-PEX to SMA bulkhead, 100 mm** × 1 (+1) — [DigiKey](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137). One per radio for the GNSS SMA; confirm plain SMA female and fit an O-ring under each nut
+- [ ] **I-PEX to N female, 100–150 mm** × 1 (+1) — any EU RF shop; 5/8-24 thread with one flat, to match the top plate's D-hole
 
 **Case hardware**
 
