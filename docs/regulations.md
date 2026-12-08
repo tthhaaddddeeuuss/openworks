@@ -1,6 +1,6 @@
 ---
 title: Regulations
-nav_order: 8
+nav_order: 7
 permalink: /docs/regulations/
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Guides
-nav_order: 7
+nav_order: 6
 has_children: true
 permalink: /docs/guides/
 ---
@@ -8,6 +8,8 @@ permalink: /docs/guides/
 # Guides
 
 Step-by-step walkthroughs for building, configuring and deploying off-grid communication systems.
+
+- [For Dummies]({% link docs/guides/for-dummies.md %}): OpenMANET from zero, with every networking, radio and mesh concept explained for complete beginners.
 
 A good guide includes:
 

@@ -1,6 +1,7 @@
 ---
 title: For Dummies
-nav_order: 3
+parent: Guides
+nav_order: 1
 ---
 
 # For Dummies
