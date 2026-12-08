@@ -77,28 +77,12 @@ pre,.scroll{overflow-x:auto}
   </div>
 </section>
 
-<section class="band wrap grid">
+<section class="band wrap">
   <div>
     <h2 id="clrTitle">Clearance between neighbours</h2>
     <table class="stack"><thead><tr><th>Neighbours</th><th>Centres</th><th>Needs</th><th>Gap</th><th>Verdict</th></tr></thead><tbody id="clr"></tbody></table>
     <p class="note" style="margin-top:10px">"Needs" = touching distance of the widest overlapping parts, plus 1 mm between antennas, 1.5 mm at the USB cap and 4 mm around the knob for fingers.</p>
   </div>
-  <div>
-    <h2>Holes, seen from outside</h2>
-    <table class="stack"><thead><tr><th>Pos.</th><th>Part</th><th>X</th><th>Hole</th></tr></thead><tbody id="holes"></tbody></table>
-    <p class="note" style="margin-top:10px">X from plate centre, all holes on the centre line (Y = 0). Printed sizes include about 0.1 mm for shrink; for drilling aluminium use the connector datasheet size.</p>
-  </div>
-</section>
-
-<section class="band wrap">
-  <h2>Check before you print</h2>
-  <ul>
-    <li><b>Plate and screws match Hammond's end-plate drawing:</b> 78.00 × 27.00 mm, 4 × Ø3.50 holes on 70.02 × 19.02 mm, countersunk Ø5.72 × 82°. The print is 3 mm thick instead of 1.5 mm, so the #6 × 3/8" screws bite 1.5 mm less; 1/2" screws restore full grip.</li>
-    <li><b>USB-C hole is a placeholder</b> (Ø16.2, for the common 5/8-27 UNS / M16 rear-mount bodies). Send the exact CAZN listing and the hole gets matched to its drawing.</li>
-    <li><b>Grayhill 56</b> uses a 1/4-28 bushing in a round 6.45 mm hole. The plate is thinned to 2 mm around it and around the SMA, because both threads are short.</li>
-    <li><b>LoRa antenna</b> is the ALFA AOA-868-5ACM from ALFA's drawing: 177 mm tall, Ø21.8 knurled N-male nut and lower radome, flattening into a 21.5 mm wide paddle above about 85 mm. The Q23 (47 mm body) only meets the round lower part, leaving about 2 mm of air.</li>
-    <li><b>Inside the box</b>, the PCB-slot combs on the side walls and the screw channels in the corners limit how far out the connector bodies can sit (free width about 70 mm in the middle, about 59 mm near the top and bottom). The N bulkhead's rear body is modelled at Ø20; a slimmer one gains room. The connector bodies also fill the slot zone, so the RAK board must stop about 25 mm short of this plate.</li>
-  </ul>
 </section>
 
 <script type="module">
@@ -190,7 +174,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 
 async function show(key){current=key;
   for(const g of groups)world.remove(g);groups=[];matedMeshes=[];
-  const st=document.getElementById('status');st.textContent='Loading…';st.className='status';
+  const st=document.getElementById('status');st.textContent='Loading…';st.className='status';st.hidden=false;
   const L0=LAYOUTS[key];let allRows=[],holeRows=[];
   for(const end of['top','bottom']){const spec=L0[end];if(!spec)continue;const g=new THREE.Group();
     try{const geo=await loadSTL(spec.file);g.add(new THREE.Mesh(geo,M.plate))}catch(e){st.textContent='Plate model failed to load';}
@@ -201,9 +185,8 @@ async function show(key){current=key;
     world.add(g);groups.push(g)}
   setMated();
   document.getElementById('clr').innerHTML=allRows.map(r=>`<tr><td>${esc(INFO[r.a].name)} ↔ ${esc(INFO[r.b].name)}</td><td class="n">${r.d.toFixed(1)} mm</td><td class="n">${r.need.toFixed(1)} mm</td><td class="n">${r.gap>=0?'+':'−'}${Math.abs(r.gap).toFixed(1)} mm</td><td><span class="tag ${r.v}">${r.v==='bad'?'Parts collide':r.v==='tight'?'No finger room':'Fits'}</span></td></tr>`).join('')||'<tr><td colspan="5">Single part: nothing to clash with.</td></tr>';
-  document.getElementById('holes').innerHTML=holeRows.map((h,i)=>`<tr><td>${h.end==='bottom'?'—':i+1}</td><td>${esc(INFO[h.k].name)}${h.end==='bottom'?' <span class="note">(bottom plate)</span>':''}</td><td class="n">${h.x>=0?'+':'−'}${Math.abs(h.x).toFixed(1)}</td><td>${esc(INFO[h.k].hole)}</td></tr>`).join('');
   const nBad=allRows.filter(r=>r.v==='bad').length,nTight=allRows.filter(r=>r.v==='tight').length;
-  st.textContent=nBad?`${nBad} of ${allRows.length} neighbours collide`:nTight?'Fits, but tight':'Everything fits';st.className='status '+(nBad?'bad':'good');
+  if(st.textContent==='Loading…')st.hidden=true;
   view(key==='B'?'iso':'iso')}
 function setMated(){const on=document.getElementById('mated').checked;matedMeshes.forEach(m=>m.visible=on)}
 function view(v){const d=cv.clientWidth<600?560:470;if(v==='iso'){cam.position.set(d*.55,d*.35+70,d*.7);ctl.target.set(0,70,0)}
