@@ -993,5 +993,5 @@ General networking and radio background is standard material and uncited.
 
 ## Where to go next
 
-Having read this, the [HaLow build]({% link docs/builds/halow.md %}) will make sense: it puts two OpenMANET nodes together for France and the EU. From there, [HaLow ↔ LoRa bridging]({% link docs/builds/halow-bridging.md %}) links the mesh with LoRa radios, [RNode]({% link docs/builds/rnode.md %}) adds Reticulum on top, and [Regulations]({% link docs/regulations.md %}) covers the radio rules.
+Having read this, the [HaLow build]({% link docs/builds/halow.md %}) will make sense: it puts two OpenMANET nodes together for France and the EU. From there, [HaLow ↔ LoRa bridging]({% link docs/builds/halow-bridging.md %}) links the mesh with LoRa radios, [RNode]({% link docs/builds/rnode.md %}) adds Reticulum on top, and [Regulations]({% link docs/guides/regulations.md %}) covers the radio rules.
 

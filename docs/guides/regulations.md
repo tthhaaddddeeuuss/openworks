@@ -1,7 +1,7 @@
 ---
 title: Regulations
-nav_order: 7
-permalink: /docs/regulations/
+parent: Guides
+nav_order: 2
 ---
 
 # Regulations

@@ -10,6 +10,7 @@ permalink: /docs/guides/
 Step-by-step walkthroughs for building, configuring and deploying off-grid communication systems.
 
 - [For Dummies]({% link docs/guides/for-dummies.md %}): OpenMANET from zero, with every networking, radio and mesh concept explained for complete beginners.
+- [Regulations]({% link docs/guides/regulations.md %}): radio rules for builders in France and the EU, starting with 868 MHz LoRa.
 
 A good guide includes:
 

@@ -24,7 +24,7 @@ Open source radios and networks you can build, own and run yourself, for when th
 - **[Ridar]({% link docs/builds/ridar.md %})**: a receive-only box that puts Remote ID drones and ADS-B aircraft on an ATAK map, over one USB-C cable to an Android phone.
 - **[RNode]({% link docs/builds/rnode.md %})**: Reticulum over a €20 LoRa radio, an encrypted layer that spans HaLow, LoRa and the internet.
 
-Each build is written for builders in France and the EU. Supporting notes live under [Hardware]({% link docs/hardware/index.md %}), [Software]({% link docs/software/index.md %}), [Guides]({% link docs/guides/index.md %}) and [Regulations]({% link docs/regulations.md %}).
+Each build is written for builders in France and the EU. Supporting notes live under [Hardware]({% link docs/hardware/index.md %}), [Software]({% link docs/software/index.md %}), [Guides]({% link docs/guides/index.md %}) and [Regulations]({% link docs/guides/regulations.md %}).
 
 Everything here is open: read it, build it, change it, and [contribute back]({% link docs/contributing.md %}).
 

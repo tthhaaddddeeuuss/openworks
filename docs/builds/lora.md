@@ -13,7 +13,7 @@ Draft
 One body-worn 868 MHz Meshtastic radio in a rugged aluminium box, paired to an iPhone or iPad through iTAK.
 {: .fs-6 .fw-300 }
 
-This EUD (end-user device) build plan (October 2026) is written for builders in France: suppliers, prices and radio rules are French and EU (see [Regulations]({% link docs/regulations.md %})).
+This EUD (end-user device) build plan (October 2026) is written for builders in France: suppliers, prices and radio rules are French and EU (see [Regulations]({% link docs/guides/regulations.md %})).
 
 ---
 
