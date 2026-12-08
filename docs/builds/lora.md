@@ -31,7 +31,7 @@ The tactical look comes from the enclosure and accessories; the radio layer is o
 | Apple stack | Meshtastic iOS app + iTAK or TAK Aware | TAK server runs inside the Meshtastic app; no plugin needed |
 | Enclosure | Hammond 1455J1201BK black aluminium box (120 × 78 × 27 mm) with 3D-printed end plates, sealed Grayhill rotary switch, Kilo metal knob | Off-the-shelf metal body; only the two end plates are printed, and the top plate carries both antennas and the switch |
 | Antenna | ALFA AOA-868-5ACM 5 dBi on the N bulkhead for daily carry, Taoglas Meteor FW.86.B.NTY.M flexible whip as the tactical alternate | Tuned whips show VSWR near 1.3 vs about 3.5 for stock stubs |
-| Power | LiPo inside the box (504050, or larger if it fits), CAZN USB-C with cap on the bottom plate | About 2–4 days per charge on the stock cell |
+| Power | Flat \~3,000 mAh LiPo under the board, CAZN USB-C with cap on the bottom plate | About 6–10 days per charge (estimate) |
 
 Assumptions: you are in France, want text, position and markers (not voice), and your team uses Apple devices; Android ATAK users can join the same mesh with the Meshtastic ATAK plugin.
 
@@ -133,7 +133,7 @@ Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK
 | USB-C | CAZN rugged USB-C rear-mount panel connector with cap | 1 | Model to confirm; buy 1–2 spares per batch |
 | RF pigtails | N female D-flat bulkhead to I-PEX (LoRa) + GCT CAB412RF-0100-A-1-E, I-PEX to SMA bulkhead (GNSS) | 1 + 1 | O-ring under each nut |
 | Fasteners | #6 × 1/2" countersunk self-tapping screws, or ST3.5 × 13 countersunk (ISO 7050) | 8 | Hammond's own 3/8" screws are 1.5 mm short with a 3 mm plate |
-| Battery | 3.7 V LiPo 504050 with protection board, or a larger flat cell if it fits | 1 | JST PH 2.0; check polarity |
+| Battery | 3.7 V flat LiPo, about 3,000 mAh (8–10 × 40 × 60 mm class), with protection board; a 504050 cell if the stack does not fit | 1 | JST PH 2.0; check polarity |
 | Battery lead | 2.0 mm JST male/female pair | 1 | Spliced through the switch |
 | LoRa antenna | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 5 dBi, N-male, Ø21.8 × 177 mm | 1 | Screws straight onto the N bulkhead |
 | GPS antenna | Waveshare Q23 GNSS helix antenna, SMA male (back-ups listed under Parts to buy) | 1 | Or internal patch and a sealed SMA cap |
@@ -172,7 +172,7 @@ Placement and testing:
 
 ## Power
 
-The stock 504050 cell, typically 1,000–1,200 mAh, should give roughly 2–4 days per EUD with GPS on smart-position, based on screenless RAK builds reporting about a week on 1,800–2,000 mAh without GPS. A flat \~3,000 mAh cell under the RAK19007 has about 2.5–3× that capacity, so expect roughly 6–10 days if the stack fits the box's 24 mm height; treat both as estimates and measure in phase 5.
+A 504050 cell, typically 1,000–1,200 mAh, would give roughly 2–4 days per EUD with GPS on smart-position, based on screenless RAK builds reporting about a week on 1,800–2,000 mAh without GPS. The flat \~3,000 mAh cell this build uses sits under the RAK19007 and has about 2.5–3× that capacity, so expect roughly 6–10 days if the stack fits the box's 24 mm height; treat both as estimates and measure in phase 5.
 
 How the RAK19007 handles power:
 
@@ -220,7 +220,7 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 - [ ] **WisBlock Meshtastic Starter Kit, EU868, with RAK12501 GNSS + RAK1904** × 1 — [RAK store](https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit) ($42.99 bundle, ships worldwide). The RAK12500 is sold out, so buy the RAK12501. EU alternative for the kit without GNSS: [PileupDX](https://pileupdx.com/product/wisblock-meshtastic-starter-kit/) (€45.90, backorder)
 - [ ] **RAK12501 GNSS**, only if the kit is bought without it × 1 — [OpenELAB](https://openelab.io/products/rakwireless-rak12501-quectel-l76k-gnss-gps-location-module) (€13.64 incl. VAT, duties paid, 5–10 working days) or [Hexaspot](https://hexaspot.com/products/gnss-gps-location-module-quectel-l76k) (€9.89, backorder 1–3 weeks)
 - [ ] **Grayhill 56SD36-01-2-AJN** sealed rotary switch × 1 (+1 spare) — Mouser.fr, or Farnell France (order code 1190380)
-- [ ] **3.7 V LiPo with protection board and JST PH 2.0 plug** × 1 (+1) — 504050 size, from any EU LiPo shop; or [BerryBase LP-503562, 1,200 mAh](https://www.berrybase.de/en/lp-503562-lithium-polymer-lipo-battery-3.7v-1200mah-with-2-pin-jst-connector) (Germany) if it fits beside the board on a test fit. Check polarity against the RAK socket
+- [ ] **3.7 V flat LiPo, about 3,000 mAh, with protection board and JST PH 2.0 plug** × 1 (+1) — 8–10 × 40 × 60 mm class, from any EU LiPo shop. It sits under the RAK19007 if the stack clears the box's 24 mm height on a test fit; otherwise fall back to a 504050 cell. Check polarity against the RAK socket
 - [ ] **2.0 mm JST PH male/female lead pair** × 1 (+1) — any EU electronics shop; spliced through the switch
 
 **Antennas and RF**
@@ -442,7 +442,7 @@ One EUD comes to roughly €190 in parts, against $275 for an assembled 900 MHz 
 | Hammond 1455J1201BK enclosure | 1 | €17.80 | €18 |
 | Grayhill 56SD36-01-2-AJN sealed rotary switch | 1 | €30 (check DigiKey) | €30 |
 | Kilo DDS-50-4-6 metal knob | 1 | €14.44 | €14 |
-| LiPo 504050 (or larger) with PCM and JST PH | 1 | €8 | €8 |
+| Flat LiPo \~3,000 mAh with PCM and JST PH | 1 | €12 (estimate) | €12 |
 | N bulkhead to I-PEX pigtail (LoRa) | 1 | €6 | €6 |
 | GCT CAB412RF-0100-A-1-E pigtail, I-PEX to SMA (GNSS) | 1 | €6 | €6 |
 | CAZN rugged USB-C panel connector with cap | 1 | €10 (estimate) | €10 |
@@ -477,7 +477,7 @@ If you already own a printer with an enclosure and a VNA, the cash outlay drops 
 ### Open decisions
 
 - [ ] Sealed Grayhill 56SD switch at about €30 each, or the cheaper unsealed 56D?
-- [ ] Stock 504050 cell, or a thicker cell if the dummy-block test fit passes?
+- [ ] Does the \~3,000 mAh flat cell fit under the board on the dummy-block test fit, or fall back to a 504050 cell?
 - [ ] Base station with OpenTAKServer and MESH-API now, or after the field exercise?
 - [ ] Team colour scheme and callsign format for the ID plates
 
