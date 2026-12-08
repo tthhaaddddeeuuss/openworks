@@ -40,7 +40,7 @@ Open software
 
 ## How this site is organised
 
-- **[Ideas](ideas/)**: project concepts and proposals.
+- **[Builds](builds/)**: hands-on off-grid comms builds, from concept to working hardware.
 - **[Hardware](hardware/)**: components, radios, antennas and power.
 - **[Software](software/)**: firmware, routing and applications.
 - **[Guides](guides/)**: hands-on build and deployment walkthroughs.

@@ -11,13 +11,13 @@ _config.yml              Site settings (title, colours, navigation, search, foot
 index.md                 Home page
 docs/
   getting-started.md
-  ideas/                 One page per project idea (index.md is the section page)
+  builds/                One page per build (index.md is the section page)
   hardware/
   software/
   guides/
   faq.md
   contributing.md
-_templates/idea-template.md   Copy this to start a new idea page (not published)
+_templates/build-template.md  Copy this to start a new build page (not published)
 assets/images/           Logo, favicon and images
 _sass/custom/custom.scss Custom CSS overrides
 .github/workflows/pages.yml   Builds and deploys the site

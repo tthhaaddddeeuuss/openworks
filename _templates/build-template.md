@@ -1,16 +1,16 @@
 ---
-title: Sample Idea
-parent: Ideas
-nav_order: 1
+title: My Build Title
+parent: Builds
+nav_order: 10
 ---
 
-# Sample Idea
+# My Build Title
 {: .no_toc }
 
 Draft
 {: .label .label-yellow }
 
-A placeholder page that shows the layout for an idea. Replace it with your first real project.
+One-sentence summary of the build.
 {: .fs-6 .fw-300 }
 
 <details open markdown="block">
@@ -24,27 +24,17 @@ A placeholder page that shows the layout for an idea. Replace it with your first
 
 ## Problem
 
-What communication problem does this solve, and for whom?
-
 ## Proposed approach
-
-How would it work? A diagram or a short description of the system.
 
 ## Hardware
 
 | Component | Purpose | Notes |
 |:----------|:--------|:------|
-| Radio module | | |
-| Antenna | | |
-| Power | | |
+|           |         |       |
 
 ## Software
 
-Firmware, routing protocols and apps involved.
-
 ## Open questions
-
-- What still needs testing or research?
 
 ## Status and next steps
 

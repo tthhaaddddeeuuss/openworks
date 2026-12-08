@@ -27,7 +27,7 @@ Everything here is open. You can read it, build it, change it and contribute bac
 
 | Area | What it covers |
 |:-----|:---------------|
-| [Ideas](docs/ideas/) | Project concepts, from early sketches to working prototypes |
+| [Builds](docs/builds/) | Off-grid comms builds: LoRa, HaLow, RNode and more |
 | [Hardware](docs/hardware/) | Radios, antennas, enclosures and off-grid power |
 | [Software](docs/software/) | Firmware, mesh routing, messaging apps and tools |
 | [Guides](docs/guides/) | Step-by-step builds and deployment notes |

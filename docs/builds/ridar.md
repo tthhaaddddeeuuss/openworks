@@ -1,16 +1,16 @@
 ---
-title: My Idea Title
-parent: Ideas
-nav_order: 10
+title: Ridar
+parent: Builds
+nav_order: 3
 ---
 
-# My Idea Title
+# Ridar
 {: .no_toc }
 
 Draft
 {: .label .label-yellow }
 
-One-sentence summary of the idea.
+Summary of the Ridar build goes here.
 {: .fs-6 .fw-300 }
 
 <details open markdown="block">
@@ -22,9 +22,13 @@ One-sentence summary of the idea.
 
 ---
 
-## Problem
+## Overview
 
-## Proposed approach
+What Ridar is, what problem it solves, and who it is for.
+
+## How it works
+
+A short description or diagram of the system.
 
 ## Hardware
 
@@ -34,7 +38,7 @@ One-sentence summary of the idea.
 
 ## Software
 
-## Open questions
+Firmware, protocols and apps involved.
 
 ## Status and next steps
 

@@ -11,7 +11,7 @@ Ideas, build logs, corrections and photos are all welcome.
 
 - **Suggest an idea**: open an issue on [GitHub](https://github.com/tthhaaddddeeuuss/openworks/issues) describing it.
 - **Improve a page**: use the *Edit this page on GitHub* link at the bottom of any page.
-- **Add a project**: copy `_templates/idea-template.md` into `docs/ideas/`, fill it in and open a pull request.
+- **Add a build**: copy `_templates/build-template.md` into `docs/builds/`, fill it in and open a pull request.
 
 ## Writing pages
 
