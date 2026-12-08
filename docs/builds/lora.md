@@ -19,7 +19,7 @@ This EUD (end-user device) build plan (October 2026) is written for builders in 
 
 ## Summary
 
-Build one body-worn EUD radio on Meshtastic (EU\_868): a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €200 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. The 1 W repeater is a separate build.
+Build one body-worn EUD radio on Meshtastic (EU\_868): a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €190 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. The 1 W repeater is a separate build.
 
 The tactical look comes from the enclosure and accessories; the radio layer is open-source LoRa. That trade gives you iOS TAK integration and RAK parts, but not the frequency hopping, VHF/UHF power or low-detectability claims of commercial tactical mesh radios.
 
@@ -30,7 +30,7 @@ The tactical look comes from the enclosure and accessories; the radio layer is o
 | Modem preset | SHORT\_FAST (250 kHz), MEDIUM\_FAST for range | SHORT\_TURBO is 500 kHz and does not fit the 250 kHz EU sub-band |
 | Apple stack | Meshtastic iOS app + iTAK or TAK Aware | TAK server runs inside the Meshtastic app; no plugin needed |
 | Enclosure | Hammond 1455J1201BK black aluminium box (120 × 78 × 27 mm) with 3D-printed end plates, sealed Grayhill rotary switch, Kilo metal knob | Off-the-shelf metal body; only the two end plates are printed, and the top plate carries both antennas and the switch |
-| Antenna | ALFA AOA-868-5ACM 5 dBi on the N bulkhead for daily carry, Taoglas Meteor FW.86.B.NTY.M flexible whip as the tactical alternate, plus remote shoulder antenna option | Tuned whips show VSWR near 1.3 vs about 3.5 for stock stubs |
+| Antenna | ALFA AOA-868-5ACM 5 dBi on the N bulkhead for daily carry, Taoglas Meteor FW.86.B.NTY.M flexible whip as the tactical alternate | Tuned whips show VSWR near 1.3 vs about 3.5 for stock stubs |
 | Power | LiPo inside the box (504050, or larger if it fits), CAZN USB-C with cap on the bottom plate | About 2–4 days per charge on the stock cell |
 
 Assumptions: you are in France, want text, position and markers (not voice), and your team uses Apple devices; Android ATAK users can join the same mesh with the Meshtastic ATAK plugin.
@@ -182,9 +182,7 @@ How the RAK19007 handles power:
 
 | Option | Size | Pros | Cons | Use for |
 | --- | --- | --- | --- | --- |
-| Flat LiPo 2,000 mAh (103454) | 56 × 34.5 × 10.3 mm | Proven fit in M1-size cases | \~4 days with GPS | Larger cell, if the test fit passes |
 | Flat LiPo \~3,000 mAh (e.g. 8–10 mm × 40 × 60 mm class) | Sits under the RAK19007 footprint | Best size-to-runtime | Not field-swappable | Under the board, if the stack fits the box's 24 mm height |
-| 18650 cell in a holder, 3,000–3,500 mAh | 18.5 × 65 mm | Replaceable cells, robust casing | Adds \~10 mm thickness; needs secure clamp | A "brick" variant |
 | External USB-C power bank via tether cable | Any | Long missions, no internal heat | Cable to manage | Extended ops |
 
 Rules:
@@ -227,7 +225,6 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 
 **Antennas and RF**
 
-- [ ] **868 MHz flexible whip, SMA male** × 1 (spare) — [Hexaspot GIZONT GT-800](https://hexaspot.com/products/flexible-lora-antenna-868mhz) (Netherlands), tuned for 868 MHz
 - [ ] **GPS antenna (go-to): Waveshare Q23 GNSS helix antenna, SMA male** × 1 — [Waveshare](https://www.waveshare.com/gnss-helical-antenna.htm?sku=35087) ($15.99) or [OpenELAB](https://openelab.io/products/waveshare-gnss-multi-band-quadrifilar-helix-antenna) (€17.80 incl. VAT, sold out at last check). 56 × 23 mm, IP67, active: 28 dB amplifier, 3.3–16 V, 13 mA. Before mounting it, check it gets a fix through the G port (RAK does not document whether the RAK12501 powers active antennas, and 3.3 V is the bottom of the Q23's range) and that its 23 mm body clears the knob
 - [ ] **Back-up GPS antennas** (only if the Q23 gets no fix or does not clear the knob) — [Uputronics GPS Stubby](https://store.uputronics.com/products/gps-stubby-antenna-sma-male-straight) (active, 18.5 × 67 mm, £25.20, ships from the UK so expect customs; the slimmest), passive [Taoglas TS.15.0111](https://www.taoglas.com/product/ts-15-0111-accura-passive-direct-mount-antenna-covering-all-gps-glonass-galileo-beidou-bands/) (27 × 60 mm, IP67, needs no power from the GPS module; order from a Taoglas distributor), or active [Siretta Delta 60](https://es.rs-online.com/web/p/antenas-gps/0790436) (12.4 × 50.4 mm, €141 excl. VAT at RS, RS no. 790-436)
 - [ ] **GCT CAB412RF-0100-A-1-E pigtail, I-PEX to SMA bulkhead, 100 mm** × 1 (+1) — [DigiKey](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137). One per radio for the GNSS SMA; confirm plain SMA female and fit an O-ring under each nut
@@ -437,7 +434,7 @@ Order only the starter kit, a whip and filament for phase 1; place the rest of t
 
 ## Budget
 
-One EUD comes to roughly €200 in parts, against $275 for an assembled 900 MHz Sunkworks unit, plus about €165 in tools and kit you keep; a Beartooth MKII Plus starts at $1,250 ([GoTAK](https://getgotak.com/)). RAK prices are the store's USD list prices; everything else is an approximate EU street price before shipping and VAT differences.
+One EUD comes to roughly €190 in parts, against $275 for an assembled 900 MHz Sunkworks unit, plus about €165 in tools and kit you keep; a Beartooth MKII Plus starts at $1,250 ([GoTAK](https://getgotak.com/)). RAK prices are the store's USD list prices; everything else is an approximate EU street price before shipping and VAT differences.
 
 | Line | Qty | Unit (approx.) | Total (approx.) |
 | --- | --- | --- | --- |
@@ -453,8 +450,7 @@ One EUD comes to roughly €200 in parts, against $275 for an assembled 900 MHz 
 | ALFA AOA-868-5ACM, N-male | 1 | €8.58 | €9 |
 | Waveshare Q23 GNSS helix antenna, SMA male | 1 | €17.80 | €18 |
 | Black ASA or PETG filament | 1 spool | €25 | €25 |
-| Remote shoulder antenna parts (RG316, bulkhead, clip) | 1 | €12 | €12 |
-| **Parts subtotal** |  |  | **≈ €200** |
+| **Parts subtotal** |  |  | **≈ €190** |
 | NanoVNA-H4 | 1 | €60 | €60 |
 | Hardened 0.4 mm nozzle, countersink bit | 1 | €35 | €35 |
 | USB-C power meter, crimp tool for SMA | 1 | €40 | €40 |
