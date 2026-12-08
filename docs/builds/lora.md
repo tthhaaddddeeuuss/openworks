@@ -200,11 +200,13 @@ Buy the box, print the two end plates, fit the connectors to the plates, then sl
 | --- | --- | --- | --- |
 | [hammond1455J\_endplate\_B\_top\_N-GNSS-PWR.stl]({{ '/assets/files/lora/hammond1455J_endplate_B_top_N-GNSS-PWR.stl' | relative_url }}) | Top | N Ø16.3 D-flat, SMA Ø6.6 D-flat, switch Ø6.6 | LORA, GNSS, PWR |
 | [hammond1455J\_endplate\_B\_bottom\_USB.stl]({{ '/assets/files/lora/hammond1455J_endplate_B_bottom_USB.stl' | relative_url }}) | Bottom | USB-C Ø16.2 (placeholder) | USB |
-| hammond1455J\_endplate\_D\_blank.stl | Spare | Screw holes only | None |
+| [hammond1455J\_endplate\_D\_blank.stl]({{ '/assets/files/lora/hammond1455J_endplate_D_blank.stl' | relative_url }}) | Spare | Screw holes only | None |
 
-Click a file name above to download the top or bottom plate: binary STL in millimetres, outside face down and ready to slice. The USB-C hole is still a placeholder, so check it against the CAZN connector before printing the bottom plate.
+Click a file name above to download it: binary STL in millimetres, outside face down and ready to slice. The USB-C hole is still a placeholder, so check it against the CAZN connector before printing the bottom plate. The blank plate has the same outline, screw holes and countersinks as the other two.
 
-The original design also has a matching STEP file for each STL, and endplate.py regenerates them with new hole sizes or positions. hammond1455J\_drilling\_template\_1to1.pdf is a 1:1 template for drilling Hammond's aluminium plates instead. The spare blank plate, the STEP files, endplate.py and the drilling template are not on this site yet.
+To drill Hammond's own aluminium plates instead, print the [1:1 drilling template]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }}) (PDF, A4) at 100 % and check its 100 mm scale bar with a ruler first.
+
+The original design also has a STEP file for each plate and endplate.py, which regenerates them with new hole sizes or positions; these are not on this site yet.
 
 Print in black ASA (UV-stable outdoors) or PETG, outside face down as exported, 0.2 mm layers, 5 walls or 100 % infill; each plate takes about 30 minutes. Test-fit the N bulkhead, SMA bulkhead, switch and screws on a first print before the final one.
 
