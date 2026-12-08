@@ -41,7 +41,16 @@ Each EUD lives in a [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201b
 
 The 3D mock-up below shows the box with the ALFA antenna, the Q23 and the knob fitted. Drag to orbit, scroll or pinch to zoom. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
 
-<iframe src="{{ '/assets/mockups/lora-endplate/' | relative_url }}" title="3D mock-up of the Hammond 1455J1201BK end plates" loading="lazy" style="width:100%;height:775px;border:1px solid #eeebee;border-radius:4px;"></iframe>
+<iframe id="lora-endplate-mockup" src="{{ '/assets/mockups/lora-endplate/' | relative_url }}?embed" title="3D mock-up of the Hammond 1455J1201BK end plates" loading="lazy" style="width:100%;height:562px;border:1px solid #eeebee;border-radius:4px;"></iframe>
+<div class="mockup-controls" data-mockup-frame="lora-endplate-mockup">
+  <label><input type="checkbox" data-target="mated" checked> Mated parts (antennas, cap, knob)</label>
+  <label><input type="checkbox" data-target="xray" checked> See-through box</label>
+  <span class="mockup-views">
+    <button type="button" class="btn" data-target="vIso">3/4 view</button>
+    <button type="button" class="btn" data-target="vTop">Plate face</button>
+    <button type="button" class="btn" data-target="vSide">Side</button>
+  </span>
+</div>
 
 ### Measured fit
 

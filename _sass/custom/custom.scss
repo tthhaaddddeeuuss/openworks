@@ -6,3 +6,30 @@
   cursor: pointer;
   accent-color: $purple-000;
 }
+
+// Controls under an embedded 3D mock-up (see assets/js/mockup-controls.js).
+.mockup-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-2 $sp-5;
+  margin: $sp-3 0 $sp-6;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-2;
+    cursor: pointer;
+  }
+
+  input[type="checkbox"] {
+    cursor: pointer;
+    accent-color: $purple-000;
+  }
+
+  .mockup-views {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: $sp-2;
+  }
+}
