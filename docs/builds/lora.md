@@ -19,7 +19,7 @@ This EUD (end-user device) build plan (October 2026) is written for builders in 
 
 ## Summary
 
-Build one body-worn radio on Meshtastic: a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €190 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. I will ultimately present a 1W repeater as a separate build.
+Build one body-worn radio on Meshtastic: a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €165 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. I will ultimately present a 1W repeater as a separate build.
 
 The tactical look comes from the enclosure and accessories; the radio layer is open-source LoRa. That trade gives you iOS TAK integration and RAK parts, but not the frequency hopping, VHF/UHF power or low-detectability claims of commercial tactical mesh radios.
 
@@ -404,7 +404,7 @@ Order only the starter kit, a whip and filament for phase 1; place the rest of t
 
 ## Budget
 
-One EUD comes to roughly €190 in parts, against $275 for an assembled 900 MHz Sunkworks unit, plus about €165 in tools and kit you keep; a Beartooth MKII Plus starts at $1,250 ([GoTAK](https://getgotak.com/)). RAK prices are the store's USD list prices; everything else is an approximate EU street price before shipping and VAT differences.
+One EUD comes to roughly €165 in parts, against $275 for an assembled 900 MHz Sunkworks unit, plus about €165 in tools and kit you keep; a Beartooth MKII Plus starts at $1,250 ([GoTAK](https://getgotak.com/)). RAK prices are the store's USD list prices; everything else is an approximate EU street price before shipping and VAT differences.
 
 | Line | Qty | Unit (approx.) | Total (approx.) |
 | --- | --- | --- | --- |
@@ -419,8 +419,7 @@ One EUD comes to roughly €190 in parts, against $275 for an assembled 900 MHz 
 | Countersunk screws and O-rings | 1 set | €2.50 | €3 |
 | ALFA AOA-868-5ACM, N-male | 1 | €8.58 | €9 |
 | Waveshare Q23 GNSS helix antenna, SMA male | 1 | €17.80 | €18 |
-| Black ASA or PETG filament | 1 spool | €25 | €25 |
-| **Parts subtotal** |  |  | **≈ €190** |
+| **Parts subtotal** |  |  | **≈ €165** |
 | NanoVNA-H4 | 1 | €60 | €60 |
 | Hardened 0.4 mm nozzle, countersink bit | 1 | €35 | €35 |
 | USB-C power meter, crimp tool for SMA | 1 | €40 | €40 |
