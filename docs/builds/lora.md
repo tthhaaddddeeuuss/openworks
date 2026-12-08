@@ -27,8 +27,6 @@ The tactical look comes from the enclosure and accessories; the radio layer is o
 | --- | --- | --- |
 | Mesh firmware | Meshtastic 2.7.x stable, 2.8.x when it leaves alpha | Only open stack with a native TAK bridge on iOS; MeshCore has no TAK path |
 | EUD radio | RAK4631 (nRF52840 + SX1262, 22 dBm) on RAK19007 | Low power, WisBlock slots for GNSS; already inside the EU power limit |
-| Modem preset | SHORT\_FAST (250 kHz), MEDIUM\_FAST for range | SHORT\_TURBO is 500 kHz and does not fit the 250 kHz EU sub-band |
-| Apple stack | Meshtastic iOS app + iTAK or TAK Aware | TAK server runs inside the Meshtastic app; no plugin needed |
 | Enclosure | Hammond 1455J1201BK black aluminium box (120 × 78 × 27 mm) with 3D-printed end plates, sealed Grayhill rotary switch, Kilo metal knob | Off-the-shelf metal body; only the two end plates are printed, and the top plate carries both antennas and the switch |
 | Antenna | ALFA AOA-868-5ACM 5 dBi on the N bulkhead for daily carry, Taoglas Meteor FW.86.B.NTY.M flexible whip as the tactical alternate | Tuned whips show VSWR near 1.3 vs about 3.5 for stock stubs |
 | Power | Flat \~3,000 mAh LiPo under the board, CAZN USB-C with cap on the bottom plate | About 6–10 days per charge (estimate) |
@@ -51,16 +49,6 @@ The 3D mock-up below shows the box with the ALFA antenna, the Q23 and the knob f
     <button type="button" class="btn" data-target="vSide">Side</button>
   </span>
 </div>
-
-### Measured fit
-
-| Item | Value |
-| --- | --- |
-| Box outside | 120 × 78 × 27 mm, black (RAL 9005), IP54 as sold |
-| Box inside | 75 × 24 mm, PCB slots on both side walls |
-| Hammond end plate | 78.00 × 27.00 × 1.50 mm, 4 × Ø3.50 holes on 70.02 × 19.02 mm, countersunk Ø5.72 × 82° |
-| Printed end plate | 77.9 × 26.9 × 3.0 mm, thinned to 2.0 mm around the SMA and the switch |
-| Free width for connector bodies inside | About 70 mm at mid-height, about 59 mm near the top and bottom walls |
 
 ### Holes, seen from outside
 
