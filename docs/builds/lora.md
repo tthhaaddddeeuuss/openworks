@@ -172,7 +172,7 @@ Placement and testing:
 
 ## Power
 
-The stock 504050 cell, typically 1,000–1,200 mAh, should give roughly 2–4 days per EUD with GPS on smart-position, based on screenless RAK builds reporting about a week on 1,800–2,000 mAh without GPS. A 1,500–2,000 mAh flat cell roughly doubles that if it fits in the box; treat both as estimates and measure in phase 5.
+The stock 504050 cell, typically 1,000–1,200 mAh, should give roughly 2–4 days per EUD with GPS on smart-position, based on screenless RAK builds reporting about a week on 1,800–2,000 mAh without GPS. A flat \~3,000 mAh cell under the RAK19007 has about 2.5–3× that capacity, so expect roughly 6–10 days if the stack fits the box's 24 mm height; treat both as estimates and measure in phase 5.
 
 How the RAK19007 handles power:
 
