@@ -1,2 +1,8 @@
 // Custom styles for OpenWorks. Loaded after the theme's own styles.
 // Add your own CSS overrides here.
+
+// Checklist boxes are clickable (see assets/js/checklists.js).
+.task-list-item-checkbox {
+  cursor: pointer;
+  accent-color: $purple-000;
+}
