@@ -39,9 +39,9 @@ Assumptions: you are in France, want text, position and markers (not voice), and
 
 Each EUD lives in a [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk), a black anodised extruded aluminium box of 120 × 78 × 27 mm, with Hammond's two aluminium end plates swapped for 3D-printed ones. The top plate carries the LoRa N-type bulkhead, the GNSS SMA bulkhead and the Grayhill switch with a Kilo metal knob; the bottom plate carries the rugged USB-C.
 
-The 3D mock-up below shows the box with the ALFA antenna, the Q23 and the knob fitted. Drag to orbit, scroll or pinch to zoom; the table under the model lists the clearance between neighbouring parts. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
+The 3D mock-up below shows the box with the ALFA antenna, the Q23 and the knob fitted. Drag to orbit, scroll or pinch to zoom. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
 
-<iframe src="{{ '/assets/mockups/lora-endplate/' | relative_url }}" title="3D mock-up of the Hammond 1455J1201BK end plates" loading="lazy" style="width:100%;height:900px;border:1px solid #eeebee;border-radius:4px;"></iframe>
+<iframe src="{{ '/assets/mockups/lora-endplate/' | relative_url }}" title="3D mock-up of the Hammond 1455J1201BK end plates" loading="lazy" style="width:100%;height:775px;border:1px solid #eeebee;border-radius:4px;"></iframe>
 
 ### Measured fit
 
