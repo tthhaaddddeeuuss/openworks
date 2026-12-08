@@ -33,3 +33,28 @@
     gap: $sp-2;
   }
 }
+
+// 3D views of the printable STL files
+.stl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: $sp-4;
+  margin: $sp-4 0 $sp-6;
+
+  figure { margin: 0; }
+
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid #eeebee;
+    border-radius: 4px;
+  }
+
+  figcaption {
+    margin-top: $sp-2;
+    font-size: $font-size-3;
+    color: $grey-dk-000;
+    text-align: center;
+  }
+}

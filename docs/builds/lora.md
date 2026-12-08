@@ -168,7 +168,22 @@ Buy the box, print the two end plates, fit the connectors to the plates, then sl
 | [hammond1455J\_endplate\_B\_bottom\_USB.stl]({{ '/assets/files/lora/hammond1455J_endplate_B_bottom_USB.stl' | relative_url }}) | Bottom | USB-C Ø16.2 (placeholder) | USB |
 | [hammond1455J\_endplate\_D\_blank.stl]({{ '/assets/files/lora/hammond1455J_endplate_D_blank.stl' | relative_url }}) | Spare | Screw holes only | None |
 
-Click a file name above to download it: binary STL in millimetres, outside face down and ready to slice. The USB-C hole is still a placeholder, so check it against the CAZN connector before printing the bottom plate. The blank plate has the same outline, screw holes and countersinks as the other two.
+<div class="stl-grid">
+  <figure>
+    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_endplate_B_top_N-GNSS-PWR.stl" title="3D view of the top end plate" loading="lazy"></iframe>
+    <figcaption>Top plate: N, GNSS and switch</figcaption>
+  </figure>
+  <figure>
+    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_endplate_B_bottom_USB.stl" title="3D view of the bottom end plate" loading="lazy"></iframe>
+    <figcaption>Bottom plate: USB-C</figcaption>
+  </figure>
+  <figure>
+    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_endplate_D_blank.stl" title="3D view of the blank end plate" loading="lazy"></iframe>
+    <figcaption>Spare blank plate</figcaption>
+  </figure>
+</div>
+
+Drag a view to turn the plate. Click a file name in the table to download it: binary STL in millimetres, outside face down and ready to slice. The USB-C hole is still a placeholder, so check it against the CAZN connector before printing the bottom plate. The blank plate has the same outline, screw holes and countersinks as the other two.
 
 To drill Hammond's own aluminium plates instead, print the [1:1 drilling template]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }}) (PDF, A4) at 100 % and check its 100 mm scale bar with a ruler first.
 

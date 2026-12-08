@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>End plate 3D view</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#msg{position:absolute;inset:0;display:grid;place-items:center;font:14px system-ui,sans-serif;color:#5c5962}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="msg">Loading…</div>
+<script type="importmap">{"imports":{"three":"../lib/three-0.160.0/build/three.module.js","three/addons/":"../lib/three-0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const msg=document.getElementById('msg');
+const name=new URLSearchParams(location.search).get('f')||'';
+if(!/^[\w.-]+\.stl$/.test(name)){msg.textContent='No file';throw new Error('bad file name');}
+
+// Binary STL: 80-byte header, uint32 triangle count, 50 bytes per triangle.
+function parseSTL(buf){
+  const dv=new DataView(buf),n=dv.getUint32(80,true);
+  if(84+50*n!==buf.byteLength)throw new Error('not a binary STL');
+  const pos=new Float32Array(n*9);
+  for(let i=0;i<n;i++){const o=84+50*i+12;for(let j=0;j<9;j++)pos[i*9+j]=dv.getFloat32(o+4*j,true);}
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  g.computeVertexNormals();
+  return g;
+}
+
+const cv=document.getElementById('cv');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8a8a,1.6));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-60,120,90);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffffff,0.8);rim.position.set(80,40,-60);scene.add(rim);
+const cam=new THREE.PerspectiveCamera(30,1,1,2000);
+const ctl=new OrbitControls(cam,cv);
+ctl.enablePan=false;ctl.minDistance=60;ctl.maxDistance=600;
+
+function draw(){renderer.render(scene,cam);}
+function size(){const w=cv.clientWidth,h=Math.max(cv.clientHeight,1);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw();}
+addEventListener('resize',size);
+ctl.addEventListener('change',draw);
+
+fetch('../../files/lora/'+name).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();}).then(buf=>{
+  const g=parseSTL(buf);
+  g.rotateX(Math.PI/2);            // printed face-down: stand the outside face up, toward the viewer
+  g.center();
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x3a3a3e,roughness:.58,metalness:.05}));
+  scene.add(m);
+  // Default 3/4 view: in front, to the right and above, framed on the plate's 78 mm width.
+  const d=122;cam.position.set(d*.5,d*.66,d*.72);ctl.target.set(0,0,0);ctl.update();
+  msg.remove();size();
+}).catch(e=>{msg.textContent='Could not load the model';console.error(e);});
+size();
+</script>
+</body>
+</html>
