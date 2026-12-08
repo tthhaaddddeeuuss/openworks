@@ -13,16 +13,16 @@ Draft
 Black industrial knobs for the Grayhill 56 series rotary switch, the power switch on the LoRa radio.
 {: .fs-6 .fw-300 }
 
-This procurement report (December 2026) lists knobs with a 1/8" bore that can be bought one at a time for delivery in France. The [LoRa build]({% link docs/builds/lora.md %}) settled on the Kilo DDS-50-4-6 metal knob listed below.
+This procurement report (December 2026) lists knobs with a 1/8" bore that can be bought one at a time for delivery in France.
 
 ---
 
 ## Recommendation
 
-**Best choice for the power switch: Grayhill 11K5028-JMNB**, Grayhill's own black bar-pointer knob for a 1/8" shaft. It costs €12.53 at DigiKey France, with 225 in stock. It was designed for Grayhill's 1/8" shafts and clamps with set screws. The 27.7 mm bar makes ON and OFF easy to read, even with gloves.
+**Default choice for the power switch: Kilo DDS-50-4-6**, the knob used in the [LoRa build]({% link docs/builds/lora.md %}). It is black matte anodised aluminium with a knurled grip and an arrow on its 17.4 mm skirt, made for a 1/8" shaft and clamped with two 6-32 set screws. It costs €14.44 at DigiKey France, with 14 in stock. The skirt hides the bushing nut, and the arrow shows ON or OFF at a glance.
 
+- **Plastic alternative:** Grayhill 11K5028-JMNB, Grayhill's own black nylon bar-pointer knob, €12.53 at DigiKey France (225 in stock). It was designed for Grayhill's 1/8" shafts and clamps with set screws, and its 27.7 mm bar makes ON and OFF easy to read, even with gloves.
 - **True mil-spec look:** EHC MS91528-1P1B, a matte-black pointer, €9.49 at Farnell France. Farnell France showed only 1 unit (US stock, 25-week lead time), so order it now or treat it as a bonus. The MS91528-1F1B (skirted, arrow on a dial, €11.87, 30 in stock) is the in-stock mil-spec fallback.
-- **Metal:** Kilo DDS-50-4-6, black matte anodised aluminium with a skirt arrow, €14.44 at DigiKey France (14 in stock).
 - **Cheapest test part:** Davies 1400-R, a black phenolic pointer for €2.61 (484 in stock).
 
 One DigiKey France basket of those (about €62) passes the €50 free-delivery threshold and arrives duty-paid in about 3 days.
@@ -48,13 +48,13 @@ Eleven black knobs are made with a 1/8" bore and can be bought one at a time for
 
 | Knob | Style | Body | Size (mm) | Fixing | €/pc ex VAT | Stock seen | Where to buy (order code) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Grayhill 11K5028-JMNB](https://www.digikey.fr/en/products/detail/grayhill-inc/11K5028-JMNB/1860233) — top pick | Bar pointer | Black nylon | 27.7 long, about 18 tall ([dims](https://www.arrow.com/en/products/11k5028-kmnb/grayhill)) | Metal insert, set screws | 12.53 | 225 | DigiKey FR GH7662-ND; RS 878-0268 |
+| [Grayhill 11K5028-JMNB](https://www.digikey.fr/en/products/detail/grayhill-inc/11K5028-JMNB/1860233) — plastic alternative | Bar pointer | Black nylon | 27.7 long, about 18 tall ([dims](https://www.arrow.com/en/products/11k5028-kmnb/grayhill)) | Metal insert, set screws | 12.53 | 225 | DigiKey FR GH7662-ND; RS 878-0268 |
 | [Grayhill 11K5015-JMNB](https://www.digikey.fr/en/products/detail/grayhill-inc/11K5015-JMNB/1534742) | Knurled, skirt with arrow | Black nylon | 22.7 skirt, 16.8 tall | Metal insert, set screws | 9.91 | 152 | DigiKey FR GH7337-ND |
 | [Grayhill 11K5015-JCNB](https://www.digikey.fr/en/products/detail/grayhill-inc/11K5015-JCNB/2677916) | Same as above | Black nylon | 22.7 skirt, 16.8 tall | Push-on spring clip | 5.98 | 405 | DigiKey FR GH7630-ND; Mouser 706-11K5015-JCNB |
 | [EHC MS91528-1P1B](https://fr.farnell.com/ehc-electronic-hardware/ms91528-1p1b/pointer-bar-knob-3-175mm/dp/3848899) — mil-spec | MIL pointer, matte | Black plastic | 17.8 body, about 26 long, about 15.5 tall | 2 set screws | 9.49 | 1 (US stock), 25-week lead time | Farnell FR 3848899 |
 | [EHC MS91528-1F1B](https://fr.farnell.com/ehc-electronic-hardware/ms91528-1f1b/round-skirted-knob-w-arrow-ind/dp/4690760) — mil-spec | Skirted, dial with arrow | Black plastic | 17.8 | 2 set screws | 11.87 | 30 | Farnell FR 4690760 |
 | [EHC MS91528-1K1B](https://fr.farnell.com/ehc-electronic-hardware/ms91528-1k1b/round-pointer-skirted-knob-3-175mm/dp/4690783) — mil-spec | Skirted bar pointer | Black plastic | 17.8 | 2 set screws | 9.60 | 0, 24-week lead time | Farnell FR 4690783 |
-| [Kilo DDS-50-4-6](https://www.digikey.fr/en/products/detail/kilo-international/DDS-50-4-6/305314) — metal | Knurled, skirt with arrow | Black matte anodised aluminium | 12.7 grip, 17.4 skirt, 15.9 tall | 2 × 6-32 set screws | 14.44 | 14 | DigiKey FR 226-4020-ND |
+| [Kilo DDS-50-4-6](https://www.digikey.fr/en/products/detail/kilo-international/DDS-50-4-6/305314) — default | Knurled, skirt with arrow | Black matte anodised aluminium | 12.7 grip, 17.4 skirt, 15.9 tall | 2 × 6-32 set screws | 14.44 | 14 | DigiKey FR 226-4020-ND |
 | [Kilo DDS-75-4-6](https://www.digikey.fr/en/products/detail/kilo-international/DDS-75-4-6/305217) — metal | Same, larger | Black matte anodised aluminium | 19.1 grip, 25.4 skirt, 15.9 tall | 2 × 6-32 set screws | 15.53 | 22 | DigiKey FR 226-4038-ND |
 | TE Alcoswitch KPN500B1/8 (9-1437622-3) — metal | Knurled with bar pointer | Black aluminium | 12.7 | Set screw | 35.91, minimum 3 | Partner stock | [Farnell FR 2974292](https://fr.farnell.com/c/fasteners-mechanical/knobs-accessories/knobs/prl/resultats/17) |
 | [Davies 1400-R](https://www.digikey.fr/en/products/detail/davies-molding-llc/1400-R/6566344) — budget | Small knurled pointer | Black phenolic | 16.8, 10.4 tall | 8-32 set screw | 2.61 | 484 | DigiKey FR 1722-1121-ND; Mouser 5164-1400-R |
