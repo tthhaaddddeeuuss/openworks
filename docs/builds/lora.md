@@ -183,13 +183,18 @@ Buy the box, print the two end plates, fit the connectors to the plates, then sl
   </figure>
 </div>
 
-Drag a view to turn the plate. Click a file name in the table to download it: binary STL in millimetres, outside face down and ready to slice. The USB-C hole is still a placeholder, so check it against the CAZN connector before printing the bottom plate. The blank plate has the same outline, screw holes and countersinks as the other two.
+Drag a view to turn the plate. Click a file name in the table to download it: binary STL in millimetres, outside face down and ready to slice. The USB-C hole is still a placeholder, so check it against the CAZN connector before making the bottom plate. The blank plate has the same outline, screw holes and countersinks as the other two.
 
-To drill Hammond's own aluminium plates instead, print the [1:1 drilling template]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }}) (PDF, A4) at 100 % and check its 100 mm scale bar with a ruler first.
+There are three ways to make the end plates:
 
-The original design also has a STEP file for each plate and endplate.py, which regenerates them with new hole sizes or positions; these are not on this site yet.
+- **3D print them**, yourself or through [JLCPCB's 3D printing service](https://jlc3dp.com/): upload the STL files as they are. Use black ASA (UV-stable outdoors) or PETG, 0.2 mm layers and 5 walls or 100 % infill; each plate takes about 30 minutes on a home printer.
+- **CNC machine them** in aluminium through [JLCPCB's CNC service](https://jlccnc.com/) for a metal finish like Hammond's own plates. JLCPCB recommends STEP files for CNC work rather than STL ([JLCCNC file formats](https://jlccnc.com/help/article/introduction-of-stl-stp-file-formats)). The original design has a STEP file for each plate, and endplate.py, which regenerates them with new hole sizes or positions; these are not on this site yet.
+- **Drill Hammond's own plates.** The box comes with two 1.5 mm aluminium end plates. Print the [1:1 drilling template]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }}) (PDF, A4) at 100 %, check its 100 mm scale bar with a ruler, tape each drawing to the outside of a plate over the screw holes, then centre-punch and drill. The template's "How to use" notes list each step.
 
-Print in black ASA (UV-stable outdoors) or PETG, outside face down as exported, 0.2 mm layers, 5 walls or 100 % infill; each plate takes about 30 minutes. Test-fit the N bulkhead, SMA bulkhead, switch and screws on a first print before the final one.
+[![The top and bottom plate drawings from the 1:1 drilling template, with hole positions and sizes]({{ '/assets/images/lora-drilling-template.png' | relative_url }})]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }})
+{: .drilling-template }
+
+Whichever way you choose, test-fit the N bulkhead, SMA bulkhead, switch and screws on a first plate before making the final set.
 
 ### Parts to buy (1 EUD + spares)
 
@@ -219,9 +224,6 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 - [ ] **#6 × 1/2" countersunk self-tapping screws** (or ST3.5 × 13 countersunk, ISO 7050) × 8 (+4) — any fastener shop; the box's own 3/8" screws are 1.5 mm short with a 3 mm printed plate
 - [ ] **O-rings for the N and SMA bulkheads** × 2 (+2) — sized to the 5/8-24 and 1/4-36 threads
 
-**Filament**
-
-- [ ] **Black ASA or PETG, 1 kg** × 1 — any EU filament shop; ten plates use well under 100 g
 
 ### Assembly
 

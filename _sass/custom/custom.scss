@@ -34,19 +34,16 @@
   }
 }
 
-// 3D views of the printable STL files
+// 3D views of the printable STL files, full width like the case mock-up
 .stl-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: $sp-4;
   margin: $sp-4 0 $sp-6;
 
-  figure { margin: 0; }
+  figure { margin: 0 0 $sp-4; }
 
   iframe {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 360px;
     border: 1px solid #eeebee;
     border-radius: 4px;
   }
@@ -57,4 +54,14 @@
     color: $grey-dk-000;
     text-align: center;
   }
+}
+
+// Preview of the 1:1 drilling template
+.drilling-template img {
+  display: block;
+  max-width: 100%;
+  margin: $sp-2 auto;
+  padding: $sp-4;
+  border: 1px solid #eeebee;
+  border-radius: 4px;
 }

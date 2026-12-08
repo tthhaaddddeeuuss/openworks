@@ -47,7 +47,17 @@ const ctl=new OrbitControls(cam,cv);
 ctl.enablePan=false;ctl.minDistance=60;ctl.maxDistance=600;
 
 function draw(){renderer.render(scene,cam);}
-function size(){const w=cv.clientWidth,h=Math.max(cv.clientHeight,1);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw();}
+let radius=0,touched=false;
+const dir=new THREE.Vector3(.5,.66,.72).normalize();   // default 3/4 view: in front, to the right and above
+function frame(){ // fit the plate in both fields of view
+  if(!radius)return;
+  const v=THREE.MathUtils.degToRad(cam.fov),hz=2*Math.atan(Math.tan(v/2)*cam.aspect);
+  // the plate's long side runs across the view, its short side and thickness up it
+  const d=Math.max(radius*1.08/Math.sin(hz/2),radius*.7/Math.sin(v/2));
+  cam.position.copy(dir).multiplyScalar(d);ctl.target.set(0,0,0);ctl.update();
+}
+function size(){const w=cv.clientWidth,h=Math.max(cv.clientHeight,1);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!touched)frame();draw();}
+ctl.addEventListener('start',()=>{touched=true;});
 addEventListener('resize',size);
 ctl.addEventListener('change',draw);
 
@@ -57,8 +67,7 @@ fetch('../../files/lora/'+name).then(r=>{if(!r.ok)throw new Error(r.status);retu
   g.center();
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x3a3a3e,roughness:.58,metalness:.05}));
   scene.add(m);
-  // Default 3/4 view: in front, to the right and above, framed on the plate's 78 mm width.
-  const d=122;cam.position.set(d*.5,d*.66,d*.72);ctl.target.set(0,0,0);ctl.update();
+  g.computeBoundingSphere();radius=g.boundingSphere.radius;
   msg.remove();size();
 }).catch(e=>{msg.textContent='Could not load the model';console.error(e);});
 size();
