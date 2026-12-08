@@ -18,7 +18,6 @@ theme: just-the-docs
 
 # Look & feel
 color_scheme: light           # "light" or "dark"
-favicon_ico: "/assets/images/favicon.svg"
 
 # Search
 search_enabled: true

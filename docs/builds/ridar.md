@@ -16,13 +16,6 @@ A DIY receive-only box that puts Remote ID drones and ADS-B aircraft on an ATAK 
 
 This build guide (RIDAR-U style, v0.1) was written for builders in France: suppliers, prices and rules are French. The firmware and apps have not yet been compiled or tested on hardware.
 
-<details open markdown="block">
-  <summary>Table of contents</summary>
-  {: .text-delta }
-1. TOC
-{:toc}
-</details>
-
 ---
 
 ## TL;DR

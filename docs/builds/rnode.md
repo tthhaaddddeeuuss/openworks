@@ -15,13 +15,6 @@ Reticulum over cheap LoRa radios: an encrypted overlay that spans HaLow, 868 MHz
 
 These are research notes for adding Reticulum to an OpenMANET HaLow mesh (October 2026). Hardware, prices and radio rules are for Europe (EU 868 MHz). Nothing here has been tested on hardware yet; the build plan at the end is the test plan.
 
-<details open markdown="block">
-  <summary>Table of contents</summary>
-  {: .text-delta }
-1. TOC
-{:toc}
-</details>
-
 ---
 
 ## Verdict

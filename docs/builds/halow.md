@@ -16,13 +16,6 @@ A two-node OpenMANET Wi-Fi HaLow mesh for France and the EU: Raspberry Pi 4, Gat
 
 This build plan (October 2026) is written for builders in France: suppliers, prices and radio rules are French and EU. The EU HaLow mesh itself is still unproven, so treat it as an experiment with a go/no-go after the bench test. For ways to link this mesh with LoRa radios, see [HaLow ↔ LoRa bridging]({% link docs/builds/halow-bridging.md %}).
 
-<details open markdown="block">
-  <summary>Table of contents</summary>
-  {: .text-delta }
-1. TOC
-{:toc}
-</details>
-
 ---
 
 ## TL;DR

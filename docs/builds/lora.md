@@ -15,13 +15,6 @@ One body-worn 868 MHz Meshtastic radio in a rugged aluminium box, paired to an i
 
 This EUD (end-user device) build plan (October 2026) is written for builders in France: suppliers, prices and radio rules are French and EU. For linking these radios with a HaLow mesh, see [HaLow ↔ LoRa bridging]({% link docs/builds/halow-bridging.md %}).
 
-<details open markdown="block">
-  <summary>Table of contents</summary>
-  {: .text-delta }
-1. TOC
-{:toc}
-</details>
-
 ---
 
 ## Summary
