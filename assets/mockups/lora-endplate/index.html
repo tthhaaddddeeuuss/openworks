@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hammond end plate mock-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: field-manual engineering note, calm and exact.
+   IDEA: a radio's top-panel drawing on an armourer's bench.
+   PICTURE: live 3D model of the box, plate, connectors and mated antennas, clashes glowing.
+   COLOUR and TYPE: light grey-beige ground, black ink, signal orange for clashes; Barlow Condensed + Barlow.
+   LAYOUT: finding as title, 3D bench full width, controls under it, clearance and hole tables below. */
+:root{color-scheme:light;
+--bg:#ecebe6;--panel:#e1dfd8;--ink:#111111;
+--mute:#2e2e2e;--line:#c8c5bc;--od:#2a2a2a;
+--hot:#e2470f;--ok:#2f6b1f;--warn:#8a5d00}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,4.6vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
+p{max-width:70ch;margin:0 0 12px}
+.lede{color:var(--mute);font-size:17px}
+.bench{position:relative;height:min(62vh,560px);min-height:340px;background:radial-gradient(120% 90% at 50% 20%,#f7f6f2,var(--panel));border-block:1px solid var(--line)}
+.bench canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mute);pointer-events:none}
+.status{position:absolute;right:14px;top:12px;font:600 15px Barlow,system-ui,sans-serif;padding:6px 12px;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
+.status.bad{color:var(--hot);border-color:var(--hot)}.status.good{color:var(--ok)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button,.btn{font:600 15px Barlow,system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}.seg button{flex:1 1 auto}
+.seg button[aria-pressed=true]{background:var(--od);color:#f4f2e6}
+.btn{border:1px solid var(--line);border-radius:6px}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--od)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-weight:600;white-space:nowrap}.tag.bad{color:var(--hot)}.tag.tight{color:var(--warn)}.tag.ok{color:var(--ok)}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px;max-width:70ch}
+.note{font-size:13px;color:var(--mute)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script type="importmap">{"imports":{"three":"../vendor/three-0.160.0/build/three.module.js","three/addons/":"../vendor/three-0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="band wrap">
+  <h1>Antennas and knob on top, USB-C underneath</h1>
+  <p class="lede">The ALFA AOA-868-5ACM, the Q23 and the Grayhill switch share the top end plate of the Hammond 1455J1201 with 2–6 mm between neighbours. The rugged USB-C sits alone on the opposite end, because all four in one row would need about 69 mm and the plate gives about 51 mm.</p>
+</header>
+
+<section class="bench" aria-label="3D mock-up">
+  <canvas id="cv"></canvas>
+  <div class="status" id="status">Loading…</div>
+  <div class="hud">Drag to orbit · scroll or pinch to zoom · right-drag to pan</div>
+</section>
+
+<section class="band wrap">
+  <div class="controls">
+    <label class="chk"><input type="checkbox" id="mated" checked> Mated parts (antennas, cap, knob)</label>
+    <label class="chk"><input type="checkbox" id="xray" checked> See-through box</label>
+    <button class="btn" id="vIso">3/4 view</button>
+    <button class="btn" id="vTop">Plate face</button>
+    <button class="btn" id="vSide">Side</button>
+  </div>
+</section>
+
+<section class="band wrap grid">
+  <div>
+    <h2 id="clrTitle">Clearance between neighbours</h2>
+    <table class="stack"><thead><tr><th>Neighbours</th><th>Centres</th><th>Needs</th><th>Gap</th><th>Verdict</th></tr></thead><tbody id="clr"></tbody></table>
+    <p class="note" style="margin-top:10px">"Needs" = touching distance of the widest overlapping parts, plus 1 mm between antennas, 1.5 mm at the USB cap and 4 mm around the knob for fingers.</p>
+  </div>
+  <div>
+    <h2>Holes, seen from outside</h2>
+    <table class="stack"><thead><tr><th>Pos.</th><th>Part</th><th>X</th><th>Hole</th></tr></thead><tbody id="holes"></tbody></table>
+    <p class="note" style="margin-top:10px">X from plate centre, all holes on the centre line (Y = 0). Printed sizes include about 0.1 mm for shrink; for drilling aluminium use the connector datasheet size.</p>
+  </div>
+</section>
+
+<section class="band wrap">
+  <h2>Check before you print</h2>
+  <ul>
+    <li><b>Plate and screws match Hammond's end-plate drawing:</b> 78.00 × 27.00 mm, 4 × Ø3.50 holes on 70.02 × 19.02 mm, countersunk Ø5.72 × 82°. The print is 3 mm thick instead of 1.5 mm, so the #6 × 3/8" screws bite 1.5 mm less; 1/2" screws restore full grip.</li>
+    <li><b>USB-C hole is a placeholder</b> (Ø16.2, for the common 5/8-27 UNS / M16 rear-mount bodies). Send the exact CAZN listing and the hole gets matched to its drawing.</li>
+    <li><b>Grayhill 56</b> uses a 1/4-28 bushing in a round 6.45 mm hole. The plate is thinned to 2 mm around it and around the SMA, because both threads are short.</li>
+    <li><b>LoRa antenna</b> is the ALFA AOA-868-5ACM from ALFA's drawing: 177 mm tall, Ø21.8 knurled N-male nut and lower radome, flattening into a 21.5 mm wide paddle above about 85 mm. The Q23 (47 mm body) only meets the round lower part, leaving about 2 mm of air.</li>
+    <li><b>Inside the box</b>, the PCB-slot combs on the side walls and the screw channels in the corners limit how far out the connector bodies can sit (free width about 70 mm in the middle, about 59 mm near the top and bottom). The N bulkhead's rear body is modelled at Ø20; a slimmer one gains room. The connector bodies also fill the slot zone, so the RAK board must stop about 25 mm short of this plate.</li>
+  </ul>
+</section>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const T=3, L=120;
+const LAYOUTS={
+  B:{top:{file:'B_top_N-GNSS-PWR.json',parts:[['N',-22.8],['SMA',1.6],['SW',28.2]]},bottom:{file:'B_bottom_USB.json',parts:[['USB',0]]}}
+};
+const INFO={
+  N:{name:'LoRa N + ALFA AOA-868-5ACM',hole:'Ø16.3, D-flat 15.25',out:[[11,0,3],[8,0,14],[10.9,3,86.5],[10.75,86.5,180]],grip:1},
+  SMA:{name:'GNSS SMA + Q23',hole:'Ø6.6, D-flat 6.1',out:[[4.6,0,9],[11.5,9,65]],grip:1},
+  USB:{name:'USB-C + cap',hole:'Ø16.2 (placeholder)',out:[[10,0,14]],grip:1.5},
+  SW:{name:'Grayhill switch + knob',hole:'Ø6.6 round',out:[[3.2,0,7],[9,2,17]],grip:4}
+};
+const NUM={N:1,SMA:2,USB:3,SW:4};
+function need(a,b){let m=0;for(const[ra,a0,a1]of INFO[a].out)for(const[rb,b0,b1]of INFO[b].out)if(Math.min(a1,b1)>Math.max(a0,b0))m=Math.max(m,ra+rb);return{touch:m,need:m+Math.max(INFO[a].grip,INFO[b].grip)}}
+
+const cv=document.getElementById('cv');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,1,1,3000);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.target.set(0,0,-10);
+scene.add(new THREE.HemisphereLight(0xf4f1e2,0x2a2d22,1.6));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(120,220,160);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xbcd0ff,.6);fill.position.set(-160,-60,-120);scene.add(fill);
+
+const M={
+  alu:new THREE.MeshStandardMaterial({color:0x141414,metalness:.6,roughness:.4,transparent:true,opacity:.34,side:THREE.DoubleSide,depthWrite:false}),
+  plate:new THREE.MeshStandardMaterial({color:0x161616,metalness:.15,roughness:.7}),
+  radome:new THREE.MeshStandardMaterial({color:0x1c1c1c,metalness:.05,roughness:.6,side:THREE.DoubleSide}),
+  nickel:new THREE.MeshStandardMaterial({color:0x8d9094,metalness:.85,roughness:.35}),
+  brass:new THREE.MeshStandardMaterial({color:0xc9b26b,metalness:.8,roughness:.3}),
+  steel:new THREE.MeshStandardMaterial({color:0xd8dbde,metalness:.55,roughness:.28}),
+  black:new THREE.MeshStandardMaterial({color:0x202020,metalness:.2,roughness:.55}),
+  knob:new THREE.MeshStandardMaterial({color:0x1a1a1a,metalness:.7,roughness:.35}),
+  q23:new THREE.MeshStandardMaterial({color:0x111111,metalness:.1,roughness:.6}),
+  hot:new THREE.MeshStandardMaterial({color:0xff5a1f,emissive:0x7a1c00,metalness:.1,roughness:.5,transparent:true,opacity:.92}),
+  white:new THREE.MeshStandardMaterial({color:0xf1efe4})
+};
+// world group: plate coords (z out of the plate) -> three.js Y up
+const world=new THREE.Group();world.rotation.x=-Math.PI/2;scene.add(world);
+
+function profile(w,h,r){const xc=w/2-r,hh=h/2,xt=xc+Math.sqrt(r*r-hh*hh),a=Math.asin(hh/r);const s=new THREE.Shape();s.moveTo(-xt,-hh);s.lineTo(xt,-hh);s.absarc(xc,0,r,-a,a,false);s.lineTo(-xt,hh);s.absarc(-xc,0,r,Math.PI-a,Math.PI+a,false);return s}
+function rrect(w,h,r){const s=new THREE.Shape(),x=w/2,y=h/2;s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.absarc(x-r,-y+r,r,-Math.PI/2,0);s.lineTo(x,y-r);s.absarc(x-r,y-r,r,0,Math.PI/2);s.lineTo(-x+r,y);s.absarc(-x+r,y-r,r,Math.PI/2,Math.PI);s.lineTo(-x,-y+r);s.absarc(-x+r,-y+r,r,Math.PI,1.5*Math.PI);return s}
+function box(){const g=new THREE.Group();const o=rrect(78,27,3);const inner=rrect(75,24,1.5);o.holes.push(inner);
+  const ex=new THREE.ExtrudeGeometry(o,{depth:L,bevelEnabled:false,curveSegments:24});const m=new THREE.Mesh(ex,M.alu);m.position.z=-L;g.add(m);
+  const blk=(x0,x1,y0,y1)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,L),M.alu);b.position.set((x0+x1)/2,(y0+y1)/2,-L/2);g.add(b)};
+  for(const sx of[-1,1]){blk(sx>0?35:-37.5,sx>0?37.5:-35,-6.1,6.1);for(const sy of[-1,1]){blk(sx>0?31.3:-37.5,sx>0?37.5:-31.3,sy>0?6.1:-12,sy>0?12:-6.1);blk(sx>0?29.5:-31.3,sx>0?31.3:-29.5,sy>0?9.4:-12,sy>0?12:-9.4)}}
+  return g}
+function cyl(r,z0,z1,mat,seg=40,r2){const m=new THREE.Mesh(new THREE.CylinderGeometry(r2??r,r,z1-z0,seg),mat);m.rotation.x=Math.PI/2;m.position.z=(z0+z1)/2;return m}
+function hex(af,z0,z1,mat){return cyl(af/Math.sqrt(3),z0,z1,mat,6)}
+
+// ALFA AOA-868-5ACM per ALFA drawing: 177 mm from N-male mating face; Ø21.8 knurled nut and lower radome;
+// upper radome flattens into a 21.5 mm wide paddle (≈5.5 mm thick) from 83.5 to 142.5 mm, flat paddle to the top.
+function alfa(z0){const out=[];
+  out.push(cyl(9.6,z0,z0+4.2,M.steel,40));out.push(cyl(10.9,z0+4.2,z0+14.5,M.steel,64));
+  out.push(cyl(10.4,z0+14.5,z0+17.8,M.radome,48));out.push(cyl(10.9,z0+17.8,z0+83.5,M.radome,48));
+  const S=48,zs=[],pos=[],idx=[];for(let z=83.5;z<=174.2+1e-6;z+=(z<142.5?2.95:5.67))zs.push(z);
+  const ring=z=>{const t=Math.min(1,Math.max(0,(z-83.5)/59)),a=10.9-0.15*t,b=10.9-8.15*Math.pow(t,0.85);return[a,b]};
+  zs.forEach(z=>{const[a,b]=ring(z);for(let i=0;i<S;i++){const th=i/S*Math.PI*2;pos.push(a*Math.cos(th),b*Math.sin(th),z0+z)}});
+  for(let r=0;r+1<zs.length;r++)for(let i=0;i<S;i++){const p=r*S+i,q=r*S+(i+1)%S;idx.push(p,q,p+S,q,q+S,p+S)}
+  const top=zs.length;const[a,b]=ring(174.2);// arched top, 177 at the centre
+  for(let i=0;i<S;i++){const th=i/S*Math.PI*2,x=a*Math.cos(th);pos.push(x*.5,b*Math.sin(th)*.5,z0+174.2+2.8*(1-.25))}pos.push(0,0,z0+177);
+  const last=(zs.length-1)*S,mid=top*S,c=mid+S;for(let i=0;i<S;i++){const j=(i+1)%S;idx.push(last+i,last+j,mid+i,last+j,mid+j,mid+i,mid+i,mid+j,c)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  out.push(new THREE.Mesh(g,M.radome));return out}
+// build one connector at x; returns {fixed, mated:[{mesh, part}]}
+function part(kind,x){const g=new THREE.Group();g.position.x=x;const mated=[];const add=(m,isMated)=>{g.add(m);if(isMated)mated.push(m)};
+  if(kind==='N'){add(hex(19.05,T,T+3,M.steel));add(cyl(7.94,T,T+14,M.steel));add(hex(19.05,-6,0,M.steel));add(cyl(6,-24,-6,M.steel));
+    alfa(T+3).forEach(m=>add(m,1))}
+  if(kind==='SMA'){add(hex(7.94,T,T+2.4,M.steel));add(cyl(3.2,T,T+9,M.steel));add(hex(7.94,-5,0,M.steel));add(cyl(1.4,-30,-5,M.black,12));
+    add(hex(7.94,T+1,T+9,M.steel),1);const b=cyl(11.5,T+9,T+56,M.q23,48);add(b,1);const cap=new THREE.Mesh(new THREE.SphereGeometry(11.5,32,12,0,Math.PI*2,0,Math.PI/2),M.q23);cap.rotation.x=Math.PI/2;cap.position.z=T+56;cap.scale.y=.25;add(cap,1)}
+  if(kind==='USB'){add(cyl(8,T,T+10,M.black));add(cyl(10.5,-3,0,M.black));add(cyl(7,-20,-3,M.black));const slot=new THREE.Mesh(new THREE.BoxGeometry(9,3.4,1),M.white);slot.position.z=T+10.05;add(slot);
+    add(cyl(10,T,T+14,M.black,40),1)}
+  if(kind==='SW'){add(hex(9.5,T,T+2,M.steel));add(cyl(3.175,T,T+4.4,M.steel));add(cyl(1.59,T+4.4,T+14,M.steel,16));add(cyl(6.35,-9,0,M.steel));add(cyl(6.35,-9.6,-9,M.white));
+    const k=cyl(9,T+2,T+17,M.knob,6*8);add(k,1);const p=new THREE.Mesh(new THREE.BoxGeometry(1.2,7,1),M.white);p.position.set(0,4,T+17.1);add(p,1)}
+  return{g,mated}}
+
+let current='B',stl={},groups=[],matedMeshes=[],boxG=box();world.add(boxG);
+async function loadSTL(f){if(stl[f])return stl[f];const r=await fetch(f);if(!r.ok)throw new Error(f);const d=await r.json();
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(d.p,3));g.setIndex(d.i);
+  const ng=g.toNonIndexed();ng.computeVertexNormals();return stl[f]=ng}
+
+function clearances(parts){const rows=[];for(let i=0;i+1<parts.length;i++){const[a,xa]=parts[i],[b,xb]=parts[i+1];const d=xb-xa,n=need(a,b);rows.push({a,b,d,touch:n.touch,need:n.need,gap:d-n.touch,v:d<n.touch?'bad':d<n.need?'tight':'ok'})}return rows}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+async function show(key){current=key;
+  for(const g of groups)world.remove(g);groups=[];matedMeshes=[];
+  const st=document.getElementById('status');st.textContent='Loading…';st.className='status';
+  const L0=LAYOUTS[key];let allRows=[],holeRows=[];
+  for(const end of['top','bottom']){const spec=L0[end];if(!spec)continue;const g=new THREE.Group();
+    try{const geo=await loadSTL(spec.file);g.add(new THREE.Mesh(geo,M.plate))}catch(e){st.textContent='Plate model failed to load';}
+    const rows=clearances(spec.parts);allRows.push(...rows.map(r=>({...r,end})));
+    const bad=new Set();rows.forEach((r,i)=>{if(r.v==='bad'){bad.add(i);bad.add(i+1)}});
+    spec.parts.forEach(([k,x],i)=>{const p=part(k,x);g.add(p.g);p.mated.forEach(m=>{if(bad.has(i))m.material=M.hot;matedMeshes.push(m)});holeRows.push({k,x,end})});
+    if(end==='bottom'){g.rotation.y=Math.PI;g.position.z=-L}
+    world.add(g);groups.push(g)}
+  setMated();
+  document.getElementById('clr').innerHTML=allRows.map(r=>`<tr><td>${esc(INFO[r.a].name)} ↔ ${esc(INFO[r.b].name)}</td><td class="n">${r.d.toFixed(1)} mm</td><td class="n">${r.need.toFixed(1)} mm</td><td class="n">${r.gap>=0?'+':'−'}${Math.abs(r.gap).toFixed(1)} mm</td><td><span class="tag ${r.v}">${r.v==='bad'?'Parts collide':r.v==='tight'?'No finger room':'Fits'}</span></td></tr>`).join('')||'<tr><td colspan="5">Single part: nothing to clash with.</td></tr>';
+  document.getElementById('holes').innerHTML=holeRows.map((h,i)=>`<tr><td>${h.end==='bottom'?'—':i+1}</td><td>${esc(INFO[h.k].name)}${h.end==='bottom'?' <span class="note">(bottom plate)</span>':''}</td><td class="n">${h.x>=0?'+':'−'}${Math.abs(h.x).toFixed(1)}</td><td>${esc(INFO[h.k].hole)}</td></tr>`).join('');
+  const nBad=allRows.filter(r=>r.v==='bad').length,nTight=allRows.filter(r=>r.v==='tight').length;
+  st.textContent=nBad?`${nBad} of ${allRows.length} neighbours collide`:nTight?'Fits, but tight':'Everything fits';st.className='status '+(nBad?'bad':'good');
+  view(key==='B'?'iso':'iso')}
+function setMated(){const on=document.getElementById('mated').checked;matedMeshes.forEach(m=>m.visible=on)}
+function view(v){const d=cv.clientWidth<600?560:470;if(v==='iso'){cam.position.set(d*.55,d*.35+70,d*.7);ctl.target.set(0,70,0)}
+  if(v==='top'){cam.position.set(0,d*1.6,0.01);ctl.target.set(0,0,0)}
+  if(v==='side'){cam.position.set(0,30,d*1.5);ctl.target.set(0,30,0)}ctl.update()}
+
+
+document.getElementById('mated').onchange=setMated;
+document.getElementById('xray').onchange=e=>{boxG.visible=e.target.checked};
+document.getElementById('vIso').onclick=()=>view('iso');document.getElementById('vTop').onclick=()=>view('top');document.getElementById('vSide').onclick=()=>view('side');
+const ro=new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(cv);
+renderer.setAnimationLoop(()=>{ctl.update();renderer.render(scene,cam)});
+show('B');
+}
+</script>
+</body>
+</html>

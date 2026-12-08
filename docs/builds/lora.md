@@ -46,6 +46,10 @@ Assumptions: you are in France, want text, position and markers (not voice), and
 
 Each EUD lives in a [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk), a black anodised extruded aluminium box of 120 × 78 × 27 mm, with Hammond's two aluminium end plates swapped for 3D-printed ones. The top plate carries the LoRa N-type bulkhead, the GNSS SMA bulkhead and the Grayhill switch with a Kilo metal knob; the bottom plate carries the rugged USB-C.
 
+The 3D mock-up below shows the box with the ALFA antenna, the Q23 and the knob fitted. Drag to orbit, scroll or pinch to zoom; the tables under the model list the clearances and hole positions. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
+
+<iframe src="{{ '/assets/mockups/lora-endplate/' | relative_url }}" title="3D mock-up of the Hammond 1455J1201BK end plates" loading="lazy" style="width:100%;height:900px;border:1px solid #eeebee;border-radius:4px;"></iframe>
+
 ### Measured fit
 
 | Item | Value |
@@ -188,7 +192,7 @@ Rules:
 
 ## Enclosure: Hammond 1455J1201BK with printed end plates
 
-Buy the box, print the two end plates, fit the connectors to the plates, then slide the board in and screw the plates on.
+Buy the box, print the two end plates, fit the connectors to the plates, then slide the board in and screw the plates on. The [3D mock-up](#chosen-design-hammond-1455j1201bk-with-printed-end-plates) shows the finished top end.
 
 ### Files to print
 
@@ -506,4 +510,4 @@ If you already own a printer with an enclosure and a VNA, the cash outlay drops 
 - [Hexaspot EU868 antenna guide](https://hexaspot.com/blogs/news/maximise-your-meshtastic-range-the-complete-eu868-antenna-guide) and [GT-800 whip](https://hexaspot.com/products/flexible-lora-antenna-868mhz)
 - [NomadShell](https://www.printables.com/model/1255554-nomadshell), [MESH.ops](https://makerworld.com/models/2227901), [Rugged RAK 1W case](https://makerworld.com/models/2911641)
 
-Enclosure sources: [Hammond 1455J1201BK part page](https://www.hammfg.com/part/1455j1201bk) (end-plate and extrusion drawing), [RS 773-2953](https://ie.rs-online.com/web/p/general-purpose-enclosures/7732953), [Kilo DDS-50-4-6 on DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), [Grayhill series 56 datasheet](https://www.mouser.com/datasheet/2/626/grhls00363_1-2289344.pdf), [Grayhill 56SDP36 on DigiKey](https://www.digikey.com/en/products/detail/grayhill-inc/56SDP36-01-2-AJN/2678565), [GCT CAB412RF pigtail](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137), [ALFA AOA-868-5ACM listing](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), [CAZN Electrics](https://www.caznelectrics.com/).
+Enclosure sources: [Hammond 1455J1201BK part page](https://www.hammfg.com/part/1455j1201bk) (end-plate and extrusion drawing), [RS 773-2953](https://ie.rs-online.com/web/p/general-purpose-enclosures/7732953), [Kilo DDS-50-4-6 on DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), [Grayhill series 56 datasheet](https://www.mouser.com/datasheet/2/626/grhls00363_1-2289344.pdf), [Grayhill 56SDP36 on DigiKey](https://www.digikey.com/en/products/detail/grayhill-inc/56SDP36-01-2-AJN/2678565), [GCT CAB412RF pigtail](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137), [ALFA AOA-868-5ACM listing](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), [CAZN Electrics](https://www.caznelectrics.com/), [end-plate 3D mock-up]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
