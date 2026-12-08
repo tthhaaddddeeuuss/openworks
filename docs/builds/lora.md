@@ -280,9 +280,9 @@ Run Meshtastic 2.7.x stable on all nodes for position and GeoChat over TAK; move
 | Ignore MQTT / uplink | On / off | On / off |
 | TX power | Default (22 dBm) | Default |
 
-### Step-by-step: flash and set up each radio
+### Step-by-step: flash and set up the radio
 
-Allow about 30 minutes for the first radio and 10 for each one after. Do this on the bare boards, before you close the cases, so the reset button is easy to reach. No command line is needed except for the optional backup in Part 7.
+Allow about 30 minutes. Do this on the bare board, before you close the case, so the reset button is easy to reach. No command line is needed except for the optional backup in Part 6.
 
 You need:
 
@@ -312,7 +312,7 @@ If it goes wrong:
 4. A new radio has no region yet, so the app opens a short setup for region, preset and name. Choose:
    - Region: **EU\_868**
    - Preset: **SHORT\_FAST** (all radios must use the same one)
-   - Long name **ALPHA-1** and short name **A1** (use 2, 3 and 4 for the others)
+   - Long name **ALPHA-1** and short name **A1**
 5. The radio reboots. Wait for the app to reconnect.
 
 ### Part 3: Apply the team settings
@@ -326,26 +326,20 @@ Go to **Settings**, select the connected radio, and open each page below. Tap **
 | Position | GPS enabled; **Smart position** on |
 | Bluetooth | Pairing mode **Fixed PIN**; choose a new 6-digit PIN and write it on the radio's label |
 
-### Part 4: Create the team channel (radio 1 only)
+### Part 4: Create the team channel
 
 1. Open **Settings → Channels** and tap the primary channel (number 0).
 2. Rename it **TEAM1** and generate a **new random key**. This replaces the public default channel, so outsiders cannot read your traffic.
 3. Make sure MQTT uplink and downlink are off for this channel, then save.
 4. Tap **Share Channels**. The app shows a QR code and a link that carry the channel, its key and the LoRa settings. Take a screenshot and keep it as safely as a password, for example in your password manager.
 
-### Part 5: Set up radios 2, 3 and 4
+### Part 5: Check that the radio talks
 
-1. Repeat Parts 1 to 3 for each radio, with its own name and its own PIN.
-2. While connected to the new radio, open radio 1's shared link or scan its QR code with the iPhone camera. When the app asks, choose to **replace** the channels, not add them.
-3. Check under Settings → Channels that the radio now shows TEAM1.
+1. Put a second Meshtastic node (borrowed, or the base-station kit) on the same channel: while connected to it, open the shared TEAM1 link or scan its QR code, and choose to **replace** the channels, not add them. Keep it a few metres from your radio.
+2. On your iPhone, send a message on TEAM1. It should reach the second node, and its node list should show your radio with a signal reading (SNR).
+3. Take the radio outside for a few minutes and check its position appears on the app's map. The first GPS fix can take several minutes.
 
-### Part 6: Check that the radios talk
-
-1. Power on two radios at least a few metres apart.
-2. On the phone connected to one of them, send a message on TEAM1. It should reach the other radio; its node list should show the first radio with a signal reading (SNR).
-3. Take one radio outside for a few minutes and check its position appears on the app's map. The first GPS fix can take several minutes.
-
-### Part 7: Back up each radio's settings (optional, Mac Terminal)
+### Part 6: Back up the radio's settings (optional, Mac Terminal)
 
 A backup lets you restore a radio after a factory erase in seconds. Install the [Meshtastic command-line tool](https://meshtastic.org/docs/software/python/cli/installation) once, using Homebrew:
 
@@ -355,7 +349,7 @@ pipx ensurepath
 pipx install "meshtastic[cli]"
 ```
 
-Close and reopen Terminal, plug a radio in by USB, and save its settings:
+Close and reopen Terminal, plug the radio in by USB, and save its settings:
 
 ```bash
 meshtastic --export-config > alpha1.yaml
