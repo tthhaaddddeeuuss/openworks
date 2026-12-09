@@ -20,7 +20,8 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 const msg=document.getElementById('msg');
-const name=new URLSearchParams(location.search).get('f')||'';
+const qs=new URLSearchParams(location.search),name=qs.get('f')||'';
+const flat=qs.get('up')==='z';   // ?up=z: show the part as it lies on the print bed (end plates stand up by default)
 if(!/^[\w.-]+\.stl$/.test(name)){msg.textContent='No file';throw new Error('bad file name');}
 
 // Binary STL: 80-byte header, uint32 triangle count, 50 bytes per triangle.
@@ -48,12 +49,12 @@ ctl.enablePan=false;ctl.minDistance=60;ctl.maxDistance=600;
 
 function draw(){renderer.render(scene,cam);}
 let radius=0,touched=false;
-const dir=new THREE.Vector3(.5,.66,.72).normalize();   // default 3/4 view: in front, to the right and above
+const dir=flat?new THREE.Vector3(.42,.82,.62).normalize():new THREE.Vector3(.5,.66,.72).normalize();   // default 3/4 view: in front, to the right and above
 function frame(){ // fit the plate in both fields of view
   if(!radius)return;
   const v=THREE.MathUtils.degToRad(cam.fov),hz=2*Math.atan(Math.tan(v/2)*cam.aspect);
   // the plate's long side runs across the view, its short side and thickness up it
-  const d=Math.max(radius*1.08/Math.sin(hz/2),radius*.7/Math.sin(v/2));
+  const d=Math.max(radius*1.08/Math.sin(hz/2),radius*(flat?1.06:.7)/Math.sin(v/2));   // a flat part seen from above is as deep as it is wide
   cam.position.copy(dir).multiplyScalar(d);ctl.target.set(0,0,0);ctl.update();
 }
 function size(){const w=cv.clientWidth,h=Math.max(cv.clientHeight,1);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!touched)frame();draw();}
@@ -63,7 +64,8 @@ ctl.addEventListener('change',draw);
 
 fetch('../../files/lora/'+name).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();}).then(buf=>{
   const g=parseSTL(buf);
-  g.rotateX(Math.PI/2);            // printed face-down: stand the outside face up, toward the viewer
+  if(flat)g.rotateX(-Math.PI/2);   // print bed down
+  else g.rotateX(Math.PI/2);       // printed face-down: stand the outside face up, toward the viewer
   g.center();
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x3a3a3e,roughness:.58,metalness:.05}));
   scene.add(m);

@@ -98,7 +98,7 @@ Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK
 | USB-C | CAZN rugged USB-C rear-mount panel connector with cap | 1 | Model to confirm; buy 1–2 spares per batch |
 | RF pigtails | N female D-flat bulkhead to I-PEX (LoRa) + GCT CAB412RF-0100-A-1-E, I-PEX to SMA bulkhead (GNSS) | 1 + 1 | O-ring under each nut |
 | Fasteners | #6 × 1/2" countersunk self-tapping screws, or ST3.5 × 13 countersunk (ISO 7050) | 8 | Hammond's own 3/8" screws are 1.5 mm short with a 3 mm plate |
-| Carrier plate | Single-sided perfboard, 1.6 mm, cut to about 73 × 74 mm, and 4 M2.5 × 3 mm nylon standoffs with screws | 1 | Slides into the box's board slots; the LiPo is foam-taped under it |
+| Carrier plate | Single-sided perfboard, 1.6 mm, cut to about 73 × 74 mm, or the printed carrier sled, and 4 M2.5 × 3 mm nylon standoffs with screws | 1 | Slides into the box's board slots; the LiPo is foam-taped under it |
 | Battery | 3.7 V flat LiPo, about 3,000 mAh (8–10 × 40 × 60 mm class), with protection board; a 504050 cell if the stack does not fit | 1 | JST PH 2.0; check polarity |
 | Battery lead | 2.0 mm JST male/female pair | 1 | Spliced through the switch |
 | LoRa antenna | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 5 dBi, N-male, Ø21.8 × 177 mm | 1 | Screws straight onto the N bulkhead |
@@ -171,6 +171,7 @@ The 3D view below shows the box as it comes, pulled apart into body, ABS bezels,
 | [hammond1455J\_endplate\_B\_top\_N-GNSS-PWR.stl]({{ '/assets/files/lora/hammond1455J_endplate_B_top_N-GNSS-PWR.stl' | relative_url }}) | Top | N Ø16.3 D-flat, SMA Ø6.6 D-flat, switch Ø6.6 | LORA, GNSS, PWR |
 | [hammond1455J\_endplate\_B\_bottom\_USB.stl]({{ '/assets/files/lora/hammond1455J_endplate_B_bottom_USB.stl' | relative_url }}) | Bottom | USB-C Ø16.2 (placeholder) | USB |
 | [hammond1455J\_endplate\_D\_blank.stl]({{ '/assets/files/lora/hammond1455J_endplate_D_blank.stl' | relative_url }}) | Spare | Screw holes only | None |
+| [hammond1455J\_carrier\_sled\_RAK19007.stl]({{ '/assets/files/lora/hammond1455J_carrier_sled_RAK19007.stl' | relative_url }}) | Carrier sled | 4 × M2.5, countersunk on the cell side; 12 cable-tie slots | None |
 
 <div class="stl-grid">
   <figure>
@@ -185,9 +186,15 @@ The 3D view below shows the box as it comes, pulled apart into body, ABS bezels,
     <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_endplate_D_blank.stl" title="3D view of the blank end plate" loading="lazy"></iframe>
     <figcaption>Spare blank plate</figcaption>
   </figure>
+  <figure>
+    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_carrier_sled_RAK19007.stl&amp;up=z" title="3D view of the carrier sled" loading="lazy"></iframe>
+    <figcaption>Carrier sled, as printed: board side down, LiPo cradle up</figcaption>
+  </figure>
 </div>
 
 Drag a view to turn the plate. Click a file name in the table to download it: binary STL in millimetres, outside face down and ready to slice. The USB-C hole is still a placeholder, so check it against the CAZN connector before making the bottom plate. The blank plate has the same outline, screw holes and countersinks as the other two.
+
+The carrier sled is a printed alternative to the perfboard carrier plate. It prints board side down with no supports, in PETG or ASA (PLA softens in a hot car), in roughly an hour. The RAK19007 stands on the same four M2.5 × 3 mm standoffs: use female-female ones, with M2.5 × 4 mm countersunk screws up through the sled, so their heads sit flush under the cell. The cradle is 42 mm wide inside for a 40 mm cell; foam-tape the cell in, and once the sled is in the box the floor stops it dropping. Its leads leave through the open end at the top plate. The tongues are 74 mm across: if they bind in the slots, file their edges. The notch at the top end clears the back of the N bulkhead.
 
 There are three ways to make the end plates:
 
@@ -222,7 +229,7 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 - [ ] **Kilo DDS-50-4-6 metal knob** × 1 — [DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), part 226-4020-ND (€14.44 ex VAT at DigiKey FR); black matte, knurled, arrow on the skirt, 1/8" bore for the Grayhill shaft, two 6-32 set screws
 - [ ] **CAZN rugged USB-C rear-mount panel connector with cap** × 1 (+1) — [CAZN](https://www.caznelectrics.com/); confirm the model and its panel cutout before printing the bottom plate
 - [ ] **#6 × 1/2" countersunk self-tapping screws** (or ST3.5 × 13 countersunk, ISO 7050) × 8 (+4) — any fastener shop; the box's own 3/8" screws are 1.5 mm short with a 3 mm printed plate
-- [ ] **Perfboard, single-sided, 1.6 mm, at least 74 × 73 mm, and 4 M2.5 × 3 mm nylon standoffs with screws** × 1 set — any electronics shop. The RAK19007's mounting holes are 2.7 mm in RAK's 3D model, which suits M2.5
+- [ ] **Perfboard, single-sided, 1.6 mm, at least 74 × 73 mm, and 4 M2.5 × 3 mm nylon standoffs with screws** × 1 set — any electronics shop. The RAK19007's mounting holes are 2.7 mm in RAK's 3D model, which suits M2.5. If you print the carrier sled instead, skip the perfboard and buy female-female standoffs and 4 M2.5 × 4 mm countersunk screws
 - [ ] **O-rings for the N and SMA bulkheads** × 2 (+2) — sized to the 5/8-24 and 1/4-36 threads
 
 
@@ -238,6 +245,8 @@ The carrier plate before it goes in, with the LiPo lowered to show it.
 1. Measure the slot-to-slot width inside the box and cut the perfboard to that width minus 0.5 mm (about 74 mm), and 73 mm long, so it stops about 25 mm short of the top plate, where the connector bodies sit. Sand the edges until it slides freely.
 2. Fit the RAK4631 in the core slot and the RAK12501 in slot A, where its 23 mm length also covers the next slot, and fix each with its screw. Mount the base board on four M2.5 × 3 mm nylon standoffs with its USB-C facing the bottom-plate end. Its four holes are not on a rectangle (one sits 2 mm further into its corner), so drill the perfboard using the board as a template.
 3. Foam-tape the flat LiPo under the carrier with its leads at the top-plate end, and leave a strain loop so a drop cannot pull the JST plug.
+
+If you print the [carrier sled](#files-to-print) instead of using perfboard, skip step 1, screw the board to the sled in step 2, and tape the cell into the sled's cradle in step 3.
 
 #### End plates and wiring
 
