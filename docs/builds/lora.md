@@ -248,6 +248,9 @@ The carrier plate before it goes in, with the LiPo lowered to show it.
 
 If you print the [carrier sled](#files-to-print) instead of using perfboard, skip step 1, screw the board to the sled in step 2, and tape the cell into the sled's cradle in step 3.
 
+![3D view of the printed carrier sled: on the left, the RAK19007 on M2.5 standoffs, with the tongues, cable-tie slots and finger notch; on the right, the sled turned over, with the LiPo sliding into a cradle that has an end wall and one long wall]({{ '/assets/images/lora/carrier-sled.jpg' | relative_url }})
+The printed carrier sled: board side on the left, turned over on the right with the cell going into the open cradle.
+
 #### End plates and wiring
 
 ![3D view of the layout inside the box with the top wall cut away: carrier plate in the board slots, pigtails from the N and SMA bulkheads, battery lead through the switch, USB-C lead and BLE antenna at the bottom plate]({{ '/assets/images/lora/enclosure-layout.jpg' | relative_url }})
