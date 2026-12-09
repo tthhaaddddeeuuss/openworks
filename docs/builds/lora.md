@@ -98,7 +98,7 @@ Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK
 | USB-C | CAZN rugged USB-C rear-mount panel connector with cap | 1 | Model to confirm; buy 1–2 spares per batch |
 | RF pigtails | N female D-flat bulkhead to I-PEX (LoRa) + GCT CAB412RF-0100-A-1-E, I-PEX to SMA bulkhead (GNSS) | 1 + 1 | O-ring under each nut |
 | Fasteners | #6 × 1/2" countersunk self-tapping screws, or ST3.5 × 13 countersunk (ISO 7050) | 8 | Hammond's own 3/8" screws are 1.5 mm short with a 3 mm plate |
-| Carrier plate | Single-sided perfboard, 1.6 mm, cut to about 73 × 74 mm, and 4 nylon standoffs, 3 mm | 1 | Slides into the box's board slots; the LiPo is foam-taped under it |
+| Carrier plate | Single-sided perfboard, 1.6 mm, cut to about 73 × 74 mm, and 4 M2.5 × 3 mm nylon standoffs with screws | 1 | Slides into the box's board slots; the LiPo is foam-taped under it |
 | Battery | 3.7 V flat LiPo, about 3,000 mAh (8–10 × 40 × 60 mm class), with protection board; a 504050 cell if the stack does not fit | 1 | JST PH 2.0; check polarity |
 | Battery lead | 2.0 mm JST male/female pair | 1 | Spliced through the switch |
 | LoRa antenna | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 5 dBi, N-male, Ø21.8 × 177 mm | 1 | Screws straight onto the N bulkhead |
@@ -222,13 +222,13 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 - [ ] **Kilo DDS-50-4-6 metal knob** × 1 — [DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), part 226-4020-ND (€14.44 ex VAT at DigiKey FR); black matte, knurled, arrow on the skirt, 1/8" bore for the Grayhill shaft, two 6-32 set screws
 - [ ] **CAZN rugged USB-C rear-mount panel connector with cap** × 1 (+1) — [CAZN](https://www.caznelectrics.com/); confirm the model and its panel cutout before printing the bottom plate
 - [ ] **#6 × 1/2" countersunk self-tapping screws** (or ST3.5 × 13 countersunk, ISO 7050) × 8 (+4) — any fastener shop; the box's own 3/8" screws are 1.5 mm short with a 3 mm printed plate
-- [ ] **Perfboard, single-sided, 1.6 mm, at least 74 × 73 mm, and 4 nylon standoffs, 3 mm** × 1 set — any electronics shop; check the standoff thread against the RAK19007's mounting holes
+- [ ] **Perfboard, single-sided, 1.6 mm, at least 74 × 73 mm, and 4 M2.5 × 3 mm nylon standoffs with screws** × 1 set — any electronics shop. The RAK19007's mounting holes are 2.7 mm in RAK's 3D model, which suits M2.5
 - [ ] **O-rings for the N and SMA bulkheads** × 2 (+2) — sized to the 5/8-24 and 1/4-36 threads
 
 
 ### Assembly
 
-The boards ride on a perfboard carrier plate that slides into the board slots along the box's side walls, with the flat LiPo foam-taped under it. The renders show the planned layout. The RAK4631 is RAKwireless' own 3D model; the RAK19007, RAK12501 and cell are drawn at approximate sizes.
+The boards ride on a perfboard carrier plate that slides into the board slots along the box's side walls, with the flat LiPo foam-taped under it. The renders show the planned layout. The RAK19007, RAK4631 and RAK12501 are RAKwireless' own 3D models; the box, cell, leads and panel parts are approximate.
 
 #### Carrier plate
 
@@ -236,7 +236,7 @@ The boards ride on a perfboard carrier plate that slides into the board slots al
 The carrier plate before it goes in, with the LiPo lowered to show it.
 
 1. Measure the slot-to-slot width inside the box and cut the perfboard to that width minus 0.5 mm (about 74 mm), and 73 mm long, so it stops about 25 mm short of the top plate, where the connector bodies sit. Sand the edges until it slides freely.
-2. Fit the RAK4631 core and the RAK12501 GNSS module to the RAK19007, then mount the base board on four 3 mm nylon standoffs with its USB-C facing the bottom-plate end.
+2. Fit the RAK4631 in the core slot and the RAK12501 in slot A, where its 23 mm length also covers the next slot, and fix each with its screw. Mount the base board on four M2.5 × 3 mm nylon standoffs with its USB-C facing the bottom-plate end. Its four holes are not on a rectangle (one sits 2 mm further into its corner), so drill the perfboard using the board as a template.
 3. Foam-tape the flat LiPo under the carrier with its leads at the top-plate end, and leave a strain loop so a drop cannot pull the JST plug.
 
 #### End plates and wiring
@@ -247,7 +247,7 @@ The layout with the top wall cut away. The top plate is on the right, the bottom
 {: start="4" style="counter-reset: step-counter 3"}
 4. Print one top and one bottom plate and test-fit every connector, the switch and the screws before printing the other sets.
 5. Top plate: fit the N bulkhead (pigtail to the RAK4631 LoRa U.FL), the SMA bulkhead (GCT pigtail to the RAK12501 U.FL) and the Grayhill switch from the inside, each with its O-ring or seal and the nut outside. Line the D-flats up with the printed flats.
-6. Splice the battery lead through the switch and set its end stops for a two-position throw.
+6. Splice the battery lead through the switch and set its end stops for a two-position throw. The RAK19007's battery socket is at the USB-C end and takes its plug from above, so run the lead from the switch along the switch-side edge of the carrier. On the test fit, check that the plug and the bend in its lead clear the lid.
 7. Bottom plate: fit the CAZN USB-C and give it a short lead to the RAK19007 USB-C socket. Stick the BLE PCB antenna to the inside of the plate, beside the USB-C body.
 
 #### Closing the box
@@ -484,6 +484,7 @@ If you already own a printer with an enclosure and a VNA, the cash outlay drops 
 
 - [ ] Sealed Grayhill 56SD switch at about €30 each, or the cheaper unsealed 56D?
 - [ ] Does the \~3,000 mAh flat cell fit under the board on the dummy-block test fit, or fall back to a 504050 cell?
+- [ ] Does the battery plug, which goes into the RAK19007 from above, clear the lid with its lead bent over?
 - [ ] Base station with OpenTAKServer and MESH-API now, or after the field exercise?
 - [ ] Team colour scheme and callsign format for the ID plates
 
