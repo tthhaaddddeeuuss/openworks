@@ -124,15 +124,29 @@ Before ordering:
 
 For the [Ridar build]({% link docs/builds/ridar.md %}). The ADSBee 1090U takes its 1090 MHz antenna on a U.FL socket. Inside a plastic case, a Taoglas PC1900 or FXUB1900 plugs straight in. On a metal case, or for more range, fit a U.FL-to-SMA bulkhead pigtail once and screw an SMA-male antenna onto it. Mount any of them vertical: ADS-B is vertically polarised.
 
-| Buy | Part | Coverage, gain, size | Connector | Pros | Cons | Price (ex VAT, qty 1) |
-| :-: | --- | --- | --- | --- | --- | --- |
-|  | [Taoglas PC1900.07.0100AQ](https://www.mouser.fr/c/?q=PC1900) (new) | 978/1090 MHz rigid PCB antenna, 80 × 12 × 0.86 mm, vertical feed. Its horizontal-feed twin, the PC1910, measures 58.2% efficiency and 1.71 dBi peak at 1090 MHz on 3 mm ABS | U.FL (I-PEX MHF I) on a 100 mm cable | Plugs straight into the ADSBee's U.FL: no pigtail or bulkhead; goes in the same Mouser FR order as the other Taoglas parts | Only inside a plastic case; about 2.4 dB average loss at 1090 MHz; the figures are the PC1910's | €3.43 (Mouser FR, 217 in stock) |
-|  | [Taoglas FXUB1900.07.0100AQ](https://www.mouser.fr/c/?q=FXUB1900) (new) | 978/1090 MHz flexible PCB antenna, 80 × 12 × 0.24 mm, vertical feed, up to 57% efficiency | U.FL (I-PEX MHF I) on a 100 mm cable | Thin and flexible, so it follows a curved case wall | Only inside a plastic case; efficiency figure comes from a reseller page | €3.05 (Mouser FR, 215 in stock) |
-|  | [ADSBee 1090 MHz PCB antenna](https://pantsforbirds.com/product/1090mhz-pcb-antenna/) | 1090 MHz PCB antenna, 9 × 1 cm, 0 dBi listed, foam adhesive backing | U.FL | From the ADSBee's maker | 0 dBi; US shop, so shipping and import VAT come on top | US$6 (PantsForBirds) |
-|  | [ADSBee 1090 MHz waterproof sleeve dipole](https://pantsforbirds.com/product/1090mhz-waterproof-sleeve-dipole-antenna/) | 1090 MHz sleeve dipole, 2 dBi, IP67 | SMA-male | The ADSBee maker's own outdoor antenna; IP67; cheap | Length not listed; US shop, so shipping and import VAT come on top; needs the U.FL-to-SMA pigtail | US$10 (PantsForBirds, 245 in stock) |
-|  | [Nooelec 1090 MHz ADS-B antenna](https://www.nooelec.com/store/1090mhz-ads-b-antenna-5dbi-sma.html) | 1090 MHz, 5 dBi listed, VSWR ≤ 1.5, 19 cm, 20 g | SMA-male, flexible elbow | Most gain in a screw-on size; light and cheap | No weatherproofing stated; US shop, free shipping only over US$100 | US$9.95 (Nooelec) |
-|  | [WiMo TEN-90](https://www.wimo.com/en/antennas/receive-antennas/ads-b-antennas/ten-90) | Small outdoor ADS-B antenna, about 6 dB gain, steel sleeve over the base, wall clamp included | SMA-female (socket) | German seller, so no import duties; outdoor-rated; ships in 1–2 days | Needs an SMA male-to-male adapter or short cable to fit an SMA bulkhead | €49.90 incl. VAT (WiMo) |
-|  | [SWA 1001-216 Ultra-Flex](https://rfmw.com/products/detail/1001216-southwest-antennas/695091/) | 1.0–1.5 GHz half-wave dipole, 2.15 dBi peak, 77° vertical beamwidth, 223 mm, 68 g | SMA-male, non-rotating | Sealed spring base bends ±90° and springs back; submersible once mated; no ground plane needed | Wideband, so it lets nearby cellular signals through; price not published | Ask RFMW or SWA |
+The two Taoglas antennas and the ADSBee PCB antenna plug straight into the ADSBee's U.FL socket. The others are SMA-male, for a U.FL-to-SMA bulkhead pigtail, except the WiMo TEN-90, which has an SMA-female socket.
+
+| Pick | Part | Coverage, gain, size | Price (ex VAT, qty 1) |
+| :-: | --- | --- | --- |
+| **Recommended** | [Taoglas PC1900.07.0100AQ](https://www.mouser.fr/c/?q=PC1900) (new) | 978/1090 MHz rigid PCB antenna, 80 × 12 × 0.86 mm, vertical feed. Its horizontal-feed twin, the PC1910, measures 58.2% efficiency and 1.71 dBi peak at 1090 MHz on 3 mm ABS | €3.43 (Mouser FR, 217 in stock) |
+|  | [Taoglas FXUB1900.07.0100AQ](https://www.mouser.fr/c/?q=FXUB1900) (new) | 978/1090 MHz flexible PCB antenna, 80 × 12 × 0.24 mm, vertical feed, up to 57% efficiency | €3.05 (Mouser FR, 215 in stock) |
+|  | [ADSBee 1090 MHz PCB antenna](https://pantsforbirds.com/product/1090mhz-pcb-antenna/) | 1090 MHz PCB antenna, 9 × 1 cm, 0 dBi listed, foam adhesive backing | US$6 (PantsForBirds) |
+|  | [ADSBee 1090 MHz waterproof sleeve dipole](https://pantsforbirds.com/product/1090mhz-waterproof-sleeve-dipole-antenna/) | 1090 MHz sleeve dipole, 2 dBi, IP67 | US$10 (PantsForBirds, 245 in stock) |
+|  | [Nooelec 1090 MHz ADS-B antenna](https://www.nooelec.com/store/1090mhz-ads-b-antenna-5dbi-sma.html) | 1090 MHz, 5 dBi listed, VSWR ≤ 1.5, 19 cm, 20 g | US$9.95 (Nooelec) |
+|  | [WiMo TEN-90](https://www.wimo.com/en/antennas/receive-antennas/ads-b-antennas/ten-90) | Small outdoor ADS-B antenna, about 6 dB gain, steel sleeve over the base, wall clamp included | €49.90 incl. VAT (WiMo) |
+|  | [SWA 1001-216 Ultra-Flex](https://rfmw.com/products/detail/1001216-southwest-antennas/695091/) | 1.0–1.5 GHz half-wave dipole, 2.15 dBi peak, 77° vertical beamwidth, 223 mm, 68 g | Ask RFMW or SWA |
+
+Before ordering:
+
+- **PC1900:** only inside a plastic case, with about 2.4 dB average loss at 1090 MHz. Its efficiency and gain figures are those of its horizontal-feed twin, the PC1910.
+- **FXUB1900:** only inside a plastic case. Its efficiency figure comes from a reseller page.
+- **ADSBee PCB antenna:** 0 dBi. US shop, so shipping and import VAT come on top.
+- **ADSBee sleeve dipole:** length not listed, and it needs the U.FL-to-SMA pigtail. US shop, so shipping and import VAT come on top.
+- **Nooelec:** no weatherproofing stated. US shop, with free shipping only over US$100.
+- **WiMo TEN-90:** its SMA-female socket needs an SMA male-to-male adapter or short cable to fit an SMA bulkhead.
+- **SWA 1001-216:** wideband, so it lets nearby cellular signals through; price not published. Its SMA connector does not rotate.
+
+Also:
 
 - **868 MHz antennas don't reach 1090 MHz.** The wideband TU.66.3131 (600–7125 MHz) on the buying list does, so it can be a first test antenna once it arrives. Its efficiency at 1090 MHz isn't published.
 - **Filter:** near GSM 900 or LTE masts, an inline band-pass filter can restore range. FlightAware's 1090-only filter passes 1080–1100 MHz with under 2.5 dB loss and over 30 dB rejection, SMA female to male. With no interference it only adds loss, so compare range with and without it.
