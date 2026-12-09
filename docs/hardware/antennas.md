@@ -93,6 +93,13 @@ All four have an SMA-male connector and screw straight onto an SMA-female socket
 | Alternate | [Taoglas TS.15.0111](https://www.digikey.at/en/products/detail/taoglas-limited/TS-15-0111/22470051) | Passive version of the TS.16: GPS L1, Galileo E1, GLONASS G1, BeiDou B1 plus L-band | €50.63 (DigiKey AT) |
 |  | [SWA 1027-010](https://southwestantennas.com/gps-antennas/gps-passive-l1/1027-010) | Passive GPS L1 (±10.23 MHz) quadrifilar helix, +1.5 dBic, sealed 3.42 in gooseneck, waterproof to 20 m | US$261 list (SWA) |
 
+Before ordering:
+
+- **Q23:** active, so the receiver must supply 3.3–16 V bias (13 mA). Sold by Waveshare in US$ plus shipping; the magnetic base and cable are sold separately.
+- **TS.16.0111:** active, so it also needs bias voltage. L1 band only, at over 3× the Q23's price.
+- **TS.15.0111:** passive, so no bias is needed, but keep it right at the receiver. Out of stock at DigiKey AT when checked.
+- **SWA 1027-010:** passive and GPS L1 only, at over 4× the TS.16's price. Its SMA connector does not rotate.
+
 ## ADS-B (1090 MHz)
 
 For the [Ridar build]({% link docs/builds/ridar.md %}). The ADSBee 1090U takes its 1090 MHz antenna on a U.FL socket. Inside a plastic case, a Taoglas PC1900 or FXUB1900 plugs straight in. On a metal case, or for more range, fit a U.FL-to-SMA bulkhead pigtail once and screw an SMA-male antenna onto it. Mount any of them vertical: ADS-B is vertically polarised.
