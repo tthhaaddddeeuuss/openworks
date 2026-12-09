@@ -58,25 +58,45 @@ For radios with an SMA-female socket. The Meteor SMA and the TI.89.B are the top
 
 This page leaves out RP-SMA antennas. The Taoglas FW.24.SMA.M Meteor is the 2.4 GHz pick: a weatherproof flexible whip with over 4 dBi peak gain for about €11. For 5 GHz as well, the TU.66.3131 wideband antenna covers both bands at lower efficiency. SWA's options are worth it only for the 6 dBi collinear or a 2×2 MIMO radome.
 
-| Buy | Part | Coverage, gain, size | Connector | Pros | Cons | Price (ex VAT, qty 1) |
-| :-: | --- | --- | --- | --- | --- | --- |
-| ✓ | [Taoglas FW.24.SMA.M Meteor](https://www.digikey.de/en/products/detail/taoglas-limited/FW-24-SMA-M/7035228) | 2.4–2.5 GHz flexible whip monopole, over 4 dBi peak gain and over 70% efficiency on a 30 × 30 cm ground plane, 316 mm, IP65 | SMA-male, screws straight on | Flexible whip shrugs off knocks, weatherproof, most gain of the SMA options here | Monopole: the figures are on a ground plane, so expect less without a metal case; 2.4 GHz only; long | €11.23 (DigiKey DE) |
-| ✓ | [Taoglas TU.66.3131](https://www.digikey.ie/en/products/detail/taoglas-limited/TU-66-3131/27533713) | 600–7125 MHz wideband, 43.6–53.2% efficiency at 2.3–2.69 GHz on a metal box, 125 mm, IP67 | SMA-male | One antenna for cellular, Wi-Fi and Bluetooth | About 2 dB less efficient than a dedicated 2.4 GHz dipole | €17.87 (DigiKey IE) |
-|  | [SWA 1001-102](https://southwestantennas.com/omni-antennas/dual-band/1001-102) | 2.1–2.5 / 4.4–5.9 GHz half-wave dipole, 2.1 / 2.5 dBi | SMA-male | Rugged, covers 2.4 and 5 GHz | Over 10× the price of the GW.49 | US$189 list (SWA) |
-|  | [SWA 1085-157](https://southwestantennas.com/omni-antennas/4-section-collinear/1085-157) | 2.2–2.5 GHz 4-section collinear, 6 dBi, weatherproof sealed spring base | N-male | Most 2.4 GHz gain here, built for vehicles and masts | N connector, high price | US$338 list (SWA) |
-|  | [SWA 1055-278](https://southwestantennas.com/mimo-antennas/omni-mimo/1055-278) | 2×2 MIMO omni, ±45° slant, 2.1–2.5 GHz, 2.6 dBi | 2 × SMA-female | Both MIMO antennas in one radome for a 2×2 Wi-Fi radio | SWA's own listings disagree on gain (2.6 vs 2.9 dBi) and price | US$525 list (SWA product page) |
+All are SMA-male and screw onto an SMA-female socket, except the SWA 1085-157 (N-male) and the SWA 1055-278 (two SMA-female).
+
+| Pick | Part | Coverage, gain, size | Price (ex VAT, qty 1) |
+| :-: | --- | --- | --- |
+| **Recommended** | [Taoglas FW.24.SMA.M Meteor](https://www.digikey.de/en/products/detail/taoglas-limited/FW-24-SMA-M/7035228) | 2.4–2.5 GHz flexible whip monopole, over 4 dBi peak gain and over 70% efficiency on a 30 × 30 cm ground plane, 316 mm, IP65 | €11.23 (DigiKey DE) |
+| Alternate | [Taoglas TU.66.3131](https://www.digikey.ie/en/products/detail/taoglas-limited/TU-66-3131/27533713) | 600–7125 MHz wideband, 43.6–53.2% efficiency at 2.3–2.69 GHz on a metal box, 125 mm, IP67 | €17.87 (DigiKey IE) |
+|  | [SWA 1001-102](https://southwestantennas.com/omni-antennas/dual-band/1001-102) | 2.1–2.5 / 4.4–5.9 GHz half-wave dipole, 2.1 / 2.5 dBi | US$189 list (SWA) |
+|  | [SWA 1085-157](https://southwestantennas.com/omni-antennas/4-section-collinear/1085-157) | 2.2–2.5 GHz 4-section collinear, 6 dBi, weatherproof sealed spring base | US$338 list (SWA) |
+|  | [SWA 1055-278](https://southwestantennas.com/mimo-antennas/omni-mimo/1055-278) | 2×2 MIMO omni, ±45° slant, 2.1–2.5 GHz, 2.6 dBi | US$525 list (SWA product page) |
+
+Before ordering:
+
+- **FW.24.SMA.M:** a monopole, so Taoglas measured it on a 30 × 30 cm ground plane; expect less without a metal case. 2.4 GHz only, and 316 mm long.
+- **TU.66.3131:** about 2 dB less efficient than a dedicated 2.4 GHz antenna.
+- **SWA 1001-102:** over 15× the FW.24's price.
+- **SWA 1085-157:** N connector, and a high price.
+- **SWA 1055-278:** SWA's own listings disagree on its gain (2.6 vs 2.9 dBi) and price.
 
 ## Bluetooth (2.4 GHz)
 
 The Taoglas GW.15.2113 is the cheap indoor pick at about €4, and the FW.24.SMA.M Meteor the rugged outdoor one. Every antenna in the Wi-Fi table also covers Bluetooth; the TU.66.3131 works but loses about 2 dB.
 
-| Buy | Part | Coverage, gain, size | Connector | Pros | Cons | Price (ex VAT, qty 1) |
-| :-: | --- | --- | --- | --- | --- | --- |
-| ✓ | [Taoglas GW.15.2113](https://www.digikey.it/en/products/detail/taoglas-limited/GW-15-2113/2332689) | 2.4–2.5 GHz dipole, about 2 dBi, up to 85% efficiency, 108 mm | SMA-male, hinged | Cheap and efficient, works with or without a ground plane | No IP rating; datasheet versions disagree on gain (2 vs 6 dBi) | €4.21 (DigiKey IT) |
-| ✓ | [Taoglas GW.11.A113](https://www.digikey.ie/en/products/detail/taoglas-limited/GW-11-A113/11197113) | 2.4 GHz dipole, 2.3 dBi, 84 mm | SMA-male, tilt | Shortest option here | No IP rating | €4.72 (DigiKey IE) |
-| ✓ | [Taoglas FW.24.SMA.M Meteor](https://www.digikey.de/en/products/detail/taoglas-limited/FW-24-SMA-M/7035228) | 2.4–2.5 GHz flexible whip monopole, over 4 dBi peak gain and over 70% efficiency on a 30 × 30 cm ground plane, 316 mm, IP65 | SMA-male, screws straight on | Flexible whip shrugs off knocks, weatherproof, most gain of the SMA options here | Monopole: the figures are on a ground plane, so expect less without a metal case; 2.4 GHz only; long | €11.23 (DigiKey DE) |
-|  | [SWA 1001-068 Ultra-Flex](https://southwestantennas.com/omni-antennas/ultra-flex-dipole/1001-068) | 2.1–2.5 GHz dipole, 2.1 dBi, about 6 in tall, sealed spring base | SMA-male, non-rotating | Survives knocks, submersible once mated | US$164 for 2 dBi | US$164 list (SWA) |
-|  | [SWA 1001-048](https://southwestantennas.com/products/omni-antennas/omni-antenna-half-wave-dipole-21-25-ghz-25-dbi) | 2.1–2.5 GHz half-wave dipole, 2.5 dBi, compact | Recessed SMA-male | Small and rugged | High price for a plain dipole | US$153 list (SWA) |
+All five have an SMA-male connector and screw onto an SMA-female socket.
+
+| Pick | Part | Coverage, gain, size | Price (ex VAT, qty 1) |
+| :-: | --- | --- | --- |
+| **Recommended** | [Taoglas GW.15.2113](https://www.digikey.it/en/products/detail/taoglas-limited/GW-15-2113/2332689) | 2.4–2.5 GHz dipole, about 2 dBi, up to 85% efficiency, 108 mm | €4.21 (DigiKey IT) |
+| **Recommended** | [Taoglas FW.24.SMA.M Meteor](https://www.digikey.de/en/products/detail/taoglas-limited/FW-24-SMA-M/7035228) | 2.4–2.5 GHz flexible whip monopole, over 4 dBi peak gain and over 70% efficiency on a 30 × 30 cm ground plane, 316 mm, IP65 | €11.23 (DigiKey DE) |
+| Alternate | [Taoglas GW.11.A113](https://www.digikey.ie/en/products/detail/taoglas-limited/GW-11-A113/11197113) | 2.4 GHz dipole, 2.3 dBi, 84 mm | €4.72 (DigiKey IE) |
+|  | [SWA 1001-068 Ultra-Flex](https://southwestantennas.com/omni-antennas/ultra-flex-dipole/1001-068) | 2.1–2.5 GHz dipole, 2.1 dBi, about 6 in tall, sealed spring base | US$164 list (SWA) |
+|  | [SWA 1001-048](https://southwestantennas.com/products/omni-antennas/omni-antenna-half-wave-dipole-21-25-ghz-25-dbi) | 2.1–2.5 GHz half-wave dipole, 2.5 dBi, compact | US$153 list (SWA) |
+
+Before ordering:
+
+- **GW.15.2113:** no IP rating, so indoor use only; datasheet versions disagree on its gain (2 vs 6 dBi).
+- **GW.11.A113:** no IP rating.
+- **FW.24.SMA.M:** the same ground-plane caveat as in the Wi-Fi table.
+- **SWA 1001-068:** US$164 for a 2 dBi dipole. Its SMA connector does not rotate.
+- **SWA 1001-048:** a high price for a plain dipole. Its SMA connector is recessed.
 
 Avoid the tiny Taoglas GW.26 monopole: it measured 35.6% efficiency and 0.99 dBi on a 150 × 90 mm ground plane.
 
