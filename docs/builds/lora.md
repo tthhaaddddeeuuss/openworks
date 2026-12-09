@@ -228,7 +228,7 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 
 ### Assembly
 
-The boards ride on a perfboard carrier plate that slides into the board slots along the box's side walls, with the flat LiPo foam-taped under it. The renders show the planned layout; board and cell sizes are approximate.
+The boards ride on a perfboard carrier plate that slides into the board slots along the box's side walls, with the flat LiPo foam-taped under it. The renders show the planned layout. The RAK4631 is RAKwireless' own 3D model; the RAK19007, RAK12501 and cell are drawn at approximate sizes.
 
 #### Carrier plate
 
