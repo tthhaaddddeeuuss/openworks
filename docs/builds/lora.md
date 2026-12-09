@@ -156,11 +156,11 @@ Buy the box, print the two end plates, fit the connectors to the plates, then sl
 
 The [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk) is an extruded aluminium box, black anodised, 120 × 78 × 27 mm outside. Slots along the inside of both side walls hold the board, and the end-plate screws bite into the four inside corners. It comes with two 1.5 mm aluminium end plates, two ABS bezels and eight screws, and it is IP54 as sold: dust and splash resistant, not waterproof. We keep the body and replace the two end plates with printed ones; the bezels are optional. It costs about €18 ex VAT at RS.
 
-The 3D view below shows the box as it comes; tick "Exploded view" to pull the bezels, end plates and screws apart. The model is simplified. [Open it full screen]({{ '/assets/mockups/hammond-box/' | relative_url }}), or see [Hammond's photos and drawing](https://www.hammfg.com/part/1455j1201bk).
+The 3D view below shows the box as it comes, pulled apart into body, ABS bezels, end plates and screws; untick "Exploded view" to close it. The model is simplified. [Open it full screen]({{ '/assets/mockups/hammond-box/' | relative_url }}), or see [Hammond's photos and drawing](https://www.hammfg.com/part/1455j1201bk).
 
 <iframe id="hammond-box-mockup" src="{{ '/assets/mockups/hammond-box/' | relative_url }}" class="box-mockup" title="3D mock-up of the Hammond 1455J1201BK box" loading="lazy"></iframe>
 <div class="mockup-controls" data-mockup-frame="hammond-box-mockup">
-  <label><input type="checkbox" data-target="explode"> Exploded view</label>
+  <label><input type="checkbox" data-target="explode" checked> Exploded view</label>
 </div>
 
 ### Files to print
@@ -233,6 +233,13 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 5. Slide the RAK19007 into a pair of side-wall slots so it stops about 25 mm short of the top plate, where the connector bodies sit. Cushion the battery with foam and stick the BLE PCB antenna to the inside of a printed plate.
 6. Screw both plates onto the box with #6 × 1/2" countersunk screws. Hammond's ABS bezels are optional; they add 1.5 mm under each plate.
 7. Push the Kilo knob onto the switch shaft with its arrow at O, tighten one set screw on the shaft flat, then screw the ALFA and the Q23 on by hand.
+
+The 3D view below shows the finished build pulled apart: the flat LiPo, a foam pad, the RAK19007 base with the RAK4631 core and RAK12501 GNSS module, and both printed plates with their connectors and leads. Untick "Exploded view" to put it together; the box is drawn see-through so the board shows inside. Board and cell sizes are approximate and the antennas are left off. [Open it full screen]({{ '/assets/mockups/lora-build/' | relative_url }}).
+
+<iframe id="lora-build-mockup" src="{{ '/assets/mockups/lora-build/' | relative_url }}" class="box-mockup" title="3D mock-up of the LoRa EUD build inside the Hammond box" loading="lazy"></iframe>
+<div class="mockup-controls" data-mockup-frame="lora-build-mockup">
+  <label><input type="checkbox" data-target="explode" checked> Exploded view</label>
+</div>
 
 ### Using it
 
