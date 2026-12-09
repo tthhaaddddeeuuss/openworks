@@ -163,6 +163,13 @@ Also:
 - **Filter:** near GSM 900 or LTE masts, an inline band-pass filter can restore range. FlightAware's 1090-only filter passes 1080–1100 MHz with under 2.5 dB loss and over 30 dB rejection, SMA female to male. With no interference it only adds loss, so compare range with and without it.
 - **Fixed site:** on a mast, a collinear such as the Jetvision A3 (4.8 dBi, from Germany) or the FlightAware 60 cm (5.5 dBi) reaches further toward the horizon but hears less overhead. Both have N-female connectors and are outside this page's screw-on scope.
 
+## Connector discipline and testing
+
+- Standardise on N female for LoRa and SMA female for GNSS on every radio; label anything RP-SMA and keep it out of the kit.
+- Fit each bulkhead from the inside with an O-ring under the nut. The [LoRa build]({% link docs/builds/lora.md %})'s printed plate is 3 mm thick, thinned to 2 mm around the SMA so its short thread reaches the nut.
+- Wear the antenna vertical and above shoulder height; the body absorbs strongly at 868 MHz.
+- Keep the GPS patch facing the sky under 2 mm or less of plastic, at least 20 mm from the LoRa feed.
+
 ## Notes before ordering
 
 - **EU 868 MHz power:** most of 863–870 MHz is capped at 25 mW ERP, so check your sub-band. Extra antenna gain mainly helps reception, and transmit power should drop to stay legal.

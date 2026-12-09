@@ -19,7 +19,7 @@ This EUD (end-user device) build plan (October 2026) is written for builders in 
 
 ## Summary
 
-Build one body-worn radio on Meshtastic: a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €165 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. I will ultimately present a 1W repeater as a separate build.
+Build one body-worn radio on Meshtastic: a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €170 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. I will ultimately present a 1W repeater as a separate build.
 
 The tactical look comes from the enclosure and accessories; the radio layer is open-source LoRa. That trade gives you iOS TAK integration and RAK parts, but not the frequency hopping, VHF/UHF power or low-detectability claims of commercial tactical mesh radios.
 
@@ -84,26 +84,26 @@ Meshtastic is chosen over MeshCore because it is the only one with a native TAK 
 
 ## Bill of materials
 
-Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK12501 GNSS bundle, in the Hammond box with the panel hardware below.
+Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK12501 GNSS bundle, in the Hammond box with the panel hardware below. Prices are approximate; the [budget](#budget) adds them up.
 
 ### EUD (per node)
 
-| Part | Item | Qty | Notes |
+| Part | Item | Qty | Price |
 | --- | --- | --- | --- |
-| Core + base + GNSS | [WisBlock Meshtastic Starter Kit](https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit), RAK19007 + RAK4631, 800 MHz variant, with RAK12501 + RAK1904 | 1 | RAK12501 replaces the sold-out RAK12500 |
-| Enclosure | [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk), black anodised aluminium, 120 × 78 × 27 mm | 1 | Keep Hammond's aluminium plates as spares or drilling blanks |
-| End plates | Printed top plate (N, SMA, switch) and bottom plate (USB-C), black ASA or PETG, 3 mm | 1 set | Files listed under Enclosure |
-| Power switch | Grayhill 56SD36-01-2-AJN (sealed) or [56SDP36-01-2-AJN](https://www.digikey.com/en/products/detail/grayhill-inc/56SDP36-01-2-AJN/2678565) | 1 | Not the unsealed 56D36; set the end-stop pins for a two-position throw |
-| Knob | [Kilo DDS-50-4-6](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), black matte metal, knurled, arrow on skirt, 1/8" bore | 1 | Two 6-32 set screws; tighten one on the shaft flat |
-| USB-C | CAZN rugged USB-C rear-mount panel connector with cap | 1 | Model to confirm; buy 1–2 spares per batch |
-| RF pigtails | N female D-flat bulkhead to I-PEX (LoRa) + GCT CAB412RF-0100-A-1-E, I-PEX to SMA bulkhead (GNSS) | 1 + 1 | O-ring under each nut |
-| Fasteners | #6 × 1/2" countersunk self-tapping screws, or ST3.5 × 13 countersunk (ISO 7050) | 8 | Hammond's own 3/8" screws are 1.5 mm short with a 3 mm plate |
-| Carrier plate | Single-sided perfboard, 1.6 mm, cut to about 73 × 74 mm, or the printed carrier sled, and 4 M2.5 × 3 mm nylon standoffs with screws | 1 | Slides into the box's board slots; the LiPo is foam-taped under it |
-| Battery | 3.7 V flat LiPo, about 3,000 mAh (8–10 × 40 × 60 mm class), with protection board; a 504050 cell if the stack does not fit | 1 | JST PH 2.0; check polarity |
-| Battery lead | 2.0 mm JST male/female pair | 1 | Spliced through the switch |
-| LoRa antenna | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 5 dBi, N-male, Ø21.8 × 177 mm | 1 | Screws straight onto the N bulkhead |
-| GPS antenna | Waveshare Q23 GNSS helix antenna, SMA male (back-ups listed under Parts to buy) | 1 | Or internal patch and a sealed SMA cap |
-| BLE antenna | Kit PCB antenna | 1 | Stick it to the inside of a printed end plate: the aluminium body blocks BLE |
+| Core + base + GNSS | [WisBlock Meshtastic Starter Kit](https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit), EU868, with RAK12501 GNSS | 1 | $42.99 |
+| Enclosure | [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk), black aluminium | 1 | €18 |
+| End plates | Printed top and bottom plates | 1 set | ≈ €1 of filament |
+| Power switch | Grayhill 56SD36-01-2-AJN, sealed rotary | 1 | €30 |
+| Knob | [Kilo DDS-50-4-6](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), black metal | 1 | €14 |
+| USB-C | CAZN rugged panel connector with cap | 1 | ≈ €10 |
+| RF pigtails | I-PEX to N bulkhead (LoRa), I-PEX to SMA bulkhead (GNSS) | 1 + 1 | €6 each |
+| Screws and seals | #6 × 1/2" countersunk self-tapping screws, O-rings | 8 + 2 | ≈ €3 |
+| Carrier | Perfboard or the printed sled, 4 M2.5 × 3 mm nylon standoffs | 1 set | ≈ €3 |
+| Battery | 3.7 V flat LiPo, ≈ 3,000 mAh, JST PH 2.0 plug | 1 | ≈ €12 |
+| Battery lead | JST PH 2.0 lead pair | 1 | ≈ €2 |
+| LoRa antenna | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 5 dBi, N-male | 1 | €9 |
+| GPS antenna | Waveshare Q23 GNSS helix, SMA male | 1 | €18 |
+| BLE antenna | PCB antenna from the kit | 1 | Included |
 
 The RAK4631 3D models (STEP) for every board are linked from the starter-kit page; download them before starting CAD.
 
@@ -120,34 +120,18 @@ At 869.5 MHz the wavelength is about 34.5 cm, so a quarter-wave element is about
 
 The Meteor needs a metal ground plane to perform; the ALFA does not.
 
-More options: see the [Antennas]({% link docs/hardware/antennas.md %}) page.
-
-Connector discipline and testing:
-
-- Standardise on N female for LoRa and SMA female for GNSS on every radio; label anything RP-SMA and keep it out of the kit.
-- Fit each bulkhead from the inside with an O-ring under the nut; the printed plate is 3 mm thick, thinned to 2 mm around the SMA so its short thread reaches the nut.
-- Wear the antenna vertical and above shoulder height; the body absorbs strongly at 868 MHz.
-- Keep the GPS patch facing the sky under 2 mm or less of plastic, at least 20 mm from the LoRa feed.
+More antenna options, and the connector rules for every radio, are on the [Antennas]({% link docs/hardware/antennas.md %}#connector-discipline-and-testing) page.
 
 ## Power
 
-A 504050 cell, typically 1,000–1,200 mAh, would give roughly 2–4 days per EUD with GPS on smart-position, based on screenless RAK builds reporting about a week on 1,800–2,000 mAh without GPS. The flat \~3,000 mAh cell this build uses sits under the RAK19007 and has about 2.5–3× that capacity, so expect roughly 6–10 days.
-
-How the RAK19007 handles power:
-
-- Battery: 3.7 V Li-ion/LiPo on a JST PHR-2 connector; solar: 5 V panel on a JST ZHR-2 connector, 4.4–5.5 V only ([Meshtastic base-board notes](https://meshtastic.org/docs/hardware/devices/rak/base-board)). A 12 V panel destroys the charger ([RAK19007 overview](https://docs.rakwireless.com/product-categories/wisblock/rak19007/overview/)).
-- Charging is a TP4054 linear charger, shared by USB-C and the solar input, with no MPPT ([RAK store Q&A](https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit)); RAK staff cite about 600 mA maximum ([RAK forum](https://forum.rakwireless.com/t/rak10700-solar-panel-specs/10302)). A 3,000 mAh cell takes about 5–6 hours from empty.
-- Sleep current is under 10 µA with core and sensor fitted, and transmit peaks reach about 130 mA ([RAK forum](https://forum.rakwireless.com/t/rak19007-not-charging-issue/11593)).
+The flat \~3,000 mAh LiPo under the board should last roughly 6–10 days with GPS on smart position, an estimate scaled from screenless RAK builds. The RAK19007 charges it from USB-C at up to about 600 mA, so a full charge takes 5–6 hours ([RAK forum](https://forum.rakwireless.com/t/rak10700-solar-panel-specs/10302)). Its solar input takes 5 V panels only; a 12 V panel destroys the charger ([RAK19007 overview](https://docs.rakwireless.com/product-categories/wisblock/rak19007/overview/)).
 
 | Option | Size | Pros | Cons | Use for |
 | --- | --- | --- | --- | --- |
 | Flat LiPo \~3,000 mAh (e.g. 8–10 mm × 40 × 60 mm class) | Sits under the RAK19007 footprint | Best size-to-runtime | Not field-swappable | Under the board, if the stack fits the box's 24 mm height |
 | External USB-C power bank via tether cable | Any | Long missions, no internal heat | Cable to manage | Extended ops |
 
-Rules:
-
-- Never charge LiPo below 0 °C; expect noticeably less capacity in winter. Keep EUDs inside a jacket or pouch in the cold.
-- You can fit the cell with foam tape and a printed retaining rib so a drop cannot pull the JST plug; add a strain loop on the leads.
+Never charge a LiPo below 0 °C, and expect less capacity in the cold: keep the radio inside a jacket or pouch in winter.
 
 ## Enclosure: Hammond 1455J1201BK with printed end plates
 
@@ -165,6 +149,8 @@ The 3D view below shows the box as it comes, pulled apart into body, ABS bezels,
 </div>
 
 ### Files to print
+
+Hammond's end plates are blank aluminium. The printed plates carry the antenna connectors, the switch and the USB-C, and the optional sled holds the boards and battery in the box's slots.
 
 | File | Plate | Holes | Engraving |
 | --- | --- | --- | --- |
@@ -194,7 +180,7 @@ The 3D view below shows the box as it comes, pulled apart into body, ABS bezels,
 
 Drag a view to turn the plate. Click a file name in the table to download it: binary STL in millimetres, outside face down and ready to slice. The USB-C hole is still a placeholder, so check it against the CAZN connector before making the bottom plate. The blank plate has the same outline, screw holes and countersinks as the other two.
 
-The carrier sled is a printed alternative to the perfboard carrier plate. It prints board side down with no supports, in PETG or ASA (PLA softens in a hot car), in roughly an hour. The RAK19007 stands on the same four M2.5 × 3 mm standoffs: use female-female ones, with M2.5 × 4 mm countersunk screws up through the sled, so their heads sit flush under the cell. The cradle has an end wall at the USB-C end and one long wall on the switch side, and is open on the N side, so cells up to about 50 mm wide fit. Push the cell into the corner of the two walls and foam-tape it in; once the sled is in the box, the floor stops it dropping. Its leads leave through the open end at the top plate. The tongues are 74 mm across: if they bind in the slots, file their edges. The notch at the top end clears the back of the N bulkhead.
+The carrier sled replaces the perfboard. Print it board side down in PETG or ASA, without supports. The board stands on female-female M2.5 × 3 mm standoffs held by M2.5 × 4 mm countersunk screws from below, and the cell is foam-taped into the cradle, which takes cells up to about 50 mm wide.
 
 There are three ways to make the end plates:
 
@@ -239,8 +225,11 @@ The boards ride on a perfboard carrier plate that slides into the board slots al
 
 #### Carrier plate
 
-![3D view of the carrier plate: RAK19007 with the RAK4631 core and RAK12501 GNSS on nylon standoffs, flat LiPo lowered below the plate]({{ '/assets/images/lora/carrier-plate.jpg' | relative_url }})
-The carrier plate before it goes in, with the LiPo lowered to show it.
+![3D view of the RAK stack: the RAK4631 core and the RAK12501 GNSS module fitted to the RAK19007 base board, with the two U.FL sockets, USB-C, battery JST and mounting holes labelled]({{ '/assets/images/lora/rak-stack.jpg' | relative_url }})
+The RAK4631 core and RAK12501 GNSS module on the RAK19007 base board.
+
+![Exploded 3D view of the RAK stack: the RAK4631 lifted above the core slot and the RAK12501 above slot A, with their fixing screws above the holes]({{ '/assets/images/lora/rak-stack-exploded.jpg' | relative_url }})
+The same stack pulled apart: each module plugs onto its slot's connector and is held by its screws.
 
 1. Measure the slot-to-slot width inside the box and cut the perfboard to that width minus 0.5 mm (about 74 mm), and 73 mm long, so it stops about 25 mm short of the top plate, where the connector bodies sit. Sand the edges until it slides freely.
 2. Fit the RAK4631 in the core slot and the RAK12501 in slot A, where its 23 mm length also covers the next slot, and fix each with its screw. Mount the base board on four M2.5 × 3 mm nylon standoffs with its USB-C facing the bottom-plate end. Its four holes are not on a rectangle (one sits 2 mm further into its corner), so drill the perfboard using the board as a template.
@@ -453,7 +442,7 @@ Order only the starter kit and a whip for phase 1; place the rest of the order a
 
 ## Budget
 
-One EUD comes to roughly €165 in parts, against $275 for an assembled 900 MHz Sunkworks unit, plus about €165 in tools and kit you keep; a Beartooth MKII Plus starts at $1,250 ([GoTAK](https://getgotak.com/)). RAK prices are the store's USD list prices; everything else is an approximate EU street price before shipping and VAT differences.
+One EUD comes to roughly €170 in parts, against $275 for an assembled 900 MHz Sunkworks unit, plus about €165 in tools and kit you keep; a Beartooth MKII Plus starts at $1,250 ([GoTAK](https://getgotak.com/)). RAK prices are the store's USD list prices; everything else is an approximate EU street price before shipping and VAT differences.
 
 | Line | Qty | Unit (approx.) | Total (approx.) |
 | --- | --- | --- | --- |
@@ -466,9 +455,10 @@ One EUD comes to roughly €165 in parts, against $275 for an assembled 900 MHz 
 | GCT CAB412RF-0100-A-1-E pigtail, I-PEX to SMA (GNSS) | 1 | €6 | €6 |
 | CAZN rugged USB-C panel connector with cap | 1 | €10 (estimate) | €10 |
 | Countersunk screws and O-rings | 1 set | €2.50 | €3 |
+| Carrier perfboard, standoffs and JST PH lead pair | 1 set | €5 (estimate) | €5 |
 | ALFA AOA-868-5ACM, N-male | 1 | €8.58 | €9 |
 | Waveshare Q23 GNSS helix antenna, SMA male | 1 | €17.80 | €18 |
-| **Parts subtotal** |  |  | **≈ €165** |
+| **Parts subtotal** |  |  | **≈ €170** |
 | NanoVNA-H4 | 1 | €60 | €60 |
 | Hardened 0.4 mm nozzle, countersink bit | 1 | €35 | €35 |
 | USB-C power meter, crimp tool for SMA | 1 | €40 | €40 |
