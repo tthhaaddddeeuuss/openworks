@@ -22,8 +22,8 @@ This procurement survey (December 2026) compares Taoglas, Southwest Antennas (SW
 Taoglas covers every band here for €4–€51 a piece. Southwest Antennas (SWA) is rugged but costs US$150–525 and is mostly built for the US 902–928 MHz band.
 
 - **LoRa / HaLow:** on an N mount, the Alfa AOA-868-5ACM used in the LoRa build, then the Taoglas Meteor FW.86.B.NTY.M and TD.95.6H31 Blade. On an SMA socket, the Taoglas Meteor FW.86.B.SMA.M or TI.89.B.
-- **Wi-Fi:** Taoglas GW.49.A153 covers 2.4, 5 and 6 GHz in one IP67 dipole.
-- **Bluetooth:** Taoglas GW.15.2113 for SMA sockets, or GW.39.A153 for RP-SMA and outdoor use.
+- **Wi-Fi:** Taoglas FW.24.SMA.M Meteor for 2.4 GHz, a weatherproof SMA flexible whip; the TU.66.3131 if you also need 5 GHz.
+- **Bluetooth:** Taoglas GW.15.2113 indoors, or the FW.24.SMA.M Meteor outdoors; both are SMA.
 - **GPS:** keep the Waveshare Q23 used in the [LoRa build]({% link docs/builds/lora.md %}) (L1/L2/L5, US$15.99); the Taoglas TS.16.0111 is the screw-on Taoglas alternative.
 - **ADS-B (RIDAR):** the Taoglas PC1900 plugs straight into the ADSBee 1090U's U.FL inside a plastic case (€3.43 at Mouser FR). Outside, use the ADSBee maker's IP67 sleeve dipole on an SMA bulkhead.
 
@@ -56,13 +56,11 @@ For radios with an SMA-female socket. The Meteor SMA and the TI.89.B are the top
 
 ## Wi-Fi (2.4 GHz and dual-band)
 
-The Taoglas GW.49.A153 is the best all-round Wi-Fi pick: three bands, IP67 and €12. SWA's options are worth it only for the 6 dBi collinear or a 2×2 MIMO radome.
+This page leaves out RP-SMA antennas. The Taoglas FW.24.SMA.M Meteor is the 2.4 GHz pick: a weatherproof flexible whip with over 4 dBi peak gain for about €11. For 5 GHz as well, the TU.66.3131 wideband antenna covers both bands at lower efficiency. SWA's options are worth it only for the 6 dBi collinear or a 2×2 MIMO radome.
 
 | Buy | Part | Coverage, gain, size | Connector | Pros | Cons | Price (ex VAT, qty 1) |
 | :-: | --- | --- | --- | --- | --- | --- |
-| ✓ | [Taoglas GW.49.A153](https://www.digikey.es/en/products/detail/taoglas-limited/GW-49-A153/21777718) | 2.4 / 4.9–5.85 / 5.925–7.125 GHz dipole, 2.58 / 3.8 / 1.54 dBi, 123.7 mm, IP67 | RP-SMA-male, hinged | Covers Wi-Fi 6/7 bands, weatherproof, very efficient at 2.4 GHz | RP-SMA only | €12.31 (DigiKey ES) |
-| ✓ | [Taoglas GW.39.A153](https://www.taoglas.com/datasheets/GW.39.A153.pdf) (new) | 2.4–2.5 GHz dipole, 95.7% efficiency and 2.63 dBi in free space (straight), up to 3.94 dBi bent; 75–88% on a 15 × 9 cm ground plane; Ø12.9 × 123 mm, IP67 | RP-SMA-male, hinged | More efficient than the GW.29.A153 it replaces (95.7% vs 83.5% in free space), outdoor-rated | 2.4 GHz only, RP-SMA only; new part (datasheet July 2026), not yet listed at the EU distributors checked | Not listed yet; the [GW.29.A153](https://www.digikey.fr/en/products/detail/taoglas-limited/GW-29-A153/21777704) is €14.27 (DigiKey FR) as a fallback |
-| ✓ | [Taoglas GW.34.5153](https://www.digikey.fr/en/products/detail/taoglas-limited/GW-34-5153/11197048) | 2.4–2.5 GHz dipole, sold as 5 dBi (some listings say 4.22 dBi), 198 mm | RP-SMA-male, tilt | Most gain in a screw-on antenna, about €4 | No IP rating, gain figures disagree | €4.32 (DigiKey FR) |
+| ✓ | [Taoglas FW.24.SMA.M Meteor](https://www.digikey.de/en/products/detail/taoglas-limited/FW-24-SMA-M/7035228) | 2.4–2.5 GHz flexible whip monopole, over 4 dBi peak gain and over 70% efficiency on a 30 × 30 cm ground plane, 316 mm, IP65 | SMA-male, screws straight on | Flexible whip shrugs off knocks, weatherproof, most gain of the SMA options here | Monopole: the figures are on a ground plane, so expect less without a metal case; 2.4 GHz only; long | €11.23 (DigiKey DE) |
 | ✓ | [Taoglas TU.66.3131](https://www.digikey.ie/en/products/detail/taoglas-limited/TU-66-3131/27533713) | 600–7125 MHz wideband, 43.6–53.2% efficiency at 2.3–2.69 GHz on a metal box, 125 mm, IP67 | SMA-male | One antenna for cellular, Wi-Fi and Bluetooth | About 2 dB less efficient than a dedicated 2.4 GHz dipole | €17.87 (DigiKey IE) |
 |  | [SWA 1001-102](https://southwestantennas.com/omni-antennas/dual-band/1001-102) | 2.1–2.5 / 4.4–5.9 GHz half-wave dipole, 2.1 / 2.5 dBi | SMA-male | Rugged, covers 2.4 and 5 GHz | Over 10× the price of the GW.49 | US$189 list (SWA) |
 |  | [SWA 1085-157](https://southwestantennas.com/omni-antennas/4-section-collinear/1085-157) | 2.2–2.5 GHz 4-section collinear, 6 dBi, weatherproof sealed spring base | N-male | Most 2.4 GHz gain here, built for vehicles and masts | N connector, high price | US$338 list (SWA) |
@@ -70,13 +68,13 @@ The Taoglas GW.49.A153 is the best all-round Wi-Fi pick: three bands, IP67 and �
 
 ## Bluetooth (2.4 GHz)
 
-The Taoglas GW.15.2113 is the pick for an SMA socket at about €4. Every antenna in the Wi-Fi table also covers Bluetooth: the GW.39.A153 is the outdoor RP-SMA choice, and the TU.66.3131 works but loses about 2 dB.
+The Taoglas GW.15.2113 is the cheap indoor pick at about €4, and the FW.24.SMA.M Meteor the rugged outdoor one. Every antenna in the Wi-Fi table also covers Bluetooth; the TU.66.3131 works but loses about 2 dB.
 
 | Buy | Part | Coverage, gain, size | Connector | Pros | Cons | Price (ex VAT, qty 1) |
 | :-: | --- | --- | --- | --- | --- | --- |
 | ✓ | [Taoglas GW.15.2113](https://www.digikey.it/en/products/detail/taoglas-limited/GW-15-2113/2332689) | 2.4–2.5 GHz dipole, about 2 dBi, up to 85% efficiency, 108 mm | SMA-male, hinged | Cheap and efficient, works with or without a ground plane | No IP rating; datasheet versions disagree on gain (2 vs 6 dBi) | €4.21 (DigiKey IT) |
 | ✓ | [Taoglas GW.11.A113](https://www.digikey.ie/en/products/detail/taoglas-limited/GW-11-A113/11197113) | 2.4 GHz dipole, 2.3 dBi, 84 mm | SMA-male, tilt | Shortest option here | No IP rating | €4.72 (DigiKey IE) |
-| ✓ | Taoglas GW.11.A153 | RP-SMA version of the GW.11, 80% efficiency across 2401–2480 MHz | RP-SMA-male | Compact, for RP-SMA radios | No IP rating | Price not checked |
+| ✓ | [Taoglas FW.24.SMA.M Meteor](https://www.digikey.de/en/products/detail/taoglas-limited/FW-24-SMA-M/7035228) | 2.4–2.5 GHz flexible whip monopole, over 4 dBi peak gain and over 70% efficiency on a 30 × 30 cm ground plane, 316 mm, IP65 | SMA-male, screws straight on | Flexible whip shrugs off knocks, weatherproof, most gain of the SMA options here | Monopole: the figures are on a ground plane, so expect less without a metal case; 2.4 GHz only; long | €11.23 (DigiKey DE) |
 |  | [SWA 1001-068 Ultra-Flex](https://southwestantennas.com/omni-antennas/ultra-flex-dipole/1001-068) | 2.1–2.5 GHz dipole, 2.1 dBi, about 6 in tall, sealed spring base | SMA-male, non-rotating | Survives knocks, submersible once mated | US$164 for 2 dBi | US$164 list (SWA) |
 |  | [SWA 1001-048](https://southwestantennas.com/products/omni-antennas/omni-antenna-half-wave-dipole-21-25-ghz-25-dbi) | 2.1–2.5 GHz half-wave dipole, 2.5 dBi, compact | Recessed SMA-male | Small and rugged | High price for a plain dipole | US$153 list (SWA) |
 
@@ -116,8 +114,8 @@ For the [Ridar build]({% link docs/builds/ridar.md %}). The ADSBee 1090U takes i
 - **EU 868 MHz power:** most of 863–870 MHz is capped at 25 mW ERP, so check your sub-band. Extra antenna gain mainly helps reception, and transmit power should drop to stay legal.
 - **HaLow band:** EU HaLow channels sit around 863–868 MHz. Check an antenna covers that range, not just 868–870 MHz.
 - **Connector gender:** the Alfa, TD.95.6H31 and SWA 1001-244 are N-male and screw onto N-female.
-- **SMA vs RP-SMA:** most Taoglas Wi-Fi parts are RP-SMA. Check the radio's socket before ordering.
-- **Module gain limits:** some Wi-Fi and Bluetooth modules are certified only up to a set antenna gain. Check before fitting the 5 dBi GW.34 or a 6 dBi collinear.
+- **SMA vs RP-SMA:** this page lists no RP-SMA antennas. Many Wi-Fi radios and routers have RP-SMA sockets instead, so check the radio's socket before ordering.
+- **Module gain limits:** some Wi-Fi and Bluetooth modules are certified only up to a set antenna gain. Check before fitting the 4 dBi FW.24 or a 6 dBi collinear.
 - **Active GNSS antennas** need DC bias, typically 3–5 V, sent up the coax by the receiver. Check the GNSS module supplies it. Passive antennas need a very short cable.
 - **SWA pricing:** US list prices for 1–9 units, before shipping, duty and VAT to France. For the 863–928 MHz Ultra-Flex, ask sales@southwestantennas.com for a price.
 - **Distributor prices** vary by country site. Check DigiKey FR, Mouser FR or RS FR before ordering.
@@ -130,8 +128,7 @@ Each part name in the tables links to the distributor or maker page its price co
 - [Alfa AOA-868-5ACM spec sheet (Rokland)](https://store.rokland.com/collections/helium-868-mhz-antennas-eu868/products/alfa-aoa-868-5acm-5-dbi-omni-outdoor-868-mhz-802-11ah-mini-antenna-for-lora-halow-application)
 - [Taoglas TD.95.6H31 datasheet](https://www.farnell.com/datasheets/3797212.pdf)
 - [Taoglas TU.66.3131 datasheet](https://www.taoglas.com/datasheets/TU.66.3131.pdf)
-- [Taoglas GW.29.A153 datasheet](https://www.taoglas.com/datasheets/GW.29.A153.pdf)
-- [Taoglas GW.49.A153 datasheet](https://docs.rs-online.com/d600/A700000014456738.pdf)
+- [Taoglas FW.24.SMA.M product page](https://taoglas.com/product/fw-24-sma-m-meteor-2-4ghz)
 - [Taoglas GW.15.2113 datasheet](https://static.chipdip.ru/lib/935/DOC044935051.pdf)
 - [Taoglas GW.11.A113 datasheet](https://www.farnell.com/datasheets/3797208.pdf)
 - [Taoglas Accura GNSS direct-mount series](https://www.mouser.in/en/c/?marcom=114677557)
@@ -143,7 +140,6 @@ Each part name in the tables links to the distributor or maker page its price co
 - SWA 1001-387 datasheet, doc 217-0001-1353 Rev 0 (13 Aug 2026), supplied by SWA
 - [Taoglas TI.82.A113 datasheet](https://www.taoglas.com/datasheets/TI.82.A113.pdf)
 - [Taoglas GSK.868.A.1E1 datasheet](https://www.taoglas.com/datasheets/GSK.868.A.1E1.pdf)
-- [Taoglas GW.39.A153 datasheet](https://www.taoglas.com/datasheets/GW.39.A153.pdf)
 - [Taoglas TI.89.B series page (Mouser)](https://www.mouser.li/new/taoglas/taoglas-ti-89-b-antennas)
 - [Taoglas PC1910 datasheet (1090 MHz efficiency and gain)](https://www.taoglas.com/datasheets/PC1910.07.0100AQ.pdf)
 - [Taoglas FXUB1910 product page (Westward Sales)](https://westwardsales.com/taoglas-fxub1910-ads-b-antenna)
