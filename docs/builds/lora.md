@@ -98,6 +98,7 @@ Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK
 | USB-C | CAZN rugged USB-C rear-mount panel connector with cap | 1 | Model to confirm; buy 1–2 spares per batch |
 | RF pigtails | N female D-flat bulkhead to I-PEX (LoRa) + GCT CAB412RF-0100-A-1-E, I-PEX to SMA bulkhead (GNSS) | 1 + 1 | O-ring under each nut |
 | Fasteners | #6 × 1/2" countersunk self-tapping screws, or ST3.5 × 13 countersunk (ISO 7050) | 8 | Hammond's own 3/8" screws are 1.5 mm short with a 3 mm plate |
+| Carrier plate | Single-sided perfboard, 1.6 mm, cut to about 73 × 74 mm, and 4 nylon standoffs, 3 mm | 1 | Slides into the box's board slots; the LiPo is foam-taped under it |
 | Battery | 3.7 V flat LiPo, about 3,000 mAh (8–10 × 40 × 60 mm class), with protection board; a 504050 cell if the stack does not fit | 1 | JST PH 2.0; check polarity |
 | Battery lead | 2.0 mm JST male/female pair | 1 | Spliced through the switch |
 | LoRa antenna | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 5 dBi, N-male, Ø21.8 × 177 mm | 1 | Screws straight onto the N bulkhead |
@@ -221,25 +222,43 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 - [ ] **Kilo DDS-50-4-6 metal knob** × 1 — [DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), part 226-4020-ND (€14.44 ex VAT at DigiKey FR); black matte, knurled, arrow on the skirt, 1/8" bore for the Grayhill shaft, two 6-32 set screws
 - [ ] **CAZN rugged USB-C rear-mount panel connector with cap** × 1 (+1) — [CAZN](https://www.caznelectrics.com/); confirm the model and its panel cutout before printing the bottom plate
 - [ ] **#6 × 1/2" countersunk self-tapping screws** (or ST3.5 × 13 countersunk, ISO 7050) × 8 (+4) — any fastener shop; the box's own 3/8" screws are 1.5 mm short with a 3 mm printed plate
+- [ ] **Perfboard, single-sided, 1.6 mm, at least 74 × 73 mm, and 4 nylon standoffs, 3 mm** × 1 set — any electronics shop; check the standoff thread against the RAK19007's mounting holes
 - [ ] **O-rings for the N and SMA bulkheads** × 2 (+2) — sized to the 5/8-24 and 1/4-36 threads
 
 
 ### Assembly
 
-1. Print one top and one bottom plate and test-fit every connector, the switch and the screws before printing the other sets.
-2. Top plate: fit the N bulkhead (pigtail to the RAK4631 LoRa I-PEX), the SMA bulkhead (GCT pigtail to the RAK12501 I-PEX) and the Grayhill switch from the inside, each with its O-ring or seal and the nut outside. Line the D-flats up with the printed flats.
-3. Splice the battery lead through the switch and set its end stops for a two-position throw.
-4. Bottom plate: fit the CAZN USB-C and run its lead to the RAK19007 USB-C socket.
-5. Slide the RAK19007 into a pair of side-wall slots so it stops about 25 mm short of the top plate, where the connector bodies sit. Cushion the battery with foam and stick the BLE PCB antenna to the inside of a printed plate.
-6. Screw both plates onto the box with #6 × 1/2" countersunk screws. Hammond's ABS bezels are optional; they add 1.5 mm under each plate.
-7. Push the Kilo knob onto the switch shaft with its arrow at O, tighten one set screw on the shaft flat, then screw the ALFA and the Q23 on by hand.
+The boards ride on a perfboard carrier plate that slides into the board slots along the box's side walls, with the flat LiPo foam-taped under it. The renders show the planned layout; board and cell sizes are approximate.
 
-The 3D view below shows the finished build pulled apart: the flat LiPo, a foam pad, the RAK19007 base with the RAK4631 core and RAK12501 GNSS module, and both printed plates with their connectors and leads. Untick "Exploded view" to put it together; the box is drawn see-through so the board shows inside. Board and cell sizes are approximate and the antennas are left off. [Open it full screen]({{ '/assets/mockups/lora-build/' | relative_url }}).
+#### Carrier plate
 
-<iframe id="lora-build-mockup" src="{{ '/assets/mockups/lora-build/' | relative_url }}" class="box-mockup" title="3D mock-up of the LoRa EUD build inside the Hammond box" loading="lazy"></iframe>
-<div class="mockup-controls" data-mockup-frame="lora-build-mockup">
-  <label><input type="checkbox" data-target="explode" checked> Exploded view</label>
-</div>
+![3D view of the carrier plate: RAK19007 with the RAK4631 core and RAK12501 GNSS on nylon standoffs, flat LiPo lowered below the plate]({{ '/assets/images/lora/carrier-plate.jpg' | relative_url }})
+The carrier plate before it goes in, with the LiPo lowered to show it.
+
+1. Measure the slot-to-slot width inside the box and cut the perfboard to that width minus 0.5 mm (about 74 mm), and 73 mm long, so it stops about 25 mm short of the top plate, where the connector bodies sit. Sand the edges until it slides freely.
+2. Fit the RAK4631 core and the RAK12501 GNSS module to the RAK19007, then mount the base board on four 3 mm nylon standoffs with its USB-C facing the bottom-plate end.
+3. Foam-tape the flat LiPo under the carrier with its leads at the top-plate end, and leave a strain loop so a drop cannot pull the JST plug.
+
+#### End plates and wiring
+
+![3D view of the layout inside the box with the top wall cut away: carrier plate in the board slots, pigtails from the N and SMA bulkheads, battery lead through the switch, USB-C lead and BLE antenna at the bottom plate]({{ '/assets/images/lora/enclosure-layout.jpg' | relative_url }})
+The layout with the top wall cut away. The top plate is on the right, the bottom plate on the left.
+
+{: start="4" style="counter-reset: step-counter 3"}
+4. Print one top and one bottom plate and test-fit every connector, the switch and the screws before printing the other sets.
+5. Top plate: fit the N bulkhead (pigtail to the RAK4631 LoRa U.FL), the SMA bulkhead (GCT pigtail to the RAK12501 U.FL) and the Grayhill switch from the inside, each with its O-ring or seal and the nut outside. Line the D-flats up with the printed flats.
+6. Splice the battery lead through the switch and set its end stops for a two-position throw.
+7. Bottom plate: fit the CAZN USB-C and give it a short lead to the RAK19007 USB-C socket. Stick the BLE PCB antenna to the inside of the plate, beside the USB-C body.
+
+#### Closing the box
+
+![3D view of closing the box: bottom plate fitted, carrier plate sliding into the board slots from the top end, top plate pulled forward on its pigtails]({{ '/assets/images/lora/final-assembly.jpg' | relative_url }})
+Closing the box: bottom plate first, then the carrier, then the top plate.
+
+{: start="8" style="counter-reset: step-counter 7"}
+8. Screw the bottom plate on with #6 × 1/2" countersunk screws, with its USB-C lead and the BLE antenna lead hanging out of the open top end. Hammond's ABS bezels are optional; they add 1.5 mm under each plate.
+9. Plug the USB-C lead, the BLE antenna, both pigtails and the battery lead into the boards, then slide the carrier into the board slots from the top end.
+10. Screw the top plate on. Push the Kilo knob onto the switch shaft with its arrow at O, tighten one set screw on the shaft flat, then screw the ALFA and the Q23 on by hand.
 
 ### Using it
 
