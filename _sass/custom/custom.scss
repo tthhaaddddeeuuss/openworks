@@ -65,3 +65,16 @@
   border: 1px solid #eeebee;
   border-radius: 4px;
 }
+
+// Hammond box mock-up on the LoRa page: long and flat, so shorter on phones.
+.box-mockup {
+  display: block;
+  width: 100%;
+  height: 440px;
+  border: 1px solid #eeebee;
+  border-radius: 4px;
+
+  @media (max-width: 600px) {
+    height: 300px;
+  }
+}

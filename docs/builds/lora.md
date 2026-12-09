@@ -150,7 +150,18 @@ Rules:
 
 ## Enclosure: Hammond 1455J1201BK with printed end plates
 
-Buy the box, print the two end plates, fit the connectors to the plates, then slide the board in and screw the plates on. The [3D mock-up](#chosen-design-hammond-1455j1201bk-with-printed-end-plates) shows the finished top end.
+Buy the box, print the two end plates, fit the connectors to the plates, then slide the board in and screw the plates on. The [3D mock-up](#design-hammond-1455-with-printed-end-plates) shows the finished top end.
+
+### The box
+
+The [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk) is an extruded aluminium box, black anodised, 120 × 78 × 27 mm outside. Slots along the inside of both side walls hold the board, and the end-plate screws bite into the four inside corners. It comes with two 1.5 mm aluminium end plates, two ABS bezels and eight screws, and it is IP54 as sold: dust and splash resistant, not waterproof. We keep the body and replace the two end plates with printed ones; the bezels are optional. It costs about €18 ex VAT at RS.
+
+The 3D view below shows the box as it comes; tick "Exploded view" to pull the bezels, end plates and screws apart. The model is simplified. [Open it full screen]({{ '/assets/mockups/hammond-box/' | relative_url }}), or see [Hammond's photos and drawing](https://www.hammfg.com/part/1455j1201bk).
+
+<iframe id="hammond-box-mockup" src="{{ '/assets/mockups/hammond-box/' | relative_url }}" class="box-mockup" title="3D mock-up of the Hammond 1455J1201BK box" loading="lazy"></iframe>
+<div class="mockup-controls" data-mockup-frame="hammond-box-mockup">
+  <label><input type="checkbox" data-target="explode"> Exploded view</label>
+</div>
 
 ### Files to print
 
