@@ -13,31 +13,27 @@ Draft
 One body-worn 868 MHz Meshtastic radio in a rugged aluminium box, paired to an iPhone or iPad through iTAK.
 {: .fs-6 .fw-300 }
 
-This EUD (end-user device) build plan (October 2026) is written for builders in France: suppliers, prices and radio rules are French and EU (see [Regulations]({% link docs/guides/regulations.md %})).
+This radio build is written for builders in France: suppliers, prices and radio rules are French and EU (see [Regulations]({% link docs/guides/regulations.md %})).
 
 ---
 
 ## Summary
 
-Build one body-worn radio on Meshtastic: a RAK4631 core on a RAK19007 base inside a black Hammond 1455J1201BK aluminium box with 3D-printed end plates, an N-type LoRa antenna and an SMA GPS antenna, paired to iPhone and iPad through the Meshtastic app's built-in TAK server and iTAK. Expect roughly €170 in parts, plus about €165 of tools and kit, and six weeks of evenings from first order to a field exercise. I will ultimately present a 1W repeater as a separate build.
-
-The tactical look comes from the enclosure and accessories; the radio layer is open-source LoRa. That trade gives you iOS TAK integration and RAK parts, but not the frequency hopping, VHF/UHF power or low-detectability claims of commercial tactical mesh radios.
+Build one body-worn radio on Meshtastic: a RAK4631 core on a RAK19007 base board inside a black Hammond aluminium box with some 3D-printed end plates, with quality LoRa and GPS antennas, paired to iPhone and iPad through the Meshtastic app. Expect roughly €170 in parts. I will ultimately present a 1W repeater as a separate build.
 
 | Decision | Choice | Why |
 | --- | --- | --- |
 | Mesh firmware | Meshtastic 2.7.x stable, 2.8.x when it leaves alpha | Only open stack with a native TAK bridge on iOS; MeshCore has no TAK path |
-| EUD radio | RAK4631 (nRF52840 + SX1262, 22 dBm) on RAK19007 | Low power, WisBlock slots for GNSS; already inside the EU power limit |
-| Enclosure | Hammond 1455J1201BK black aluminium box (120 × 78 × 27 mm) with 3D-printed end plates, sealed Grayhill rotary switch, Kilo metal knob | Off-the-shelf metal body; only the two end plates are printed, and the top plate carries both antennas and the switch |
-| Antenna | ALFA AOA-868-5ACM 5 dBi on the N bulkhead for daily carry, Taoglas Meteor FW.86.B.NTY.M flexible whip as the tactical alternate | Tuned whips show VSWR near 1.3 vs about 3.5 for stock stubs |
-| Power | Flat \~3,000 mAh LiPo under the board, CAZN USB-C with cap on the bottom plate | About 6–10 days per charge (estimate) |
+| Radio | RAK4631 (nRF52840 + SX1262, 22 dBm) on RAK19007 | Low power, WisBlock slots for GNSS; already inside the EU power limit |
+| Enclosure | Hammond 1455 series black aluminium box with 3D-printed end plates, sealed on/off switch, metal knob | Off-the-shelf metal body; only the two end plates are printed, and the top plate carries both antennas and the switch |
+| Antenna | ALFA 868Mhz antenna for daily carry or Taoglas Meteor FW.86. as the tactical alternate | These 2 are the best EU-specific antennas, period. |
+| Power | Flat \~3,000 mAh LiPo under the board, CAZN USB-C with cap on the bottom plate | About 6–10 days per charge |
 
-Assumptions: you are in France, want text, position and markers (not voice), and your team uses Apple devices; Android ATAK users can join the same mesh with the Meshtastic ATAK plugin.
+Assumptions: you are in France, want text, position and markers (not voice), and your team uses Apple or Android devices.
 
 ## Design: Hammond 1455 with printed end plates
 
-Each EUD lives in a [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk), a black anodised extruded aluminium box of 120 × 78 × 27 mm, with Hammond's two aluminium end plates swapped for 3D-printed ones. The top plate carries the LoRa N-type bulkhead, the GNSS SMA bulkhead and the Grayhill switch with a Kilo metal knob; the bottom plate carries the rugged USB-C.
-
-The 3D mock-up below shows the box with the ALFA 868 antenna, the Waveshare Q23 GPS antenna and the rotary knob fitted. Drag to orbit, scroll or pinch to zoom. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
+Each radio lives in a [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk), a black anodised aluminium box, with Hammond's two aluminium end plates swapped for 3D-printed ones. The top plate carries the LoRa antenna (N-type), the GPS antenna (SMA-type) and the on/off switch with a metal knob; the bottom plate carries the rugged USB-C. The 3D mock-up below shows the box with the recommended ALFA 868 antenna, the Waveshare Q23 GPS antenna and the rotary knob fitted. Drag to orbit, scroll or pinch to zoom. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
 
 <iframe id="lora-endplate-mockup" src="{{ '/assets/mockups/lora-endplate/' | relative_url }}" title="3D mock-up of the Hammond 1455J1201BK end plates" loading="lazy" style="width:100%;height:562px;border:1px solid #eeebee;border-radius:4px;"></iframe>
 <div class="mockup-controls" data-mockup-frame="lora-endplate-mockup">
@@ -50,43 +46,17 @@ The 3D mock-up below shows the box with the ALFA 868 antenna, the Waveshare Q23 
   </span>
 </div>
 
-### Holes, seen from outside
-
-| Plate | Pos. | Part | X from centre | Hole |
-| --- | --- | --- | --- | --- |
-| Top | 1 | LoRa N female bulkhead, 5/8-24, single D-flat | −22.8 mm | Ø16.3, flat 15.25 mm from far edge |
-| Top | 2 | GNSS SMA female bulkhead, 1/4-36 | +1.6 mm | Ø6.6, flat 6.1 mm from far edge |
-| Top | 3 | Grayhill 56 switch, 1/4-28 bushing | +28.2 mm | Ø6.6 round |
-| Bottom | — | CAZN rugged USB-C | 0 | Ø16.2 round, placeholder until the CAZN part is confirmed |
-
-All holes sit on the plate's centre line. With the ALFA (Ø21.8 mm base), the Q23 (Ø23 mm) and the Kilo knob (17.4 mm skirt) fitted, neighbours on the top plate have 2.0 mm and 6.1 mm of air. All four parts on one plate would need about 69 mm of row; the plate gives about 51 mm, which is why the USB-C sits at the bottom.
-
 ### Open points
 
 - CAZN USB-C model and panel cutout not confirmed yet; the Ø16.2 hole suits the common 5/8-27 UNS and M16 rear-mount bodies.
 - The aluminium box shields the RAK's BLE PCB antenna: mount it directly behind a printed end plate and check pairing with the box closed.
 - The box is IP54: splash and dust resistant, not submersible. Fit an O-ring under every bulkhead nut.
 
-## System architecture
-
-Each operator's iPhone pairs over Bluetooth with one EUD radio; the radios form a private LoRa mesh. A base radio on a Mac or Pi can later feed the same picture to TAK screens on a LAN.
-
-![System architecture: one EUD and an optional base station]({{ '/assets/images/lora/architecture.svg' | relative_url }})
-
-TAK traffic never leaves the phone except through its own radio, because the Meshtastic app's TAK server only accepts connections from the same device.
-
-| Node | Hardware | Meshtastic role | Paired with |
-| --- | --- | --- | --- |
-| EUD × 1 | RAK19007 + RAK4631 + RAK12501 | TAK (TAK\_TRACKER when no phone) | One operator iPhone or iPad |
-| Base radio (optional) | RAK19007 + RAK4631 on USB | TAK | Mac or Raspberry Pi |
-
-Meshtastic is chosen over MeshCore because it is the only one with a native TAK bridge on iOS; MeshCore can still be flashed to the same RAK hardware later if you change your mind.
-
 ## Bill of materials
 
-Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK12501 GNSS bundle, in the Hammond box with the panel hardware below. Prices are approximate; the [budget](#budget) adds them up.
+Each radio is built from RAK's EU868 Meshtastic Starter Kit with the RAK12501 GNSS bundle, in the Hammond box with the panel hardware below. Prices are approximate.
 
-### EUD (per node)
+### Per node
 
 | Part | Item | Qty | Price |
 | --- | --- | --- | --- |
@@ -107,24 +77,20 @@ Each EUD is built for EU868 from RAK's EU868 Meshtastic Starter Kit with the RAK
 
 The RAK4631 3D models (STEP) for every board are linked from the starter-kit page; download them before starting CAD.
 
-## Antennas and RF
+## Notes on antennas
 
-The single biggest range upgrade is an antenna actually tuned to 868 MHz and worn high. Gain matters less than tuning; a well-matched 3 dBi antenna beats a mistuned 6 dBi one.
-
-At 869.5 MHz the wavelength is about 34.5 cm, so a quarter-wave element is about 8.6 cm and a half-wave about 17 cm.
+The single biggest range upgrade is an antenna actually tuned to 868 MHz and worn high. Fro my own tests, gain matters less than tuning; a well-matched 3 dBi antenna beats a mistuned 6 dBi one. At 869.5 MHz the wavelength is about 34.5 cm, so a quarter-wave element is about 8.6 cm and a half-wave about 17 cm. That means you cannot expect a short stubby antenna to work reliably.
 
 | Role | Antenna | Length / gain | Why | Approx. price |
 | --- | --- | --- | --- | --- |
 | Daily carry (default) | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 863–870 MHz omni, N-male | Ø21.8 × 177 mm, 5 dBi | Compact, screws straight onto the N bulkhead, no cable, very cheap | \~€9 |
 | Tactical alternate | [Taoglas FW.86.B.NTY.M Meteor](https://www.digikey.gr/en/products/detail/taoglas-limited/FW-86-B-NTY-M/7035227), 868 MHz flexible whip, N-male | 243 mm, 3.5 dBi, IP67 | Flexible steel-core whip shrugs off knocks and snags; same N mount as the ALFA, fully weatherproof | \~€18 |
 
-The Meteor needs a metal ground plane to perform; the ALFA does not.
+The Meteor needs a metal ground plane to perform; the ALFA does not. More antenna options, and the connector rules for every radio, are on the [Antennas]({% link docs/hardware/antennas.md %}#connector-discipline-and-testing) page.
 
-More antenna options, and the connector rules for every radio, are on the [Antennas]({% link docs/hardware/antennas.md %}#connector-discipline-and-testing) page.
+## Notes on power
 
-## Power
-
-The flat \~3,000 mAh LiPo under the board should last roughly 6–10 days with GPS on smart position, an estimate scaled from screenless RAK builds. The RAK19007 charges it from USB-C at up to about 600 mA, so a full charge takes 5–6 hours ([RAK forum](https://forum.rakwireless.com/t/rak10700-solar-panel-specs/10302)). Its solar input takes 5 V panels only; a 12 V panel destroys the charger ([RAK19007 overview](https://docs.rakwireless.com/product-categories/wisblock/rak19007/overview/)).
+A flat ~3,000 mAh LiPo under the board should last roughly 6–10 days with GPS on smart position. The RAK19007 charges it from USB-C at up to about 600 mA, so a full charge takes 5–6 hours. Its solar input takes 5 V panels only; a 12 V panel destroys the charger.
 
 | Option | Size | Pros | Cons | Use for |
 | --- | --- | --- | --- | --- |
@@ -139,9 +105,7 @@ Buy the box, print the two end plates, fit the connectors to the plates, then sl
 
 ### The box
 
-The [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk) is an extruded aluminium box, black anodised, 120 × 78 × 27 mm outside. Slots along the inside of both side walls hold the board, and the end-plate screws bite into the four inside corners. It comes with two 1.5 mm aluminium end plates, two ABS bezels and eight screws, and it is IP54 as sold: dust and splash resistant, not waterproof. We keep the body and replace the two end plates with printed ones; the bezels are optional. It costs about €18 ex VAT at RS.
-
-The 3D view below shows the box as it comes, pulled apart into body, ABS bezels, end plates and screws; untick "Exploded view" to close it. The model is simplified. [Open it full screen]({{ '/assets/mockups/hammond-box/' | relative_url }}), or see [Hammond's photos and drawing](https://www.hammfg.com/part/1455j1201bk).
+The [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk) is an extruded black anodised box with internal side walls that can hold a belly plate that secures the RAK boards. It comes with two 1.5 mm thick aluminium end plates that we replace with 3D-printed parts. I consider it dust and splash resistant, not waterproof. It costs about €18 ex VAT, a significantly cheaper option than fully 3D-printed enclosures (100 - 140 euros). The 3D view below shows the box as it comes, pulled apart into body, bezels, end plates and screws; untick "Exploded view" to close it. [Open it full screen]({{ '/assets/mockups/hammond-box/' | relative_url }}), or see [Hammond's photos and drawing](https://www.hammfg.com/part/1455j1201bk).
 
 <iframe id="hammond-box-mockup" src="{{ '/assets/mockups/hammond-box/' | relative_url }}" class="box-mockup" title="3D mock-up of the Hammond 1455J1201BK box" loading="lazy"></iframe>
 <div class="mockup-controls" data-mockup-frame="hammond-box-mockup">
@@ -268,6 +232,21 @@ Closing the box: bottom plate first, then the carrier, then the top plate.
 - LoRa antenna on the N connector marked LORA, GPS antenna on the SMA marked GNSS.
 - Put the ID label on the flat face of the box.
 - The box is IP54: dust and splash resistant, not waterproof.
+
+## System architecture
+
+Each operator's iPhone pairs over Bluetooth with one EUD radio; the radios form a private LoRa mesh. A base radio on a Mac or Pi can later feed the same picture to TAK screens on a LAN.
+
+![System architecture: one EUD and an optional base station]({{ '/assets/images/lora/architecture.svg' | relative_url }})
+
+TAK traffic never leaves the phone except through its own radio, because the Meshtastic app's TAK server only accepts connections from the same device.
+
+| Node | Hardware | Meshtastic role | Paired with |
+| --- | --- | --- | --- |
+| EUD × 1 | RAK19007 + RAK4631 + RAK12501 | TAK (TAK\_TRACKER when no phone) | One operator iPhone or iPad |
+| Base radio (optional) | RAK19007 + RAK4631 on USB | TAK | Mac or Raspberry Pi |
+
+Meshtastic is chosen over MeshCore because it is the only one with a native TAK bridge on iOS; MeshCore can still be flashed to the same RAK hardware later if you change your mind.
 
 ## Firmware and configuration
 
