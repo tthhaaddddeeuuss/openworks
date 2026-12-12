@@ -105,11 +105,11 @@ Buy the box, print the two end plates, fit the connectors to the plates, then sl
 
 ### The box
 
-The [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk) is an extruded black anodised box with internal side walls that can hold a belly plate that secures the RAK boards. It comes with two 1.5 mm thick aluminium end plates that we replace with 3D-printed parts. I consider it dust and splash resistant, not waterproof. It costs about €18 ex VAT, a significantly cheaper option than fully 3D-printed enclosures (100 - 140 euros). The 3D view below, built from Hammond's own models, shows the box as it comes, pulled apart into body, bezels, end plates and screws; untick "Exploded view" to close it. [Open it full screen]({{ '/assets/mockups/hammond-box/' | relative_url }}), or see [Hammond's photos and drawing](https://www.hammfg.com/part/1455j1201bk).
+The [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk) is an extruded black anodised box with internal side walls that can hold a belly plate that secures the RAK boards. It comes with two 1.5 mm thick aluminium end plates that we replace with 3D-printed parts. I consider it dust and splash resistant, not waterproof. It costs about €18 ex VAT, a significantly cheaper option than fully 3D-printed enclosures (100 - 140 euros). The 3D view below, built from Hammond's own models, shows the box as it comes; tick "Exploded view" to pull it apart into body, bezels, end plates and screws. [Open it full screen]({{ '/assets/mockups/hammond-box/' | relative_url }}), or see [Hammond's photos and drawing](https://www.hammfg.com/part/1455j1201bk).
 
 <iframe id="hammond-box-mockup" src="{{ '/assets/mockups/hammond-box/' | relative_url }}" class="box-mockup" title="3D mock-up of the Hammond 1455J1201BK box" loading="lazy"></iframe>
 <div class="mockup-controls" data-mockup-frame="hammond-box-mockup">
-  <label><input type="checkbox" data-target="explode" checked> Exploded view</label>
+  <label><input type="checkbox" data-target="explode"> Exploded view</label>
 </div>
 
 ### Files to print
