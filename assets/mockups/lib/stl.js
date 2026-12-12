@@ -34,9 +34,12 @@ export function loadHammond(part){
   return fetchSTL(new URL('../models/hammond1455J_'+part+'.stl',import.meta.url));
 }
 
+// The printed parts' matt finish, also used for the box so the views look alike.
+export const MATT={roughness:.58,metalness:.05};
+
 // Printed parts: dark grey, matt.
 export function printMaterial(){
-  return new THREE.MeshStandardMaterial({color:0x3a3a3e,roughness:.58,metalness:.05});
+  return new THREE.MeshStandardMaterial({color:0x3a3a3e,...MATT});
 }
 
 // Light from above, a key from the front left and a rim from behind; the scene's Y is up.

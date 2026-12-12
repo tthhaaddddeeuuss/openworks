@@ -34,7 +34,7 @@ canvas:active{cursor:grabbing}
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {loadHammond,addLights} from '../lib/stl.js';
+import {loadHammond,addLights,MATT} from '../lib/stl.js';
 
 // mm. Hammond's parts in box coordinates: x across, y up, z along the box with 0 at the middle; the bezel and end plate
 // have z = 0 at the body's end. The end plate sits on the bezel's 1.4 mm flange, its outside face at z = 2.924.
@@ -51,9 +51,10 @@ const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;c
 addLights(scene);   // the same light as the end-plate views
 
 const M={
-  body:new THREE.MeshStandardMaterial({color:0x26262a,metalness:.35,roughness:.42}),
-  plate:new THREE.MeshStandardMaterial({color:0x2e2e33,metalness:.35,roughness:.36}),
-  bezel:new THREE.MeshStandardMaterial({color:0x121214,metalness:0,roughness:.85}),
+  // body, plates and bezels in the printed plates' matt finish; their own colours
+  body:new THREE.MeshStandardMaterial({color:0x26262a,...MATT}),
+  plate:new THREE.MeshStandardMaterial({color:0x2e2e33,...MATT}),
+  bezel:new THREE.MeshStandardMaterial({color:0x121214,...MATT}),
   screw:new THREE.MeshStandardMaterial({color:0x1c1c1f,metalness:.55,roughness:.32}),
   slot:new THREE.MeshStandardMaterial({color:0x000000,metalness:0,roughness:1}),
   edge:new THREE.LineBasicMaterial({color:0x6b6b72,transparent:true,opacity:.55})
