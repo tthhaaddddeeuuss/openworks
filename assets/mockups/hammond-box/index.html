@@ -34,7 +34,7 @@ canvas:active{cursor:grabbing}
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {loadHammond} from '../lib/stl.js';
+import {loadHammond,addLights} from '../lib/stl.js';
 
 // mm. Hammond's parts in box coordinates: x across, y up, z along the box with 0 at the middle; the bezel and end plate
 // have z = 0 at the body's end. The end plate sits on the bezel's 1.4 mm flange, its outside face at z = 2.924.
@@ -48,10 +48,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(30,1,1,4000);
 const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=60;ctl.maxDistance=900;
-scene.add(new THREE.HemisphereLight(0xffffff,0x3a3a40,1.7));
-const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(90,200,140);scene.add(sun);
-const rim=new THREE.DirectionalLight(0xdfe6ff,1.1);rim.position.set(-160,60,-120);scene.add(rim);
-const low=new THREE.DirectionalLight(0xffffff,.5);low.position.set(40,-80,160);scene.add(low);
+addLights(scene);   // the same light as the end-plate views
 
 const M={
   body:new THREE.MeshStandardMaterial({color:0x26262a,metalness:.35,roughness:.42}),
@@ -89,8 +86,9 @@ function place(){const e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   for(const{bezel,plate,cs}of ends){bezel.position.z=L/2+OFF.bezel*e;plate.position.z=L/2+OFF.plate*e;cs.position.z=L/2+FACE+OFF.screw*e}
   return e}
 
-// Frame the parts' current extent from a fixed 3/4 direction, until the visitor turns the view.
-const dir=new THREE.Vector3(.8,.66,1).normalize(),v=new THREE.Vector3();
+// Frame the parts' current extent from the end-plate views' 3/4 direction (in front, to the right and above),
+// until the visitor turns the view.
+const dir=new THREE.Vector3(.5,.66,.72).normalize(),v=new THREE.Vector3();
 const tgt=new THREE.Vector3(),right=new THREE.Vector3(),up=new THREE.Vector3();
 function frame(e){const hx=L/2+FACE+OFF.screw*e+.5,pts=[];for(const x of[-hx,hx])for(const y of[-15.1,15.1])for(const z of[-40.6,40.6])pts.push(new THREE.Vector3(x,y,z));
   const put=d=>{cam.position.copy(dir).multiplyScalar(d).add(tgt);cam.lookAt(tgt);cam.updateMatrixWorld()};
