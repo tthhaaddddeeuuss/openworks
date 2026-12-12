@@ -6,7 +6,8 @@
 <title>Hammond end plate mock-up</title>
 <style>
 /* The Hammond 1455J1201BK with the printed top and bottom end plates, their connectors and the mated antennas.
-   The plates are the published STL files, drawn like the STL viewer; the page around it drives the hidden controls. */
+   The plates are the published STL files, drawn like the STL viewer, on Hammond's own model of the extrusion;
+   the page around it drives the hidden controls. */
 html,body{margin:0;height:100%;background:#fff;overflow:hidden}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
@@ -28,7 +29,7 @@ canvas:active{cursor:grabbing}
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {loadSTL,printMaterial,addLights} from '../lib/stl.js';
+import {loadSTL,loadHammond,printMaterial,addLights} from '../lib/stl.js';
 
 const T=3, L=120;   // mm: plate thickness, box length
 // Plate coordinates: x along the plate, z out of the box. Connectors sit at these x positions.
@@ -58,13 +59,6 @@ const M={
 // world group: plate coords (z out of the plate) -> three.js Y up
 const world=new THREE.Group();world.rotation.x=-Math.PI/2;scene.add(world);
 
-function rrect(w,h,r){const s=new THREE.Shape(),x=w/2,y=h/2;s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.absarc(x-r,-y+r,r,-Math.PI/2,0);s.lineTo(x,y-r);s.absarc(x-r,y-r,r,0,Math.PI/2);s.lineTo(-x+r,y);s.absarc(-x+r,y-r,r,Math.PI/2,Math.PI);s.lineTo(-x,-y+r);s.absarc(-x+r,-y+r,r,Math.PI,1.5*Math.PI);return s}
-// The extruded body, see-through, with the board-slot ribs along both side walls.
-function box(){const g=new THREE.Group();const o=rrect(78,27,3);const inner=rrect(75,24,1.5);o.holes.push(inner);
-  const ex=new THREE.ExtrudeGeometry(o,{depth:L,bevelEnabled:false,curveSegments:24});const m=new THREE.Mesh(ex,M.alu);m.position.z=-L;g.add(m);
-  const blk=(x0,x1,y0,y1)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,L),M.alu);b.position.set((x0+x1)/2,(y0+y1)/2,-L/2);g.add(b)};
-  for(const sx of[-1,1]){blk(sx>0?35:-37.5,sx>0?37.5:-35,-6.1,6.1);for(const sy of[-1,1]){blk(sx>0?31.3:-37.5,sx>0?37.5:-31.3,sy>0?6.1:-12,sy>0?12:-6.1);blk(sx>0?29.5:-31.3,sx>0?31.3:-29.5,sy>0?9.4:-12,sy>0?12:-9.4)}}
-  return g}
 function cyl(r,z0,z1,mat,seg=40,r2){const m=new THREE.Mesh(new THREE.CylinderGeometry(r2??r,r,z1-z0,seg),mat);m.rotation.x=Math.PI/2;m.position.z=(z0+z1)/2;return m}
 function hex(af,z0,z1,mat){return cyl(af/Math.sqrt(3),z0,z1,mat,6)}
 
@@ -94,7 +88,8 @@ function part(kind,x){const g=new THREE.Group();g.position.x=x;const mated=[];co
     const k=cyl(9,T+2,T+17,M.knob,6*8);add(k,1);const p=new THREE.Mesh(new THREE.BoxGeometry(1.2,7,1),M.white);p.position.set(0,4,T+17.1);add(p,1)}
   return{g,mated}}
 
-const boxG=box();world.add(boxG);
+// Hammond's extrusion (their STEP model), see-through, from z = -L to the top plate at z = 0.
+const boxG=new THREE.Group();boxG.position.z=-L/2;world.add(boxG);
 const matedMeshes=[];
 for(const plate of PLATES){const g=new THREE.Group();
   for(const[k,x]of plate.parts){const p=part(k,x);g.add(p.g);matedMeshes.push(...p.mated)}
@@ -102,7 +97,8 @@ for(const plate of PLATES){const g=new THREE.Group();
   world.add(g);plate.group=g}
 
 // The STLs are printed outside face down (z = 0 on the bed): turn each over so that face looks out of the box.
-Promise.all(PLATES.map(async p=>{const geo=await loadSTL(p.file);geo.rotateX(Math.PI);geo.translate(0,0,T);p.group.add(new THREE.Mesh(geo,M.plate))}))
+Promise.all([...PLATES.map(async p=>{const geo=await loadSTL(p.file);geo.rotateX(Math.PI);geo.translate(0,0,T);p.group.add(new THREE.Mesh(geo,M.plate))}),
+  loadHammond('extrusion_120mm').then(geo=>boxG.add(new THREE.Mesh(geo,M.alu)))])
   .then(()=>msg.remove())
   .catch(e=>{msg.textContent='Could not load the model';console.error(e)});
 

@@ -105,7 +105,7 @@ Buy the box, print the two end plates, fit the connectors to the plates, then sl
 
 ### The box
 
-The [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk) is an extruded black anodised box with internal side walls that can hold a belly plate that secures the RAK boards. It comes with two 1.5 mm thick aluminium end plates that we replace with 3D-printed parts. I consider it dust and splash resistant, not waterproof. It costs about €18 ex VAT, a significantly cheaper option than fully 3D-printed enclosures (100 - 140 euros). The 3D view below shows the box as it comes, pulled apart into body, bezels, end plates and screws; untick "Exploded view" to close it. [Open it full screen]({{ '/assets/mockups/hammond-box/' | relative_url }}), or see [Hammond's photos and drawing](https://www.hammfg.com/part/1455j1201bk).
+The [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk) is an extruded black anodised box with internal side walls that can hold a belly plate that secures the RAK boards. It comes with two 1.5 mm thick aluminium end plates that we replace with 3D-printed parts. I consider it dust and splash resistant, not waterproof. It costs about €18 ex VAT, a significantly cheaper option than fully 3D-printed enclosures (100 - 140 euros). The 3D view below, built from Hammond's own models, shows the box as it comes, pulled apart into body, bezels, end plates and screws; untick "Exploded view" to close it. [Open it full screen]({{ '/assets/mockups/hammond-box/' | relative_url }}), or see [Hammond's photos and drawing](https://www.hammfg.com/part/1455j1201bk).
 
 <iframe id="hammond-box-mockup" src="{{ '/assets/mockups/hammond-box/' | relative_url }}" class="box-mockup" title="3D mock-up of the Hammond 1455J1201BK box" loading="lazy"></iframe>
 <div class="mockup-controls" data-mockup-frame="hammond-box-mockup">
@@ -179,13 +179,13 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 - [ ] **Kilo DDS-50-4-6 metal knob** × 1 — [DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), part 226-4020-ND (€14.44 ex VAT at DigiKey FR); black matte, knurled, arrow on the skirt, 1/8" bore for the Grayhill shaft, two 6-32 set screws
 - [ ] **CAZN rugged USB-C rear-mount panel connector with cap** × 1 (+1) — [CAZN](https://www.caznelectrics.com/); confirm the model and its panel cutout before printing the bottom plate
 - [ ] **#6 × 1/2" countersunk self-tapping screws** (or ST3.5 × 13 countersunk, ISO 7050) × 8 (+4) — any fastener shop; the box's own 3/8" screws are 1.5 mm short with a 3 mm printed plate
-- [ ] **Perfboard, single-sided, 1.6 mm, at least 74 × 73 mm, and 4 M2.5 × 3 mm nylon standoffs with screws** × 1 set — any electronics shop. The RAK19007's mounting holes are 2.7 mm in RAK's 3D model, which suits M2.5. If you print the carrier sled instead, skip the perfboard and buy female-female standoffs and 4 M2.5 × 4 mm countersunk screws
+- [ ] **Perfboard, single-sided, 1.6 mm, at least 75 × 73 mm, and 4 M2.5 × 3 mm nylon standoffs with screws** × 1 set — any electronics shop. The RAK19007's mounting holes are 2.7 mm in RAK's 3D model, which suits M2.5. If you print the carrier sled instead, skip the perfboard and buy female-female standoffs and 4 M2.5 × 4 mm countersunk screws
 - [ ] **O-rings for the N and SMA bulkheads** × 2 (+2) — sized to the 5/8-24 and 1/4-36 threads
 
 
 ### Assembly
 
-The boards ride on a perfboard carrier plate that slides into the board slots along the box's side walls, with the flat LiPo foam-taped under it. The renders show the planned layout. The RAK19007, RAK4631 and RAK12501 are RAKwireless' own 3D models; the box, cell, leads and panel parts are approximate.
+The boards ride on a perfboard carrier plate that slides into the board slots along the box's side walls, with the flat LiPo foam-taped under it. The renders show the planned layout. The RAK19007, RAK4631, RAK12501 and the box are RAKwireless' and Hammond's own 3D models; the cell, leads and panel parts are approximate.
 
 #### Carrier plate
 
@@ -195,7 +195,7 @@ The RAK4631 core and RAK12501 GNSS module on the RAK19007 base board.
 ![Exploded 3D view of the RAK stack: the RAK4631 lifted above the core slot and the RAK12501 above slot A, with their fixing screws above the holes]({{ '/assets/images/lora/rak-stack-exploded.jpg' | relative_url }})
 The same stack pulled apart: each module plugs onto its slot's connector and is held by its screws.
 
-1. Measure the slot-to-slot width inside the box and cut the perfboard to that width minus 0.5 mm (about 74 mm), and 73 mm long, so it stops about 25 mm short of the top plate, where the connector bodies sit. Sand the edges until it slides freely.
+1. Measure the slot-to-slot width inside the box (75 mm in Hammond's model) and cut the perfboard to that width minus 0.5 mm (about 74.5 mm), and 73 mm long, so it stops about 25 mm short of the top plate, where the connector bodies sit. Sand the edges until it slides freely.
 2. Fit the RAK4631 in the core slot and the RAK12501 in slot A, where its 23 mm length also covers the next slot, and fix each with its screw. Mount the base board on four M2.5 × 3 mm nylon standoffs with its USB-C facing the bottom-plate end. Its four holes are not on a rectangle (one sits 2 mm further into its corner), so drill the perfboard using the board as a template.
 3. Foam-tape the flat LiPo under the carrier with its leads at the top-plate end, and leave a strain loop so a drop cannot pull the JST plug.
 
@@ -221,8 +221,8 @@ The layout with the top wall cut away. The top plate is on the right, the bottom
 Closing the box: bottom plate first, then the carrier, then the top plate.
 
 {: start="8" style="counter-reset: step-counter 7"}
-8. Screw the bottom plate on with #6 × 1/2" countersunk screws, with its USB-C lead and the BLE antenna lead hanging out of the open top end. Hammond's ABS bezels are optional; they add 1.5 mm under each plate.
-9. Plug the USB-C lead, the BLE antenna, both pigtails and the battery lead into the boards, then slide the carrier into the board slots from the top end.
+8. Screw the bottom plate on with #6 × 1/2" countersunk screws, with its USB-C lead and the BLE antenna lead hanging out of the open top end. Hammond's ABS bezels are optional: each slips over the end of the box and adds a 1.4 mm flange under the plate, which sits in the bezel's recess.
+9. Plug the USB-C lead, the BLE antenna, both pigtails and the battery lead into the boards, then slide the carrier into the second board slot from the bottom, from the top end, so the cell fits under it.
 10. Screw the top plate on. Push the Kilo knob onto the switch shaft with its arrow at O, tighten one set screw on the shaft flat, then screw the ALFA and the Q23 on by hand.
 
 ### Using it
@@ -494,4 +494,4 @@ If you already own a printer with an enclosure and a VNA, the cash outlay drops 
 - [Hexaspot EU868 antenna guide](https://hexaspot.com/blogs/news/maximise-your-meshtastic-range-the-complete-eu868-antenna-guide) and [GT-800 whip](https://hexaspot.com/products/flexible-lora-antenna-868mhz)
 - [NomadShell](https://www.printables.com/model/1255554-nomadshell), [MESH.ops](https://makerworld.com/models/2227901), [Rugged RAK 1W case](https://makerworld.com/models/2911641)
 
-Enclosure sources: [Hammond 1455J1201BK part page](https://www.hammfg.com/part/1455j1201bk) (end-plate and extrusion drawing), [RS 773-2953](https://ie.rs-online.com/web/p/general-purpose-enclosures/7732953), [Kilo DDS-50-4-6 on DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), [Grayhill series 56 datasheet](https://www.mouser.com/datasheet/2/626/grhls00363_1-2289344.pdf), [Grayhill 56SDP36 on DigiKey](https://www.digikey.com/en/products/detail/grayhill-inc/56SDP36-01-2-AJN/2678565), [GCT CAB412RF pigtail](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137), [ALFA AOA-868-5ACM listing](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), [CAZN Electrics](https://www.caznelectrics.com/), [end-plate 3D mock-up]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
+Enclosure sources: [Hammond 1455J1201BK part page](https://www.hammfg.com/part/1455j1201bk) (end-plate and extrusion drawing, STEP models), [RS 773-2953](https://ie.rs-online.com/web/p/general-purpose-enclosures/7732953), [Kilo DDS-50-4-6 on DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), [Grayhill series 56 datasheet](https://www.mouser.com/datasheet/2/626/grhls00363_1-2289344.pdf), [Grayhill 56SDP36 on DigiKey](https://www.digikey.com/en/products/detail/grayhill-inc/56SDP36-01-2-AJN/2678565), [GCT CAB412RF pigtail](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137), [ALFA AOA-868-5ACM listing](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), [CAZN Electrics](https://www.caznelectrics.com/), [end-plate 3D mock-up]({{ '/assets/mockups/lora-endplate/' | relative_url }}).

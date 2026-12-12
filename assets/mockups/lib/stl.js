@@ -14,12 +14,24 @@ export function parseSTL(buf){
   return g;
 }
 
-// Fetch one of the published print files (assets/files/lora/) by name.
-export async function loadSTL(name){
-  if(!/^[\w.-]+\.stl$/.test(name))throw new Error('bad file name');
-  const r=await fetch(new URL('../../files/lora/'+name,import.meta.url));
-  if(!r.ok)throw new Error(name+': '+r.status);
+// Fetch and parse a binary STL.
+export async function fetchSTL(url){
+  const r=await fetch(url);
+  if(!r.ok)throw new Error(url+': '+r.status);
   return parseSTL(await r.arrayBuffer());
+}
+
+// One of the published print files (assets/files/lora/), by name.
+export function loadSTL(name){
+  if(!/^[\w.-]+\.stl$/.test(name))return Promise.reject(new Error('bad file name'));
+  return fetchSTL(new URL('../../files/lora/'+name,import.meta.url));
+}
+
+// One of Hammond's 1455J parts (assets/mockups/models/), converted from Hammond's STEP models.
+// Box coordinates, mm: x across (78), y up (27, the slide-in bottom panel at -y), z along the box.
+// The extrusion runs z -60..60; the bezel and end panel have z = 0 at the extrusion end, +z out of the box.
+export function loadHammond(part){
+  return fetchSTL(new URL('../models/hammond1455J_'+part+'.stl',import.meta.url));
 }
 
 // Printed parts: dark grey, matt.
