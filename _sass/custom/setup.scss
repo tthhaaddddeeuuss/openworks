@@ -1,0 +1,6 @@
+// Theme variables, read before the colour scheme (just-the-docs custom/setup).
+
+// White sidebar; the border on its right still separates it from the page.
+$sidebar-color: $white;
+// Keep the hover and current-page highlight in the sidebar as dark as it was on the grey sidebar.
+$feedback-color: darken($grey-lt-000, 3%);
