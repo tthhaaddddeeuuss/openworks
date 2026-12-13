@@ -19,25 +19,25 @@ This radio build is written for builders in France: suppliers, prices and radio 
 
 ## Summary
 
-Build one body-worn radio on Meshtastic: a RAK4631 core on a RAK19007 base board inside a black Hammond aluminium box with some 3D-printed end plates, with quality LoRa and GPS antennas, paired to iPhone and iPad through the Meshtastic app. Expect roughly €170 in parts. I will ultimately present a 1W repeater as a separate build.
+Build one body-worn radio on Meshtastic: a RAK4631 core on a RAK19007 base board inside a black Hammond aluminium box with some 3D-printed end plates, with quality LoRa and GPS antennas, paired to iPhone and iPad through the Meshtastic app. Expect roughly €215 in parts. I will ultimately present a 1W repeater as a separate build.
 
 | Decision | Choice | Why |
 | --- | --- | --- |
 | Mesh firmware | Meshtastic 2.7.x stable, 2.8.x when it leaves alpha | Only open stack with a native TAK bridge on iOS; MeshCore has no TAK path |
 | Radio | RAK4631 (nRF52840 + SX1262, 22 dBm) on RAK19007 | Low power, WisBlock slots for GNSS; already inside the EU power limit |
 | Enclosure | Hammond 1455 series black aluminium box with 3D-printed end plates, sealed on/off switch, metal knob | Off-the-shelf metal body; only the two end plates are printed, and the top plate carries both antennas and the switch |
-| Antenna | ALFA 868Mhz antenna for daily carry or Taoglas Meteor FW.86. as the tactical alternate | These 2 are the best EU-specific antennas, period. |
-| Power | Flat \~3,000 mAh LiPo under the board, CAZN USB-C with cap on the bottom plate | About 6–10 days per charge |
+| Antennas | Taoglas TI.89.B 868 MHz dipole and Taoglas TS.15 passive GNSS antenna, both on SMA bulkheads | Ground-independent LoRa dipole that suits a small box; passive GNSS antenna that needs no bias; both IP67 |
+| Power | Flat \~3,000 mAh LiPo under the board, CAZN IP67 USB-C socket on the bottom plate | About 6–10 days per charge |
 
 Assumptions: you are in France, want text, position and markers (not voice), and your team uses Apple or Android devices.
 
 ## Design: Hammond 1455 with printed end plates
 
-Each radio lives in a [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk), a black anodised aluminium box, with Hammond's two aluminium end plates swapped for 3D-printed ones. The top plate carries the LoRa antenna (N-type), the GPS antenna (SMA-type) and the on/off switch with a metal knob; the bottom plate carries the rugged USB-C. The 3D mock-up below shows the box with the recommended ALFA 868 antenna, the Waveshare Q23 GPS antenna and the rotary knob fitted. Drag to orbit, scroll or pinch to zoom. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
+Each radio lives in a [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk), a black anodised aluminium box, with Hammond's two aluminium end plates swapped for 3D-printed ones. The top plate carries the LoRa and GPS antennas, each on an SMA bulkhead, and the on/off switch with a metal knob; the bottom plate carries a rugged USB-C socket. The 3D mock-up below shows the box with the Taoglas TI.89.B LoRa antenna, the Taoglas TS.15 GPS antenna and the Kilo knob fitted. Drag to orbit, scroll or pinch to zoom. [Open it full screen]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
 
 <iframe id="lora-endplate-mockup" src="{{ '/assets/mockups/lora-endplate/' | relative_url }}" title="3D mock-up of the Hammond 1455J1201BK end plates" loading="lazy" style="width:100%;height:562px;border:1px solid #eeebee;border-radius:4px;"></iframe>
 <div class="mockup-controls" data-mockup-frame="lora-endplate-mockup">
-  <label><input type="checkbox" data-target="mated" checked> Mated parts (antennas, cap, knob)</label>
+  <label><input type="checkbox" data-target="mated" checked> Mated parts (antennas, knob)</label>
   <label><input type="checkbox" data-target="xray" checked> See-through box</label>
   <span class="mockup-views">
     <button type="button" class="btn" data-target="vIso">3/4 view</button>
@@ -48,7 +48,8 @@ Each radio lives in a [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j120
 
 ### Open points
 
-- CAZN USB-C model and panel cutout not confirmed yet; the Ø16.2 hole suits the common 5/8-27 UNS and M16 rear-mount bodies.
+- The CAZN USB-C socket's nut is 25.4 mm across its flats, wider than the box's 24.1 mm inside height: file two opposite flats down to 23.5 mm, or ask CAZN for a slimmer nut. The socket is modelled from CAZN's drawing, so check the fit on the first unit.
+- The Taoglas TI.89.B is new and not yet listed at the EU distributors checked; its price below is an estimate.
 - The aluminium box shields the RAK's BLE PCB antenna: mount it directly behind a printed end plate and check pairing with the box closed.
 - The box is IP54: splash and dust resistant, not submersible. Fit an O-ring under every bulkhead nut.
 
@@ -65,14 +66,14 @@ Each radio is built from RAK's EU868 Meshtastic Starter Kit with the RAK12501 GN
 | End plates | Printed top and bottom plates | 1 set | ≈ €1 of filament |
 | Power switch | Grayhill 56SD36-01-2-AJN, sealed rotary | 1 | €30 |
 | Knob | [Kilo DDS-50-4-6](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), black metal | 1 | €14 |
-| USB-C | CAZN rugged panel connector with cap | 1 | ≈ €10 |
-| RF pigtails | I-PEX to N bulkhead (LoRa), I-PEX to SMA bulkhead (GNSS) | 1 + 1 | €6 each |
+| USB-C | [CAZN EP-FT3.1-PWF/MT3.1-NWA-0.1FPC](https://www.caznelectrics.com/), IP67 panel socket with a 100 mm FPC to a USB-C plug | 1 | ≈ €15 |
+| RF pigtails | I-PEX to SMA bulkhead, one for LoRa and one for GNSS | 2 | €6 each |
 | Screws and seals | #6 × 1/2" countersunk self-tapping screws, O-rings | 8 + 2 | ≈ €3 |
-| Carrier | Perfboard or the printed sled, 4 M2.5 × 3 mm nylon standoffs | 1 set | ≈ €3 |
+| Carrier | Printed sled, 4 M2.5 × 3 mm spacers, 4 M2.5 × 8 mm countersunk screws and nuts | 1 set | ≈ €2 |
 | Battery | 3.7 V flat LiPo, ≈ 3,000 mAh, JST PH 2.0 plug | 1 | ≈ €12 |
 | Battery lead | JST PH 2.0 lead pair | 1 | ≈ €2 |
-| LoRa antenna | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 5 dBi, N-male | 1 | €9 |
-| GPS antenna | Waveshare Q23 GNSS helix, SMA male | 1 | €18 |
+| LoRa antenna | [Taoglas TI.89.B.2111](https://www.taoglas.com/product/ti-89-b-ism-lora-860-930-mhz-terminal-mount-antenna-2dbi-smam-fixed-straight-waterproof-enclosure/), 860–930 MHz dipole, 2 dBi, SMA male | 1 | ≈ €15 |
+| GPS antenna | [Taoglas TS.15.0111](https://www.digikey.at/en/products/detail/taoglas-limited/TS-15-0111/22470051), passive GNSS, SMA male | 1 | €51 |
 | BLE antenna | PCB antenna from the kit | 1 | Included |
 
 The RAK4631 3D models (STEP) for every board are linked from the starter-kit page; download them before starting CAD.
@@ -83,10 +84,12 @@ The single biggest range upgrade is an antenna actually tuned to 868 MHz and wor
 
 | Role | Antenna | Length / gain | Why | Approx. price |
 | --- | --- | --- | --- | --- |
-| Daily carry (default) | [ALFA AOA-868-5ACM](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), 863–870 MHz omni, N-male | Ø21.8 × 177 mm, 5 dBi | Compact, screws straight onto the N bulkhead, no cable, very cheap | \~€9 |
-| Tactical alternate | [Taoglas FW.86.B.NTY.M Meteor](https://www.digikey.gr/en/products/detail/taoglas-limited/FW-86-B-NTY-M/7035227), 868 MHz flexible whip, N-male | 243 mm, 3.5 dBi, IP67 | Flexible steel-core whip shrugs off knocks and snags; same N mount as the ALFA, fully weatherproof | \~€18 |
+| Daily carry (default) | [Taoglas TI.89.B.2111](https://www.taoglas.com/product/ti-89-b-ism-lora-860-930-mhz-terminal-mount-antenna-2dbi-smam-fixed-straight-waterproof-enclosure/), 860–930 MHz dipole, SMA male | Ø13 × 180 mm, 2 dBi, IP67 | Ground-independent dipole, so it works on a small box; screws straight onto the SMA bulkhead | ≈ €15 (estimate) |
+| Tactical alternate | [Taoglas FW.86.B.SMA.M Meteor](https://www.digikey.it/en/products/detail/taoglas-limited/FW-86-B-SMA-M/6362785), 850–890 MHz flexible whip, SMA male | 240 mm, 2.82 dBi, IP65 | Flexible whip shrugs off knocks and snags; same SMA mount | €14.10 |
 
-The Meteor needs a metal ground plane to perform; the ALFA does not. More antenna options, and the connector rules for every radio, are on the [Antennas]({% link docs/hardware/antennas.md %}#connector-discipline-and-testing) page.
+The Meteor needs a metal ground plane to perform; the TI.89.B does not. Order the plain-SMA versions: the TI.89.B.2151 is RP-SMA and does not mate with the bulkhead.
+
+The GPS antenna is the [Taoglas TS.15.0111](https://www.digikey.at/en/products/detail/taoglas-limited/TS-15-0111/22470051): passive, so the RAK12501 does not have to power it, and it covers GPS L1, Galileo E1, GLONASS G1 and BeiDou B1. It is Ø27.2 × 60.75 mm and IP67. A passive antenna wants a short cable, which the 100 mm pigtail is. More antenna options, and the connector rules for every radio, are on the [Antennas]({% link docs/hardware/antennas.md %}#connector-discipline-and-testing) page.
 
 ## Notes on power
 
@@ -101,7 +104,7 @@ Never charge a LiPo below 0 °C, and expect less capacity in the cold: keep the 
 
 ## Enclosure: Hammond 1455J1201BK with printed end plates
 
-Buy the box, print the two end plates, fit the connectors to the plates, then slide the board in and screw the plates on. The [3D mock-up](#design-hammond-1455-with-printed-end-plates) shows the finished top end.
+Buy the box, print the two end plates and the sled, fit the connectors to the plates, then slide the carrier in and screw the plates on. The [3D mock-up](#design-hammond-1455-with-printed-end-plates) shows the finished top end.
 
 ### The box
 
@@ -114,22 +117,22 @@ The [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk) is an extrude
 
 ### Files to print
 
-Hammond's end plates are blank aluminium. The printed plates carry the antenna connectors, the switch and the USB-C, and the optional sled holds the boards and battery in the box's slots.
+Hammond's end plates are blank aluminium. The printed plates carry the antenna connectors, the switch and the USB-C, and the sled holds the boards and battery in the box's slots.
 
 | File | Plate | Holes | Engraving |
 | --- | --- | --- | --- |
-| [hammond1455J\_endplate\_B\_top\_N-GNSS-PWR.stl]({{ '/assets/files/lora/hammond1455J_endplate_B_top_N-GNSS-PWR.stl' | relative_url }}) | Top | N Ø16.3 D-flat, SMA Ø6.6 D-flat, switch Ø6.6 | LORA, GNSS, PWR |
-| [hammond1455J\_endplate\_B\_bottom\_USB.stl]({{ '/assets/files/lora/hammond1455J_endplate_B_bottom_USB.stl' | relative_url }}) | Bottom | USB-C Ø16.2 (placeholder) | USB |
+| [hammond1455J\_endplate\_C\_top\_LORA-GNSS-PWR.stl]({{ '/assets/files/lora/hammond1455J_endplate_C_top_LORA-GNSS-PWR.stl' | relative_url }}) | Top | 2 × SMA Ø6.6 D-flat in Ø12 pockets, switch Ø6.6 | LORA, GNSS, PWR |
+| [hammond1455J\_endplate\_C\_bottom\_USB-C.stl]({{ '/assets/files/lora/hammond1455J_endplate_C_bottom_USB-C.stl' | relative_url }}) | Bottom | CAZN USB-C Ø20.7 D-flat, 19.4 across the flat | USB |
 | [hammond1455J\_endplate\_D\_blank.stl]({{ '/assets/files/lora/hammond1455J_endplate_D_blank.stl' | relative_url }}) | Spare | Screw holes only | None |
 | [hammond1455J\_carrier\_sled\_RAK19007.stl]({{ '/assets/files/lora/hammond1455J_carrier_sled_RAK19007.stl' | relative_url }}) | Carrier sled | 4 × M2.5, countersunk on the cell side; 12 cable-tie slots | None |
 
 <div class="stl-grid">
   <figure>
-    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_endplate_B_top_N-GNSS-PWR.stl" title="3D view of the top end plate" loading="lazy"></iframe>
-    <figcaption>Top plate: N, GNSS and switch</figcaption>
+    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_endplate_C_top_LORA-GNSS-PWR.stl" title="3D view of the top end plate" loading="lazy"></iframe>
+    <figcaption>Top plate: LoRa, GNSS and switch</figcaption>
   </figure>
   <figure>
-    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_endplate_B_bottom_USB.stl" title="3D view of the bottom end plate" loading="lazy"></iframe>
+    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_endplate_C_bottom_USB-C.stl" title="3D view of the bottom end plate" loading="lazy"></iframe>
     <figcaption>Bottom plate: USB-C</figcaption>
   </figure>
   <figure>
@@ -142,9 +145,9 @@ Hammond's end plates are blank aluminium. The printed plates carry the antenna c
   </figure>
 </div>
 
-Drag a view to turn the plate. Click a file name in the table to download it: binary STL in millimetres, outside face down and ready to slice. The USB-C hole is still a placeholder, so check it against the CAZN connector before making the bottom plate. The blank plate has the same outline, screw holes and countersinks as the other two.
+Drag a view to turn the plate. Click a file name in the table to download it: binary STL in millimetres, outside face down and ready to slice. The USB-C hole is CAZN's cutout (Ø20.6 with a 19.3 mm flat) plus 0.1 mm, 16 mm off centre so the socket's body clears the board's own USB-C plug. The blank plate has the same outline, screw holes and countersinks as the other two.
 
-The carrier sled replaces the perfboard. Print it board side down in PETG or ASA, without supports. The board stands on female-female M2.5 × 3 mm standoffs held by M2.5 × 4 mm countersunk screws from below, and the cell is foam-taped into the cradle, which takes cells up to about 50 mm wide.
+The carrier sled holds the boards and the battery. Print it board side down in PETG or ASA, without supports. The board stands on four 3 mm spacers, held by M2.5 × 8 mm countersunk screws from below and nuts on top, and the cell is foam-taped into the cradle, which takes cells up to about 50 mm wide. The sled is 70 mm long and stops short of both end plates, clear of the USB-C socket's body.
 
 There are three ways to make the end plates:
 
@@ -152,7 +155,7 @@ There are three ways to make the end plates:
 - **CNC machine them** in aluminium through [JLCPCB's CNC service](https://jlccnc.com/) for a metal finish like Hammond's own plates. JLCPCB recommends STEP files for CNC work rather than STL ([JLCCNC file formats](https://jlccnc.com/help/article/introduction-of-stl-stp-file-formats)). The original design has a STEP file for each plate, and endplate.py, which regenerates them with new hole sizes or positions; these are not on this site yet.
 - **Drill Hammond's own plates.** The box comes with two 1.5 mm aluminium end plates. Print the [1:1 drilling template]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }}) (PDF, A4) at 100 %, check its 100 mm scale bar with a ruler, tape each drawing to the outside of a plate over the screw holes, then centre-punch and drill. The template's "How to use" notes list each step.
 
-Whichever way you choose, test-fit the N bulkhead, SMA bulkhead, switch and screws on a first plate before making the final set.
+Whichever way you choose, test-fit the SMA bulkheads, switch, USB-C socket and screws on a first plate before making the final set.
 
 ### Parts to buy (1 EUD + spares)
 
@@ -163,31 +166,39 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 - [ ] **WisBlock Meshtastic Starter Kit, EU868, with RAK12501 GNSS + RAK1904** × 1 — [RAK store](https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit) ($42.99 bundle, ships worldwide). The RAK12500 is sold out, so buy the RAK12501. EU alternative for the kit without GNSS: [PileupDX](https://pileupdx.com/product/wisblock-meshtastic-starter-kit/) (€45.90, backorder)
 - [ ] **RAK12501 GNSS**, only if the kit is bought without it × 1 — [OpenELAB](https://openelab.io/products/rakwireless-rak12501-quectel-l76k-gnss-gps-location-module) (€13.64 incl. VAT, duties paid, 5–10 working days) or [Hexaspot](https://hexaspot.com/products/gnss-gps-location-module-quectel-l76k) (€9.89, backorder 1–3 weeks)
 - [ ] **Grayhill 56SD36-01-2-AJN** sealed rotary switch × 1 (+1 spare) — Mouser.fr, or Farnell France (order code 1190380)
-- [ ] **3.7 V flat LiPo, about 3,000 mAh, with protection board and JST PH 2.0 plug** × 1 (+1) — 8–10 × 40 × 60 mm class, from any EU LiPo shop. It sits under the RAK19007 if the stack clears the box's 24 mm height on a test fit; otherwise fall back to a 504050 cell. Check polarity against the RAK socket
+- [ ] **3.7 V flat LiPo, about 3,000 mAh, with protection board and JST PH 2.0 plug** × 1 (+1) — 8–10 × 40 × 60 mm class, from any EU LiPo shop. It goes in the sled's cradle under the RAK19007; if it does not fit on a test fit, fall back to a 504050 cell. Check polarity against the RAK socket
 - [ ] **2.0 mm JST PH male/female lead pair** × 1 (+1) — any EU electronics shop; spliced through the switch
 
 **Antennas and RF**
 
-- [ ] **ALFA AOA-868-5ACM, 868 MHz 5 dBi, N-male** × 1 — [Galaxus](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769) or Getic (about €8.58 ex VAT); Ø21.8 × 177 mm, screws onto the top plate's N bulkhead
-- [ ] - [ ] **GPS antenna (go-to): Waveshare Q23 GNSS helix antenna, SMA male** × 1 — [Waveshare](https://www.waveshare.com/gnss-helical-antenna.htm?sku=35087) ($15.99) or [OpenELAB](https://openelab.io/products/waveshare-gnss-multi-band-quadrifilar-helix-antenna) (€17.80 incl. VAT, sold out at last check). 56 × 23 mm, IP67, active: 28 dB amplifier, 3.3–16 V, 13 mA. Before mounting it, check it gets a fix through the G port (RAK does not document whether the RAK12501 powers active antennas, and 3.3 V is the bottom of the Q23's range) and that its 23 mm body clears the knob
-- [ ] **I-PEX to SMA bulkhead, 100 mm** × 1 (+1) — [DigiKey](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137). One per radio for the GNSS SMA; confirm plain SMA female and fit an O-ring under each nut
-- [ ] **I-PEX to N female, 100–150 mm** × 1 (+1) — any EU RF shop; 5/8-24 thread with one flat, to match the top plate's D-hole
+- [ ] **Taoglas TI.89.B.2111, 860–930 MHz 2 dBi dipole, SMA male** × 1 — [Taoglas](https://www.taoglas.com/product/ti-89-b-ism-lora-860-930-mhz-terminal-mount-antenna-2dbi-smam-fixed-straight-waterproof-enclosure/); new, so check DigiKey and Mouser for EU stock. Ø13 × 180 mm, IP67, screws onto the top plate's LORA bulkhead. Not the TI.89.B.2151, which is RP-SMA
+- [ ] **Taoglas TS.15.0111 passive GNSS antenna, SMA male** × 1 — [DigiKey AT](https://www.digikey.at/en/products/detail/taoglas-limited/TS-15-0111/22470051) (€50.63 ex VAT, out of stock at last check). Ø27.2 × 60.75 mm, IP67; GPS L1, Galileo E1, GLONASS G1 and BeiDou B1. Passive, so it needs no bias from the RAK12501
+- [ ] **I-PEX to SMA bulkhead, 100 mm** × 2 (+1) — [DigiKey](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137). One for LoRa (from the RAK4631) and one for GNSS (from the RAK12501); confirm plain SMA female, not RP-SMA, and fit an O-ring under each nut
 
 **Case hardware**
 
 - [ ] **Hammond 1455J1201BK** × 1 — [RS](https://ie.rs-online.com/web/p/general-purpose-enclosures/7732953), stock no. 773-2953 (€17.80 ex VAT); black anodised aluminium, 120 × 78 × 27 mm, comes with two aluminium end plates, ABS bezels and screws
 - [ ] **Kilo DDS-50-4-6 metal knob** × 1 — [DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), part 226-4020-ND (€14.44 ex VAT at DigiKey FR); black matte, knurled, arrow on the skirt, 1/8" bore for the Grayhill shaft, two 6-32 set screws
-- [ ] **CAZN rugged USB-C rear-mount panel connector with cap** × 1 (+1) — [CAZN](https://www.caznelectrics.com/); confirm the model and its panel cutout before printing the bottom plate
+- [ ] **CAZN EP-FT3.1-PWF/MT3.1-NWA-0.1FPC USB-C socket** × 1 (+1) — [CAZN](https://www.caznelectrics.com/). IP67 front-mount socket with a 13/16"-28 thread and a 100 mm FPC ending in a straight USB-C plug; the 0.2FPC version has a 200 mm FPC. Its nut is 25.4 mm across the flats, so file two opposite flats to 23.5 mm to fit the box
 - [ ] **#6 × 1/2" countersunk self-tapping screws** (or ST3.5 × 13 countersunk, ISO 7050) × 8 (+4) — any fastener shop; the box's own 3/8" screws are 1.5 mm short with a 3 mm printed plate
-- [ ] **Perfboard, single-sided, 1.6 mm, at least 75 × 73 mm, and 4 M2.5 × 3 mm nylon standoffs with screws** × 1 set — any electronics shop. The RAK19007's mounting holes are 2.7 mm in RAK's 3D model, which suits M2.5. If you print the carrier sled instead, skip the perfboard and buy female-female standoffs and 4 M2.5 × 4 mm countersunk screws
-- [ ] **O-rings for the N and SMA bulkheads** × 2 (+2) — sized to the 5/8-24 and 1/4-36 threads
+- [ ] **4 M2.5 × 3 mm spacers, 4 M2.5 × 8 mm countersunk screws and 4 M2.5 nuts** × 1 set — any fastener shop. The RAK19007's mounting holes are 2.7 mm in RAK's 3D model, which suits M2.5
+- [ ] **O-rings for the two SMA bulkheads** × 2 (+2) — sized to the 1/4-36 thread
 
 
 ### Assembly
 
-The boards ride on a perfboard carrier plate that slides into the board slots along the box's side walls, with the flat LiPo foam-taped under it. The renders show the planned layout. The RAK19007, RAK4631, RAK12501 and the box are RAKwireless' and Hammond's own 3D models; the cell, leads and panel parts are approximate.
+The boards ride on the printed sled, which slides into the board slots along the box's side walls, with the flat LiPo in the cradle under it. Each 3D viewer below shows a group of steps. Click a step number to change step, drag to turn, scroll or pinch to zoom, and untick "Exploded view" to put the parts together; [open the viewer full screen]({{ '/assets/mockups/lora-assembly/' | relative_url }}). The pictures under each viewer show the same build with labels. The RAK boards, the Grayhill switch, the Taoglas antennas and the Hammond box are their makers' own 3D models; the Kilo knob and the CAZN socket are drawn from their drawings; the cell, leads, nuts and spacers are approximate.
 
-#### Carrier plate
+#### Carrier sled
+
+<iframe id="lora-asm-1" src="{{ '/assets/mockups/lora-assembly/' | relative_url }}?v=1&amp;embed" class="asm-mockup" title="3D assembly steps 1 to 3: the carrier sled" loading="lazy"></iframe>
+<div class="mockup-controls" data-mockup-frame="lora-asm-1">
+  <label><input type="checkbox" data-target="explode" checked> Exploded view</label>
+</div>
+
+1. Fit the RAK4631 in the core slot and the RAK12501 in slot A, where its 23 mm length also covers the next slot, and fix them with their five screws.
+2. Put a 3 mm spacer on each of the sled's four holes and lay the RAK19007 on them, its USB-C at the end away from the finger notch. Push an M2.5 × 8 mm countersunk screw up through each hole from the cradle side and tighten a nut on top. The holes are not on a rectangle (one sits 2 mm further into its corner), so the board only fits one way round.
+3. Turn the sled over and foam-tape the flat LiPo into the cradle, against its long wall, with its lead at the finger-notch end.
 
 ![3D view of the RAK stack: the RAK4631 core and the RAK12501 GNSS module fitted to the RAK19007 base board, with the two U.FL sockets, USB-C, battery JST and mounting holes labelled]({{ '/assets/images/lora/rak-stack.jpg' | relative_url }})
 The RAK4631 core and RAK12501 GNSS module on the RAK19007 base board.
@@ -195,41 +206,43 @@ The RAK4631 core and RAK12501 GNSS module on the RAK19007 base board.
 ![Exploded 3D view of the RAK stack: the RAK4631 lifted above the core slot and the RAK12501 above slot A, with their fixing screws above the holes]({{ '/assets/images/lora/rak-stack-exploded.jpg' | relative_url }})
 The same stack pulled apart: each module plugs onto its slot's connector and is held by its screws.
 
-1. Measure the slot-to-slot width inside the box (75 mm in Hammond's model) and cut the perfboard to that width minus 0.5 mm (about 74.5 mm), and 73 mm long, so it stops about 25 mm short of the top plate, where the connector bodies sit. Sand the edges until it slides freely.
-2. Fit the RAK4631 in the core slot and the RAK12501 in slot A, where its 23 mm length also covers the next slot, and fix each with its screw. Mount the base board on four M2.5 × 3 mm nylon standoffs with its USB-C facing the bottom-plate end. Its four holes are not on a rectangle (one sits 2 mm further into its corner), so drill the perfboard using the board as a template.
-3. Foam-tape the flat LiPo under the carrier with its leads at the top-plate end, and leave a strain loop so a drop cannot pull the JST plug.
-
-If you print the [carrier sled](#files-to-print) instead of using perfboard, skip step 1, screw the board to the sled in step 2, and tape the cell into the sled's cradle in step 3.
-
-![3D view of the printed carrier sled: on the left, the RAK19007 on M2.5 standoffs, with the tongues, cable-tie slots and finger notch; on the right, the sled turned over, with the LiPo sliding into a cradle that has an end wall and one long wall]({{ '/assets/images/lora/carrier-sled.jpg' | relative_url }})
+![3D view of the printed carrier sled: on the left, the RAK19007 on 3 mm spacers with nuts on top, the tongues, cable-tie slots and finger notch; on the right, the sled turned over, with the LiPo sliding into a cradle that has one long wall and countersunk holes]({{ '/assets/images/lora/carrier-sled.jpg' | relative_url }})
 The printed carrier sled: board side on the left, turned over on the right with the cell going into the open cradle.
 
-#### End plates and wiring
+#### End plates
 
-![3D view of the layout inside the box with the top wall cut away: carrier plate in the board slots, pigtails from the N and SMA bulkheads, battery lead through the switch, USB-C lead and BLE antenna at the bottom plate]({{ '/assets/images/lora/enclosure-layout.jpg' | relative_url }})
-The layout with the top wall cut away. The top plate is on the right, the bottom plate on the left.
+<iframe id="lora-asm-2" src="{{ '/assets/mockups/lora-assembly/' | relative_url }}?v=2&amp;embed" class="asm-mockup" title="3D assembly steps 4 and 5: the end plates" loading="lazy"></iframe>
+<div class="mockup-controls" data-mockup-frame="lora-asm-2">
+  <label><input type="checkbox" data-target="explode" checked> Exploded view</label>
+</div>
 
 {: start="4" style="counter-reset: step-counter 3"}
-4. Print one top and one bottom plate and test-fit every connector, the switch and the screws before printing the other sets.
-5. Top plate: fit the N bulkhead (pigtail to the RAK4631 LoRa U.FL), the SMA bulkhead (GCT pigtail to the RAK12501 U.FL) and the Grayhill switch from the inside, each with its O-ring or seal and the nut outside. Line the D-flats up with the printed flats.
-6. Splice the battery lead through the switch and set its end stops for a two-position throw. The RAK19007's battery socket is at the USB-C end and takes its plug from above, so run the lead from the switch along the switch-side edge of the carrier. On the test fit, check that the plug and the bend in its lead clear the lid.
-7. Bottom plate: fit the CAZN USB-C and give it a short lead to the RAK19007 USB-C socket. Stick the BLE PCB antenna to the inside of the plate, beside the USB-C body.
+4. Top plate: fit the two SMA bulkheads and the Grayhill switch from the inside, the SMA bodies seated in their pockets, then the lock washers and nuts outside. Line the D-flats up with the printed flats. Splice the battery lead through the switch and set its end stops for a two-position throw.
+5. Bottom plate: file two opposite flats on the CAZN nut down to 23.5 mm across so it fits the box's 24.1 mm inside height. Feed the FPC and its plug through the hole from the outside, seat the socket on its gasket, and tighten the nut from the inside with the filed flats top and bottom. The socket's Ø28.6 mm flange overhangs the 27 mm plate by 0.8 mm at the top and bottom; its Ø24.6 mm gasket still seats on the plate.
 
 #### Closing the box
 
-![3D view of closing the box: bottom plate fitted, carrier plate sliding into the board slots from the top end, top plate pulled forward on its pigtails]({{ '/assets/images/lora/final-assembly.jpg' | relative_url }})
-Closing the box: bottom plate first, then the carrier, then the top plate.
+<iframe id="lora-asm-3" src="{{ '/assets/mockups/lora-assembly/' | relative_url }}?v=3&amp;embed" class="asm-mockup" title="3D assembly steps 6 to 8: closing the box" loading="lazy"></iframe>
+<div class="mockup-controls" data-mockup-frame="lora-asm-3">
+  <label><input type="checkbox" data-target="explode" checked> Exploded view</label>
+</div>
 
-{: start="8" style="counter-reset: step-counter 7"}
-8. Screw the bottom plate on with #6 × 1/2" countersunk screws, with its USB-C lead and the BLE antenna lead hanging out of the open top end. Hammond's ABS bezels are optional: each slips over the end of the box and adds a 1.4 mm flange under the plate, which sits in the bezel's recess.
-9. Plug the USB-C lead, the BLE antenna, both pigtails and the battery lead into the boards, then slide the carrier into the second board slot from the bottom, from the top end, so the cell fits under it.
-10. Screw the top plate on. Push the Kilo knob onto the switch shaft with its arrow at O, tighten one set screw on the shaft flat, then screw the ALFA and the Q23 on by hand.
+{: start="6" style="counter-reset: step-counter 5"}
+6. Plug the pigtail from the LORA bulkhead into the RAK4631's LoRa U.FL, the GNSS pigtail into the RAK12501, the battery lead into the RAK19007's JST socket and the BLE antenna into the RAK4631's BLE U.FL. Feed the BLE antenna through the box from the top end, then slide the carrier into the second board slot from the bottom, cell side down.
+7. Fit Hammond's bezel over the top end, then the top plate with four #6 × 1/2" countersunk screws. Push the Kilo knob onto the switch shaft with its arrow at O and tighten one set screw on the shaft flat, then screw the TI.89.B onto LORA and the TS.15 onto GNSS by hand.
+8. At the bottom end, push the CAZN FPC's plug into the RAK19007's USB-C through the open end and fold the ribbon behind the socket. Stick the BLE antenna inside the bottom plate beside the socket, then fit the bezel and the plate with its four screws.
+
+![3D view of the layout inside the box with the top wall cut away: the printed sled in the board slots, pigtails from the two SMA bulkheads, the battery lead through the switch, the CAZN USB-C socket with its FPC folded into the board, and the BLE antenna on the bottom plate]({{ '/assets/images/lora/enclosure-layout.jpg' | relative_url }})
+The layout with the top wall cut away. The top plate is on the right, the bottom plate on the left.
+
+![3D view of closing the box: the carrier sliding into the board slots from the top end, the top plate pulled forward on its pigtails and battery lead, and the bottom plate pulled away with its FPC and plug]({{ '/assets/images/lora/final-assembly.jpg' | relative_url }})
+Closing the box: the carrier in from the top end, the top plate, then the bottom plate last.
 
 ### Using it
 
 - Turn the knob arrow to I for on and O for off; add an I/O mark beside the knob.
 - USB-C charges and programs the radio; with USB connected it powers on even at O, but only charges the battery at I.
-- LoRa antenna on the N connector marked LORA, GPS antenna on the SMA marked GNSS.
+- LoRa antenna on the SMA marked LORA, GPS antenna on the one marked GNSS; both are plain SMA, so check the label before screwing one on.
 - Put the ID label on the flat face of the box.
 - The box is IP54: dust and splash resistant, not waterproof.
 
@@ -421,7 +434,7 @@ Order only the starter kit and a whip for phase 1; place the rest of the order a
 
 ## Budget
 
-One EUD comes to roughly €170 in parts, against $275 for an assembled 900 MHz Sunkworks unit, plus about €165 in tools and kit you keep; a Beartooth MKII Plus starts at $1,250 ([GoTAK](https://getgotak.com/)). RAK prices are the store's USD list prices; everything else is an approximate EU street price before shipping and VAT differences.
+One EUD comes to roughly €215 in parts, against $275 for an assembled 900 MHz Sunkworks unit, plus about €165 in tools and kit you keep; a Beartooth MKII Plus starts at $1,250 ([GoTAK](https://getgotak.com/)). RAK prices are the store's USD list prices; everything else is an approximate EU street price before shipping and VAT differences.
 
 | Line | Qty | Unit (approx.) | Total (approx.) |
 | --- | --- | --- | --- |
@@ -430,14 +443,13 @@ One EUD comes to roughly €170 in parts, against $275 for an assembled 900 MHz 
 | Grayhill 56SD36-01-2-AJN sealed rotary switch | 1 | €30 (check DigiKey) | €30 |
 | Kilo DDS-50-4-6 metal knob | 1 | €14.44 | €14 |
 | Flat LiPo \~3,000 mAh with PCM and JST PH | 1 | €12 (estimate) | €12 |
-| N bulkhead to I-PEX pigtail (LoRa) | 1 | €6 | €6 |
-| GCT CAB412RF-0100-A-1-E pigtail, I-PEX to SMA (GNSS) | 1 | €6 | €6 |
-| CAZN rugged USB-C panel connector with cap | 1 | €10 (estimate) | €10 |
+| GCT CAB412RF-0100-A-1-E pigtail, I-PEX to SMA (LoRa and GNSS) | 2 | €6 | €12 |
+| CAZN EP-FT3.1-PWF/MT3.1-NWA-0.1FPC USB-C socket | 1 | €15 (estimate) | €15 |
 | Countersunk screws and O-rings | 1 set | €2.50 | €3 |
-| Carrier perfboard, standoffs and JST PH lead pair | 1 set | €5 (estimate) | €5 |
-| ALFA AOA-868-5ACM, N-male | 1 | €8.58 | €9 |
-| Waveshare Q23 GNSS helix antenna, SMA male | 1 | €17.80 | €18 |
-| **Parts subtotal** |  |  | **≈ €170** |
+| Sled hardware (spacers, M2.5 screws and nuts) and JST PH lead pair | 1 set | €4 (estimate) | €4 |
+| Taoglas TI.89.B.2111, SMA male | 1 | €15 (estimate) | €15 |
+| Taoglas TS.15.0111 passive GNSS antenna, SMA male | 1 | €50.63 | €51 |
+| **Parts subtotal** |  |  | **≈ €215** |
 | NanoVNA-H4 | 1 | €60 | €60 |
 | Hardened 0.4 mm nozzle, countersink bit | 1 | €35 | €35 |
 | USB-C power meter, crimp tool for SMA | 1 | €40 | €40 |
@@ -494,4 +506,4 @@ If you already own a printer with an enclosure and a VNA, the cash outlay drops 
 - [Hexaspot EU868 antenna guide](https://hexaspot.com/blogs/news/maximise-your-meshtastic-range-the-complete-eu868-antenna-guide) and [GT-800 whip](https://hexaspot.com/products/flexible-lora-antenna-868mhz)
 - [NomadShell](https://www.printables.com/model/1255554-nomadshell), [MESH.ops](https://makerworld.com/models/2227901), [Rugged RAK 1W case](https://makerworld.com/models/2911641)
 
-Enclosure sources: [Hammond 1455J1201BK part page](https://www.hammfg.com/part/1455j1201bk) (end-plate and extrusion drawing, STEP models), [RS 773-2953](https://ie.rs-online.com/web/p/general-purpose-enclosures/7732953), [Kilo DDS-50-4-6 on DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), [Grayhill series 56 datasheet](https://www.mouser.com/datasheet/2/626/grhls00363_1-2289344.pdf), [Grayhill 56SDP36 on DigiKey](https://www.digikey.com/en/products/detail/grayhill-inc/56SDP36-01-2-AJN/2678565), [GCT CAB412RF pigtail](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137), [ALFA AOA-868-5ACM listing](https://www.galaxus.at/en/s1/product/alfa-network-aoa-868-5acm-868-mhz-5-dbi-omnidirectional-outdoor-antenna-lora-network-antenna-21598769), [CAZN Electrics](https://www.caznelectrics.com/), [end-plate 3D mock-up]({{ '/assets/mockups/lora-endplate/' | relative_url }}).
+Enclosure sources: [Hammond 1455J1201BK part page](https://www.hammfg.com/part/1455j1201bk) (end-plate and extrusion drawing, STEP models), [RS 773-2953](https://ie.rs-online.com/web/p/general-purpose-enclosures/7732953), [Kilo DDS-50-4-6 on DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), [Grayhill series 56 datasheet](https://www.mouser.com/datasheet/2/626/grhls00363_1-2289344.pdf), [Grayhill 56SDP36 on DigiKey](https://www.digikey.com/en/products/detail/grayhill-inc/56SDP36-01-2-AJN/2678565), [GCT CAB412RF pigtail](https://www.digikey.com/en/products/detail/gct/cab412rf-0100-a-1-e/22251137), [Taoglas TI.89.B](https://www.taoglas.com/product/ti-89-b-ism-lora-860-930-mhz-terminal-mount-antenna-2dbi-smam-fixed-straight-waterproof-enclosure/), [Taoglas TS.15.0111 datasheet](https://www.taoglas.com/datasheets/TS.15.0111.pdf) and [DigiKey listing](https://www.digikey.at/en/products/detail/taoglas-limited/TS-15-0111/22470051), [CAZN Electrics](https://www.caznelectrics.com/), [end-plate 3D mock-up]({{ '/assets/mockups/lora-endplate/' | relative_url }}), [3D assembly viewer]({{ '/assets/mockups/lora-assembly/' | relative_url }}).

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoRa radio assembly, step by step</title>
+<style>
+/* Wordless, step-by-step assembly of the LoRa radio: ?v=1 the carrier (steps 1-3), ?v=2 the end plates (4-5),
+   ?v=3 closing the box (6-8). Opens pulled apart; the page around it drives the hidden #explode checkbox.
+   Same white bench, light, angle and matt finish as the end-plate and box mock-ups. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;font:13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#27262b}
+.bench{position:relative;height:100vh;height:100dvh}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#msg{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#5c5962;pointer-events:none}
+.steps{position:absolute;left:10px;top:10px;display:flex;gap:6px}
+.steps button{width:38px;height:38px;border:1.5px solid #27262b;border-radius:50%;background:#fff;color:#27262b;font:700 18px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;padding:0}
+.steps button[aria-pressed="true"]{background:#27262b;color:#fff}
+.steps button:focus-visible,.ex:focus-visible{outline:2px solid #7253ed;outline-offset:2px}
+.ex{position:absolute;right:10px;top:10px;width:38px;height:38px;border:1.5px solid #27262b;border-radius:6px;background:#fff;cursor:pointer;padding:0;display:grid;place-items:center}
+.ex[aria-pressed="true"]{background:#27262b}
+.ex[aria-pressed="true"] path{stroke:#fff}
+.badge{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transform:translate(-50%,-50%);font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:4px 6px;border-radius:4px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1.5px #27262b}
+.ctl{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"../lib/three-0.160.0/build/three.module.js","three/addons/":"../lib/three-0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="bench" aria-label="3D assembly steps for the LoRa radio">
+  <canvas id="cv"></canvas>
+  <div id="msg">Loading…</div>
+  <nav class="steps" id="steps" aria-label="Steps"></nav>
+  <button type="button" class="ex" id="exBtn" aria-pressed="true" aria-label="Exploded view" hidden>
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h16M3 11l4-4M3 11l4 4M19 11l-4-4M19 11l-4 4" fill="none" stroke="#27262b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div id="badges"></div>
+</section>
+<div class="ctl"><label><input type="checkbox" id="explode" checked> Exploded view</label></div>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {loadSTL,loadHammond,fetchSTL,addLights,MATT} from '../lib/stl.js';
+
+const Q=new URLSearchParams(location.search);
+const VIEW=[1,2,3].includes(+Q.get('v'))?+Q.get('v'):1;
+const EMBED=Q.has('embed');
+
+// ---------- dimensions, mm ----------
+// World: x along the box (top plate at +x), y up, z across (seen from the top end's outside, +z is to the left).
+// Hammond's extrusion runs x -60..60, inside y -12..12; its ABS bezels add a 1.4 mm flange under each 3 mm printed plate.
+const L=120,BZ=1.4,T=3,PIN=L/2+BZ;
+// The printed sled (its STL in print coordinates u, v, Z) turned over into the second board slot:
+// world x = u - 38, y = SO - Z, z = v. Its board face is at SO; the RAK19007 stands on 3 mm spacers above it.
+const SO=-.938,DECK=2,BY=SO+3;
+const HOLES=[[-21,11],[-21,-11],[31,11],[33,-13]];               // RAK19007 mounting holes, world x, z
+const MODHOLES=[[-11.25,12.95],[5.15,12.95],[-11.25,-13.05],[5.15,-13.05],[12.5,5.65]];   // module screws
+const PANEL={lora:-22.8,gnss:1.6,sw:28.2,usb:16};                 // plate x of the panel parts, seen from outside
+const PLATEHOLES=[[35.01,9.51],[-35.01,9.51],[35.01,-9.51],[-35.01,-9.51]];
+// Points on the carrier, world coordinates when it is in the box (RAK's models)
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const PT={lora:V(2.74,BY+5.45,-9.22),gnss:V(16.91,BY+4.45,-6.54),ble:V(-8.92,BY+5.45,8.79),
+  usb:V(-25.8,BY+2.3,-3.32),jst:V(-15.95,BY+7,-11.75),cell:V(39,SO-DECK-4,9)};
+
+// ---------- renderer, camera, light ----------
+const cv=document.getElementById('cv'),msg=document.getElementById('msg');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,1,1,6000);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=40;ctl.maxDistance=1500;
+addLights(scene);
+
+const std=(color,o={})=>new THREE.MeshStandardMaterial({color,...MATT,...o});
+const M={
+  body:std(0x26262a,{transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}),
+  bezel:std(0x121214,{transparent:true,opacity:.5,depthWrite:false}),
+  plate:std(0x2e2e33),print:std(0x3a3a3e),
+  screw:std(0x1c1c1f,{metalness:.55,roughness:.32}),steel:std(0xc4c7cb,{metalness:.4,roughness:.38}),
+  gold:std(0xd8b860,{metalness:.5,roughness:.3}),nylon:std(0xe9e5d8,{roughness:.6}),
+  cell:std(0x8f9aa5,{metalness:.35,roughness:.45}),white:std(0xf1efe7,{roughness:.55}),
+  coax:std(0x3a3a3c,{roughness:.5}),red:std(0xd2372d,{roughness:.45}),wire:std(0x18181a,{roughness:.45}),
+  flex:std(0xc8731e,{roughness:.5,side:THREE.DoubleSide}),ble:std(0x1d1d20,{roughness:.5}),
+  slot:new THREE.MeshBasicMaterial({color:0}),
+  edge:new THREE.LineBasicMaterial({color:0x6b6b72,transparent:true,opacity:.5}),
+  guide:new THREE.LineDashedMaterial({color:0x1a66c9,dashSize:2.2,gapSize:1.6})
+};
+// A mesh with its sharp edges drawn, so the dark parts keep their shape.
+function part(geo,mat,edges=true){const m=new THREE.Mesh(geo,mat);if(edges)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,28),M.edge));return m}
+const grp=(...a)=>{const g=new THREE.Group();if(a.length)g.add(...a);return g};
+function cylAxis(r0,r1,z0,z1,mat,seg=32){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,z1-z0,seg),mat);m.rotation.x=Math.PI/2;m.position.z=(z0+z1)/2;return m}  // along +z
+function cylY(r0,r1,y0,y1,mat,seg=32){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,y1-y0,seg),mat);m.position.y=(y0+y1)/2;return m}      // along +y
+const hexZ=(af,z0,z1,mat)=>cylAxis(af/Math.sqrt(3),af/Math.sqrt(3),z0,z1,mat,6);
+function boxM(w,h,d,mat,x=0,y=0,z=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);return m}
+function ring(r0,r1,h,mat){const s=new THREE.Shape();s.absarc(0,0,r1,0,Math.PI*2);const p=new THREE.Path();p.absarc(0,0,r0,0,Math.PI*2,true);s.holes.push(p);
+  return new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:28}),mat)}   // along +z from 0
+function tube(pts,r,mat){return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'centripetal'),Math.max(24,pts.length*14),r,10,false),mat)}
+
+// ---------- assets ----------
+const gltf=new GLTFLoader();
+const glb=n=>gltf.loadAsync(new URL('../models/'+n+'.glb',import.meta.url).href).then(g=>{g.scene.traverse(o=>{if(o.isMesh){o.material.side=THREE.DoubleSide;
+  if(o.material.name.startsWith('silk')){o.material.polygonOffset=true;o.material.polygonOffsetFactor=-2;o.material.polygonOffsetUnits=-8}}});return g.scene});
+const turn=g=>{g.rotateX(Math.PI);g.translate(0,0,T);g.computeVertexNormals();return g};   // printed plates: outside face down -> out (+z)
+const NEED={1:['rak19007','rak4631','rak12501','sled'],2:['plateTop','plateBot','grayhill_56SD','cazn_socket','cazn_plug'],
+  3:['rak19007','rak4631','rak12501','sled','extrusion','bezel','plateTop','plateBot','grayhill_56SD','cazn_socket','cazn_plug','kilo_DDS50','taoglas_TI89B','taoglas_TS15']}[VIEW];
+const LOAD={sled:()=>loadSTL('hammond1455J_carrier_sled_RAK19007.stl'),plateTop:()=>loadSTL('hammond1455J_endplate_C_top_LORA-GNSS-PWR.stl').then(turn),
+  plateBot:()=>loadSTL('hammond1455J_endplate_C_bottom_USB-C.stl').then(turn),extrusion:()=>loadHammond('extrusion_120mm'),bezel:()=>loadHammond('bezel')};
+const A={};
+await Promise.all(NEED.map(n=>(LOAD[n]?LOAD[n]():glb(n)).then(x=>{A[n]=x}))).catch(e=>{msg.textContent='Could not load the model';throw e});
+msg.remove();
+
+// ---------- parts ----------
+// RAK stack in RAK's coordinates (Z up, board bottom z 0), turned into the world: base (bx, by, bz) -> (bx - 25, BY + bz, 15 - by).
+function stack(){const b=A.rak19007.clone(),c=A.rak4631.clone(),n=A.rak12501.clone();
+  c.position.set(56.91,20.5,3.2);n.rotation.z=Math.PI;n.position.set(44.25,23.05,3.2);
+  const g=grp(b,c,n);g.rotation.x=-Math.PI/2;g.position.set(-25,BY,15);return{g,c,n}}
+function m12(){return grp(cylY(1.1,1.1,0,.7,M.steel,20),cylY(.55,.55,-3,0,M.steel,12))}            // RAK's module screw, head on top
+function cs25(){const g=grp(cylY(2.4,1.25,0,1.4,M.steel,28),cylY(1.25,1.25,1.4,8,M.steel,16));return g}   // M2.5 x 8 countersunk, head face at y 0, up
+function spacer(){const m=ring(1.35,2.5,3,M.nylon);m.rotation.x=-Math.PI/2;return grp(m)}                 // 3 mm, from y 0 up
+function nut25(){const g=grp(cylY(2.887,2.887,0,2,M.steel,6));return g}
+function sledMesh(){const m=part(A.sled,M.print);m.rotation.x=Math.PI/2;m.position.set(-38,SO,0);return m}
+function cellMesh(){return grp(boxM(60,8,40,M.cell,5,SO-DECK-4,0),boxM(5,1.5,14,M.white,36.5,SO-DECK-4,9))}
+// The carrier as built in steps 1-3, in world coordinates when it is in the box.
+function carrier(){const s=stack();const g=grp(sledMesh(),s.g,cellMesh());
+  for(const[x,z]of MODHOLES){const m=m12();m.position.set(x,BY+3.2,z);g.add(m)}
+  for(const[x,z]of HOLES){const a=spacer();a.position.set(x,SO,z);const b=cs25();b.position.set(x,SO-DECK,z);const c=nut25();c.position.set(x,BY+1.03,z);g.add(a,b,c)}
+  return g}
+// SMA bulkhead jack, panel frame (z out of the plate, outer face z 0, plate 2 mm thick in its pocket): the body from inside,
+// the nut and lock washer outside.
+function smaBody(){return grp(hexZ(7.94,-7,-2,M.gold),cylAxis(1.6,1.6,-14,-7,M.gold,16),cylAxis(3.175,3.175,-2,8,M.gold,28))}
+function smaNut(){const w=ring(3.3,4.2,.5,M.gold);return grp(w,hexZ(7.94,.5,2.5,M.gold))}
+function swNut(){const w=ring(3.3,4.6,.5,M.steel);return grp(w,hexZ(9.53,.5,2.5,M.steel))}
+function screw6(){const g=new THREE.Group();   // #6 x 1/2" flat head, head face at z 0, shank toward -z
+  g.add(cylAxis(1.75,2.75,-1.6,0,M.screw,32),cylAxis(1.75,1.75,-12.7,-1.6,M.screw,18));
+  for(const a of[0,Math.PI/2]){const x=boxM(3.6,.55,.5,M.slot,0,0,.02);x.rotation.z=a;g.add(x)}return g}
+function split(src){const out={};src.children.forEach((c,i)=>{out[i]=c.clone()});return out}     // a GLB's meshes, by order
+function caznParts(){const p=split(A.cazn_socket);return{body:grp(p[0],p[2]),nut:grp(p[1])}}       // body + gasket; nut
+function bleAntenna(){return grp(boxM(24,8,.4,M.ble,0,0,0),boxM(22,6.6,.42,new THREE.MeshStandardMaterial({color:0xb88a3a,metalness:.6,roughness:.35}),0,0,0))}
+function ufl(){return grp(cylAxis(.95,.95,0,1.3,M.steel,16))}
+// Ribbon: a flat strip along points, with its width along wdirs (interpolated); 6 mm wide FPC.
+function ribbonGeo(pts,wdirs,w=6,th=.25,n=90){const c=new THREE.CatmullRomCurve3(pts,false,'centripetal');const pos=[],idx=[];
+  const W=i=>{const f=i/(n-1)*(wdirs.length-1),k=Math.min(wdirs.length-2,Math.floor(f));return wdirs[k].clone().lerp(wdirs[k+1],f-k).normalize()};
+  for(let i=0;i<n;i++){const p=c.getPointAt(i/(n-1)),t=c.getTangentAt(i/(n-1));const wd=W(i);wd.addScaledVector(t,-wd.dot(t)).normalize();const nd=t.clone().cross(wd).normalize();
+    for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])pos.push(...p.clone().addScaledVector(wd,a*w/2).addScaledVector(nd,b*th/2).toArray())}
+  for(let i=0;i<n-1;i++)for(let k=0;k<4;k++){const a=i*4+k,b=i*4+(k+1)%4,c2=a+4,d=b+4;idx.push(a,c2,b,b,c2,d)}
+  idx.push(0,1,2,0,2,3);const e=(n-1)*4;idx.push(e,e+2,e+1,e,e+3,e+2);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+// The CAZN plug at a ribbon end: plug +z points back along the ribbon, its stiffener end at p.
+function plugAt(p,dirOut){const g=grp(A.cazn_plug.clone());g.quaternion.setFromUnitVectors(V(0,0,1),dirOut.clone().normalize());g.position.copy(p).addScaledVector(dirOut.clone().normalize(),-10.8);return g}
+
+// End plates with their panel parts. side +1 top (+x), -1 bottom. pg: panel frame (z out, outer face z 0, plate x as seen from outside).
+function plate(side,x){const g=new THREE.Group();g.rotation.y=side*Math.PI/2;g.position.x=x;g.add(part(side>0?A.plateTop:A.plateBot,M.plate));
+  const pg=new THREE.Group();pg.position.z=T;g.add(pg);return{g,pg}}
+function bezel(side){const g=new THREE.Group();g.rotation.y=side*Math.PI/2;g.position.x=side*L/2;g.add(part(A.bezel,M.bezel,false));return g}
+function body(){const m=new THREE.Mesh(A.extrusion,M.body);m.rotation.y=Math.PI/2;m.renderOrder=2;
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(A.extrusion,28),M.edge));return m}
+
+// ---------- step machinery ----------
+// A step: root (world), moves [{o, off (in o.parent's frame), guide: anchor(s) in o's frame}], badges, leads (rebuilt as parts move),
+// view direction. Exploded e = 1: each moved part sits at home + off.
+let S=null,e=1,goal=1,touched=false;
+const badgeBox=document.getElementById('badges');
+function mv(o,off,guide){return{o,off,guide,home:o.position.clone()}}
+const guideGeo=new THREE.BufferGeometry(),guides=new THREE.LineSegments(guideGeo,M.guide);guides.frustumCulled=false;scene.add(guides);
+const leadGrp=new THREE.Group();scene.add(leadGrp);
+function at(o,a){return o.localToWorld(a.clone())}
+function homeAt(m,g){return m.o.parent.localToWorld(g.clone().applyQuaternion(m.o.quaternion).add(m.home))}
+function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function apply(){const k=ease(e);
+  for(const m of S.moves)m.o.position.copy(m.home).addScaledVector(m.off,k);
+  S.root.updateMatrixWorld(true);
+  const p=[];for(const m of S.moves)if(m.guide&&k>.02)for(const g of[].concat(m.guide)){const a=homeAt(m,g),b=at(m.o,g);p.push(a.x,a.y,a.z,b.x,b.y,b.z)}
+  guideGeo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));guideGeo.computeBoundingSphere();guides.computeLineDistances();
+  leadGrp.traverse(o=>{if(o.geometry)o.geometry.dispose()});leadGrp.clear();
+  for(const f of S.leads||[])for(const m of[].concat(f(k)))leadGrp.add(m)}
+
+// ---------- the steps ----------
+const DIR=V(.5,.66,.72);
+// 1. Modules onto the base board, five screws.
+function s1(){const s=stack(),root=grp(s.g),moves=[],badges=[];
+  const corners=o=>{const b=new THREE.Box3().setFromObject(o);return[V(b.min.x+1,b.min.y+1,0),V(b.max.x-1,b.max.y-1,0)]};
+  moves.push(mv(s.c,V(0,0,20),corners(A.rak4631)),mv(s.n,V(0,0,20),corners(A.rak12501)));
+  MODHOLES.forEach(([x,z],i)=>{const m=m12();m.position.set(x,BY+3.2,z);root.add(m);moves.push(mv(m,V(0,32,0),V(0,-3,0)));if(i===0)badges.push({o:m,a:V(-4,3,0),t:'5×'})});
+  return{root,moves,badges,dir:DIR}}
+// 2. The board onto the sled: spacers, countersunk screws from below, nuts on top.
+function s2(){const s=stack(),board=grp(s.g),root=grp(sledMesh(),board),moves=[mv(board,V(0,22,0))],badges=[];
+  for(const[x,z]of MODHOLES){const m=m12();m.position.set(x,BY+3.2,z);board.add(m)}
+  HOLES.forEach(([x,z],i)=>{const a=spacer(),b=cs25(),c=nut25();a.position.set(x,SO,z);b.position.set(x,SO-DECK,z);c.position.set(x,BY+1.03,z);root.add(a,b,c);
+    moves.push(mv(a,V(0,11,0)),mv(b,V(0,-18,0),V(0,8,0)),mv(c,V(0,40,0),V(0,0,0)));
+    if(i===3)badges.push({o:b,a:V(7,4,0),t:'4×'},{o:a,a:V(7,1.5,0),t:'4×'},{o:c,a:V(7,1,0),t:'4×'})});
+  return{root,moves,badges,dir:V(.5,.4,.77)}}
+// 3. Turned over: the cell into the cradle.
+function s3(){const c=carrier(),cell=c.children[2];const root=grp(c);root.rotation.x=Math.PI;root.position.y=-6;
+  return{root,moves:[mv(cell,V(0,-26,0),V(5,-2.9,0))],badges:[],dir:DIR}}
+// 4. Top plate: two SMA bulkheads and the switch from inside, nuts outside; pigtails and the battery lead come with them.
+function s4(){const{g,pg}=plate(1,0),root=grp(g),moves=[],badges=[];
+  for(const k of['lora','gnss']){const b=smaBody(),n=smaNut();b.position.x=n.position.x=PANEL[k];
+    b.add(tube([V(0,0,-14),V(0,-1,-20),V(0,-6,-28),V(k==='lora'?-4:4,-14,-33),V(k==='lora'?-8:8,-22,-36)],.6,M.coax));
+    const u=ufl();u.position.set(k==='lora'?-8.5:8.5,-23,-36.3);b.add(u);
+    pg.add(b,n);moves.push(mv(b,V(0,0,-24),V(0,0,8)),mv(n,V(0,0,16),V(0,0,0)));if(k==='gnss')badges.push({o:n,a:V(0,6,1),t:'2×'})}
+  const sw=grp(A.grayhill_56SD.clone()),sn=swNut();sw.position.x=sn.position.x=PANEL.sw;
+  for(const[dz,mat]of[[-1,M.red],[1,M.wire]]){sw.add(tube([V(dz,0,-14.3),V(dz,-2,-20),V(dz*1.5,-8,-26),V(dz*2-4,-18,-30),V(dz*2-8,-28,-31)],.42,mat))}
+  sw.add(boxM(4.8,3.4,5.6,M.white,-8,-29.5,-31));
+  pg.add(sw,sn);moves.push(mv(sw,V(0,0,-30),V(0,0,13.8)),mv(sn,V(0,0,18),V(0,0,0)));
+  return{root,moves,badges,dir:V(.36,.5,.79)}}
+// 5. Bottom plate: the CAZN socket from outside on its gasket, the nut (two flats filed) from inside; the FPC lead comes with it.
+function s5(){const{g,pg}=plate(-1,0),root=grp(g),{body:b,nut:n}=caznParts();b.position.x=n.position.x=PANEL.usb;pg.add(b,n);
+  const pts=[V(0,0,-28.8),V(0,0,-36),V(0,-2,-46),V(2,-10,-55),V(4,-20,-58)];
+  b.add(new THREE.Mesh(ribbonGeo(pts,[V(1,0,0),V(1,0,0),V(1,0,0)]),M.flex));
+  const t=pts[4].clone().sub(pts[3]);b.add(plugAt(pts[4],t));
+  return{root,moves:[mv(b,V(0,0,34),V(0,0,-28.8)),mv(n,V(0,0,-20),V(0,0,-6.9))],badges:[],dir:V(.45,.55,.7)}}
+
+// The box as closed in steps 6-8, and the leads between the plates and the boards.
+function topAsm(){const{g,pg}=plate(1,PIN),parts={};
+  for(const k of['lora','gnss']){const b=smaBody(),n=smaNut();b.position.x=n.position.x=PANEL[k];pg.add(b,n);parts[k]=b}
+  const sw=grp(A.grayhill_56SD.clone()),sn=swNut();sw.position.x=sn.position.x=PANEL.sw;pg.add(sw,sn);parts.sw=sw;
+  return{g,pg,parts}}
+function extras(pg){const kn=grp(A.kilo_DDS50.clone());kn.position.x=PANEL.sw;const lo=grp(A.taoglas_TI89B.clone());lo.position.x=PANEL.lora;
+  const gn=grp(A.taoglas_TS15.clone());gn.position.x=PANEL.gnss;pg.add(kn,lo,gn);return{kn,lo,gn}}
+function screws(pg){return PLATEHOLES.map(([x,y])=>{const s=screw6();s.position.set(x,y,T-T);pg.add(s);return s})}
+function topLeads(car,top){return k=>{const W=(o,v)=>o.localToWorld(v.clone()),C=v=>car.localToWorld(v.clone());const out=[];
+  const n=W(top.parts.lora,V(0,0,-14)),s=W(top.parts.gnss,V(0,0,-14)),sw=W(top.parts.sw,V(0,0,-14.3));
+  const a=C(PT.lora),b=C(PT.gnss),j=C(PT.jst),c=C(PT.cell);
+  out.push(tube([n,V(n.x-6,n.y+3,n.z-1),V((n.x+a.x)/2+4,9.5,a.z+7),V(a.x+5,a.y+3.5,a.z+2),V(a.x,a.y+2.4,a.z),V(a.x,a.y+.6,a.z)],.6,M.coax));
+  out.push(tube([s,V(s.x-5,s.y+4,s.z-1),V((s.x+b.x)/2,10,b.z+1),V(b.x+2,b.y+3,b.z),V(b.x,b.y+.6,b.z)],.6,M.coax));
+  for(const p of[a,b]){const u=ufl();u.rotation.x=-Math.PI/2;u.position.copy(p);out.push(u)}
+  for(const[dz,mat]of[[-.75,M.red],[.75,M.wire]]){const d=V(0,0,dz);
+    out.push(tube([c.clone().add(d),V(c.x+4,c.y,c.z+dz),V(c.x+6,SO+1,c.z-8+dz),V((c.x+sw.x)/2+2,6,(c.z+sw.z)/2+dz),V(sw.x-4,1+dz*.3,sw.z+dz),V(sw.x,0,sw.z+dz)],.42,mat))}
+  const pt=j.y+1.5;out.push(boxM(4.8,5.6,3.4,M.white,j.x,pt-2.8,j.z));
+  for(const[i,mat]of[[0,M.red],[1,M.wire]]){const z=j.z+(i?-1:1),dz=i?.9:-.9;
+    out.push(tube([V(sw.x,-1.6,sw.z+dz*1.6),V(sw.x-5,-1,sw.z+3+dz),V(Math.min(sw.x-16,C(V(37,0,0)).x+4),.6,-25+dz),V(C(V(20,0,0)).x,SO+.45,-24+dz),
+      V(j.x+14,SO+.45,-24+dz),V(j.x+2,1.2,-21+dz),V(j.x+.4,pt+.15,z-6),V(j.x,pt+.55,z-2),V(j.x,pt,z)],.42,mat))}
+  return out}}
+function bleLead(car,ant){return()=>{const b=car.localToWorld(PT.ble.clone()),t=ant.localToWorld(V(12,0,0));
+  const u=ufl();u.rotation.x=-Math.PI/2;u.position.copy(b);
+  return[u,tube([b.clone().add(V(0,.6,0)),V(b.x,b.y+3,b.z),V(b.x-10,10,b.z-4),V(Math.max(t.x+6,(b.x+t.x)/2),10,(b.z+t.z)/2),V(t.x+3,t.y+2,t.z),t],.45,M.coax)]}}
+// FPC from the CAZN socket's boot to the plug in the RAK19007 USB-C: round the boot's end, back under the socket's body
+// and in again. Points near the socket follow the plate, points near the plug follow the plug.
+const FPC=[V(-35.6,0,16),V(-33.6,.9,15.6),V(-30.5,2.6,13),V(-29.4,2.6,9.6),V(-30.5,2.6,6.2),V(-33.6,2.6,3.8),V(-37,2.6,3.2),V(-44,2.7,3.2),
+  V(-49,2.9,2.4),V(-51.2,3.1,-.05),V(-49,3.6,-2.6),V(-45,4.1,-3.3),V(-40,4.41,-3.32),V(-36.6,4.41,-3.32)];
+const FPCW=[V(0,1,0),V(0,1,0),V(0,1,0),V(0,1,0),V(0,1,0),V(0,1,0),V(0,1,0),V(0,1,0),V(0,1,0),V(0,1,0),V(0,.8,.6),V(0,.3,1),V(0,0,1),V(0,0,1)];
+function fpcLead(sock,plug,plugHome){return()=>{const a=sock.localToWorld(V(0,0,-28.8)).sub(V(-35.6,0,16)),b=plug.position.clone().sub(plugHome),n=FPC.length;
+  const pts=FPC.map((p,i)=>{const f=Math.min(1,Math.max(0,(i-2)/(n-5)));return p.clone().addScaledVector(a,1-f).addScaledVector(b,f)});
+  return[new THREE.Mesh(ribbonGeo(pts,FPCW,6,.25,140),M.flex)]}}
+
+// 6. Leads into the boards, then the carrier slides in from the top end; the BLE antenna goes out of the bottom end.
+function s6(){const car=carrier(),top=topAsm(),bd=body(),hang=grp(top.g),ant=bleAntenna();
+  ant.position.set(-82,-2,-6);ant.rotation.set(0,-.25,1.35);car.add(ant);
+  hang.position.x=34;const root=grp(bd,car,hang);
+  const moves=[mv(car,V(124,0,0),V(-33,0,0)),mv(hang,V(124,0,0))];
+  return{root,moves,badges:[],leads:[topLeads(car,top),bleLead(car,ant)],dir:DIR,fitSkip:[]}}
+// 7. Top bezel, plate and four screws; the knob on the switch shaft; both antennas on.
+function s7(){const car=carrier(),top=topAsm(),bz=bezel(1),{kn,lo,gn}=extras(top.pg),sc=screws(top.pg),ant=bleAntenna();
+  ant.position.set(-82,-2,-6);ant.rotation.set(0,-.25,1.35);car.add(ant);
+  const root=grp(body(),car,bz,top.g);
+  const moves=[mv(bz,V(18,0,0)),mv(top.g,V(42,0,0)),mv(kn,V(0,0,26),V(0,0,2.6)),mv(lo,V(0,0,40),V(0,0,2.5)),mv(gn,V(0,0,34),V(0,0,3))];
+  lo.userData.fit=[V(-7,-7,0),V(7,7,0),V(-7,7,50),V(7,-7,50)];
+  sc.forEach(s=>moves.push(mv(s,V(0,0,38),V(0,0,-12.7))));
+  return{root,moves,badges:[{o:sc[0],a:V(0,5,2),t:'4×'}],leads:[topLeads(car,top),bleLead(car,ant)],dir:DIR}}
+// 8. Bottom end: the FPC plug into the board's USB-C, the BLE antenna onto the plate, then bezel, plate and four screws.
+function s8(){const car=carrier(),top=topAsm(),{kn,lo,gn}=extras(top.pg);screws(top.pg);
+  const bz=bezel(-1),bot=plate(-1,-PIN),{body:b,nut:n}=caznParts();b.position.x=n.position.x=PANEL.usb;bot.pg.add(b,n);
+  const sc=screws(bot.pg),ant=bleAntenna();ant.position.set(-21,0,-3.2);bot.pg.add(ant);
+  const plug=plugAt(FPC[FPC.length-1],V(-1,0,0)),plugHome=plug.position.clone();
+  const root=grp(body(),car,bezel(1),top.g,bz,bot.g,plug);
+  const moves=[mv(bz,V(-18,0,0)),mv(bot.g,V(-52,0,0)),mv(ant,V(0,0,-14),V(0,0,0)),mv(plug,V(-16,0,0),V(0,0,-6.6))];
+  sc.forEach(s=>moves.push(mv(s,V(0,0,40),V(0,0,-12.7))));
+  lo.userData.fit=[V(-7,-7,0),V(7,7,0),V(-7,7,30),V(7,-7,30)];gn.userData.fit=[V(-14,-14,0),V(14,14,0)];
+  return{root,moves,badges:[{o:sc[3],a:V(0,-7,0),t:'4×'}],leads:[bleLead(car,ant),fpcLead(b,plug,plugHome)],dir:V(-.52,.6,.62)}}
+
+const STEPS={1:[[1,s1],[2,s2],[3,s3]],2:[[4,s4],[5,s5]],3:[[6,s6],[7,s7],[8,s8]]}[VIEW];
+
+// ---------- framing ----------
+const v=new THREE.Vector3(),tgt=new THREE.Vector3(),right=new THREE.Vector3(),up=new THREE.Vector3(),bb=new THREE.Box3(),tmp=new THREE.Box3();
+// Corners of every visible mesh's own bounding box, in world coordinates: a tight frame from any side.
+function extent(){bb.makeEmpty();const pts=[];
+  const add=o=>{if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const g=o.geometry.boundingBox;
+    for(const x of[g.min.x,g.max.x])for(const y of[g.min.y,g.max.y])for(const z of[g.min.z,g.max.z]){const p=V(x,y,z).applyMatrix4(o.matrixWorld);pts.push(p);bb.expandByPoint(p)}};
+  // userData.fit: frame on these points (the object's frame) instead of its meshes, e.g. the foot of a long antenna
+  const walk=o=>{if(!o.visible)return;const f=o.userData.fit;
+    if(f){for(const q of f){const p=q.clone().applyMatrix4(o.matrixWorld);pts.push(p);bb.expandByPoint(p)}return}
+    if(o.isMesh)add(o);for(const c of o.children)walk(c)};
+  walk(S.root);
+  for(const c of leadGrp.children)c.traverse(o=>{if(o.isMesh)add(o)});
+  return pts}
+function frame(){const pts=extent(),dir=S.dir.clone().normalize();
+  const put=d=>{cam.position.copy(dir).multiplyScalar(d).add(tgt);cam.lookAt(tgt);cam.updateMatrixWorld()};
+  const ext=()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of pts){v.copy(p).project(cam);if(v.z>=1)return null;x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}return{x0,x1,y0,y1}};
+  bb.getCenter(tgt);let d=0;const top=cv.clientWidth<520?.7:.8;   // room for the step numbers
+  for(let k=0;k<3;k++){let lo=20,hi=5000;for(let i=0;i<30;i++){const m=(lo+hi)/2;put(m);const r=ext();if(r&&r.x1-r.x0<1.8&&r.y1-r.y0<top+.88&&r.y1<top)hi=m;else lo=m}
+    d=hi;put(d);const r=ext();if(!r)break;const h=d*Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+    right.setFromMatrixColumn(cam.matrixWorld,0);up.setFromMatrixColumn(cam.matrixWorld,1);
+    tgt.addScaledVector(right,(r.x0+r.x1)/2*h*cam.aspect).addScaledVector(up,((r.y0+r.y1)/2-(top-.92)/2)*h)}
+  put(d);ctl.target.copy(tgt);ctl.update()}
+
+// ---------- step switching, badges ----------
+const nav=document.getElementById('steps');
+let cur=-1;
+function show(i){if(i===cur)return;cur=i;if(S){scene.remove(S.root);for(const b of S.badges)b.el.remove()}
+  S=STEPS[i][1]();scene.add(S.root);
+  for(const b of S.badges){b.el=document.createElement('div');b.el.className='badge';b.el.textContent=b.t;badgeBox.append(b.el)}
+  [...nav.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'));
+  touched=false;apply();frame()}
+STEPS.forEach(([n],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-label','Step '+n);b.id='s'+n;b.addEventListener('click',()=>show(i));nav.append(b)});
+function placeBadges(){const k=ease(e);for(const b of S.badges){const show=k>.6?(k-.6)/.4:0;b.el.style.opacity=show;if(!show)continue;
+  b.o.localToWorld(v.copy(b.a));v.project(cam);b.el.style.left=((v.x+1)/2*cv.clientWidth)+'px';b.el.style.top=((1-v.y)/2*cv.clientHeight)+'px'}}
+
+const box=document.getElementById('explode'),exBtn=document.getElementById('exBtn');
+function setGoal(x){goal=x;box.checked=!!x;exBtn.setAttribute('aria-pressed',x?'true':'false')}
+box.addEventListener('change',()=>setGoal(box.checked?1:0));
+if(!EMBED){exBtn.hidden=false;exBtn.addEventListener('click',()=>setGoal(goal?0:1))}
+if(Q.has('assembled')||!box.checked){setGoal(0);e=0}   // the page may have unticked it while the models loaded
+const st=+Q.get('s');show(Math.max(0,STEPS.findIndex(([n])=>n===st)));
+ctl.addEventListener('start',()=>{touched=true});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ro=new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!touched)frame()});ro.observe(cv);
+let last=performance.now();
+renderer.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(e!==goal){e=reduce?goal:goal>e?Math.min(goal,e+dt/1.1):Math.max(goal,e-dt/1.1);apply();if(!touched)frame()}
+  ctl.update();renderer.render(scene,cam);placeBadges()});
+window.__ready=true;
+</script>
+</body>
+</html>

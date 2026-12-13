@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hammond end plate mock-up</title>
 <style>
-/* The Hammond 1455J1201BK with the printed top and bottom end plates, their connectors and the mated antennas.
+/* The Hammond 1455J1201BK with the printed top and bottom end plates, their connectors, the knob and the mated antennas.
    The plates are the published STL files, drawn like the STL viewer, on Hammond's own model of the extrusion;
    the page around it drives the hidden controls. */
 html,body{margin:0;height:100%;background:#fff;overflow:hidden}
@@ -29,13 +29,15 @@ canvas:active{cursor:grabbing}
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {loadSTL,loadHammond,printMaterial,addLights} from '../lib/stl.js';
 
-const T=3, L=120;   // mm: plate thickness, box length
-// Plate coordinates: x along the plate, z out of the box. Connectors sit at these x positions.
+const T=3,L=120,BZ=1.4;   // mm: plate thickness, box length, bezel flange under each plate
+// Plate coordinates: x along the plate as seen from outside, z out of the box. Parts sit at these x positions,
+// with what mates to them (antenna, knob) named last. Same models and positions as the assembly viewer.
 const PLATES=[
-  {end:'top',file:'hammond1455J_endplate_B_top_N-GNSS-PWR.stl',parts:[['N',-22.8],['SMA',1.6],['SW',28.2]]},
-  {end:'bottom',file:'hammond1455J_endplate_B_bottom_USB.stl',parts:[['USB',0]]}
+  {end:'top',file:'hammond1455J_endplate_C_top_LORA-GNSS-PWR.stl',parts:[['SMA',-22.8,'taoglas_TI89B'],['SMA',1.6,'taoglas_TS15'],['SW',28.2,'kilo_DDS50']]},
+  {end:'bottom',file:'hammond1455J_endplate_C_bottom_USB-C.stl',parts:[['USB',16]]}
 ];
 
 const cv=document.getElementById('cv'),msg=document.getElementById('msg');
@@ -49,62 +51,48 @@ addLights(scene);
 const M={
   alu:new THREE.MeshStandardMaterial({color:0x141414,metalness:.6,roughness:.4,transparent:true,opacity:.34,side:THREE.DoubleSide,depthWrite:false}),
   plate:printMaterial(),
-  radome:new THREE.MeshStandardMaterial({color:0x1c1c1c,metalness:.05,roughness:.6,side:THREE.DoubleSide}),
-  steel:new THREE.MeshStandardMaterial({color:0xd8dbde,metalness:.55,roughness:.28}),
-  black:new THREE.MeshStandardMaterial({color:0x202020,metalness:.2,roughness:.55}),
-  knob:new THREE.MeshStandardMaterial({color:0x1a1a1a,metalness:.7,roughness:.35}),
-  q23:new THREE.MeshStandardMaterial({color:0x111111,metalness:.1,roughness:.6}),
-  white:new THREE.MeshStandardMaterial({color:0xf1efe4})
+  bezel:new THREE.MeshStandardMaterial({color:0x1c1c1e,metalness:.05,roughness:.6}),
+  steel:new THREE.MeshStandardMaterial({color:0xc4c7cb,metalness:.4,roughness:.38}),
+  gold:new THREE.MeshStandardMaterial({color:0xd8b860,metalness:.5,roughness:.3}),
+  coax:new THREE.MeshStandardMaterial({color:0x3a3a3c,roughness:.5})
 };
 // world group: plate coords (z out of the plate) -> three.js Y up
 const world=new THREE.Group();world.rotation.x=-Math.PI/2;scene.add(world);
 
-function cyl(r,z0,z1,mat,seg=40,r2){const m=new THREE.Mesh(new THREE.CylinderGeometry(r2??r,r,z1-z0,seg),mat);m.rotation.x=Math.PI/2;m.position.z=(z0+z1)/2;return m}
-function hex(af,z0,z1,mat){return cyl(af/Math.sqrt(3),z0,z1,mat,6)}
+function cyl(r,z0,z1,mat,seg=40){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,z1-z0,seg),mat);m.rotation.x=Math.PI/2;m.position.z=(z0+z1)/2;return m}
+const hex=(af,z0,z1,mat)=>cyl(af/Math.sqrt(3),z0,z1,mat,6);
+function ring(r0,r1,z0,z1,mat){const s=new THREE.Shape();s.absarc(0,0,r1,0,Math.PI*2);const h=new THREE.Path();h.absarc(0,0,r0,0,Math.PI*2,true);s.holes.push(h);
+  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:z1-z0,bevelEnabled:false,curveSegments:28}),mat);m.position.z=z0;return m}
+const gltf=new GLTFLoader(),cache={};
+const glb=n=>cache[n]??=gltf.loadAsync(new URL('../models/'+n+'.glb',import.meta.url).href).then(g=>g.scene);
 
-// ALFA AOA-868-5ACM per ALFA drawing: 177 mm from N-male mating face; Ø21.8 knurled nut and lower radome;
-// upper radome flattens into a 21.5 mm wide paddle (≈5.5 mm thick) from 83.5 to 142.5 mm, flat paddle to the top.
-function alfa(z0){const out=[];
-  out.push(cyl(9.6,z0,z0+4.2,M.steel,40));out.push(cyl(10.9,z0+4.2,z0+14.5,M.steel,64));
-  out.push(cyl(10.4,z0+14.5,z0+17.8,M.radome,48));out.push(cyl(10.9,z0+17.8,z0+83.5,M.radome,48));
-  const S=48,zs=[],pos=[],idx=[];for(let z=83.5;z<=174.2+1e-6;z+=(z<142.5?2.95:5.67))zs.push(z);
-  const ring=z=>{const t=Math.min(1,Math.max(0,(z-83.5)/59)),a=10.9-0.15*t,b=10.9-8.15*Math.pow(t,0.85);return[a,b]};
-  zs.forEach(z=>{const[a,b]=ring(z);for(let i=0;i<S;i++){const th=i/S*Math.PI*2;pos.push(a*Math.cos(th),b*Math.sin(th),z0+z)}});
-  for(let r=0;r+1<zs.length;r++)for(let i=0;i<S;i++){const p=r*S+i,q=r*S+(i+1)%S;idx.push(p,q,p+S,q,q+S,p+S)}
-  const top=zs.length;const[a,b]=ring(174.2);// arched top, 177 at the centre
-  for(let i=0;i<S;i++){const th=i/S*Math.PI*2,x=a*Math.cos(th);pos.push(x*.5,b*Math.sin(th)*.5,z0+174.2+2.8*(1-.25))}pos.push(0,0,z0+177);
-  const last=(zs.length-1)*S,mid=top*S,c=mid+S;for(let i=0;i<S;i++){const j=(i+1)%S;idx.push(last+i,last+j,mid+i,last+j,mid+j,mid+i,mid+i,mid+j,c)}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
-  out.push(new THREE.Mesh(g,M.radome));return out}
-// One connector at x, with what mates to it (antenna, cap, knob) listed in mated.
-function part(kind,x){const g=new THREE.Group();g.position.x=x;const mated=[];const add=(m,isMated)=>{g.add(m);if(isMated)mated.push(m)};
-  if(kind==='N'){add(hex(19.05,T,T+3,M.steel));add(cyl(7.94,T,T+14,M.steel));add(hex(19.05,-6,0,M.steel));add(cyl(6,-24,-6,M.steel));
-    alfa(T+3).forEach(m=>add(m,1))}
-  if(kind==='SMA'){add(hex(7.94,T,T+2.4,M.steel));add(cyl(3.2,T,T+9,M.steel));add(hex(7.94,-5,0,M.steel));add(cyl(1.4,-30,-5,M.black,12));
-    add(hex(7.94,T+1,T+9,M.steel),1);const b=cyl(11.5,T+9,T+56,M.q23,48);add(b,1);const cap=new THREE.Mesh(new THREE.SphereGeometry(11.5,32,12,0,Math.PI*2,0,Math.PI/2),M.q23);cap.rotation.x=Math.PI/2;cap.position.z=T+56;cap.scale.y=.25;add(cap,1)}
-  if(kind==='USB'){add(cyl(8,T,T+10,M.black));add(cyl(10.5,-3,0,M.black));add(cyl(7,-20,-3,M.black));const slot=new THREE.Mesh(new THREE.BoxGeometry(9,3.4,1),M.white);slot.position.z=T+10.05;add(slot);
-    add(cyl(10,T,T+14,M.black,40),1)}
-  if(kind==='SW'){add(hex(9.5,T,T+2,M.steel));add(cyl(3.175,T,T+4.4,M.steel));add(cyl(1.59,T+4.4,T+14,M.steel,16));add(cyl(6.35,-9,0,M.steel));add(cyl(6.35,-9.6,-9,M.white));
-    const k=cyl(9,T+2,T+17,M.knob,6*8);add(k,1);const p=new THREE.Mesh(new THREE.BoxGeometry(1.2,7,1),M.white);p.position.set(0,4,T+17.1);add(p,1)}
-  return{g,mated}}
+// One panel part at x, in the panel frame (outer face of the plate at z 0, z out). Returns what mates to it.
+async function part(kind,x,mate,pg){const g=new THREE.Group();g.position.x=x;pg.add(g);
+  if(kind==='SMA')g.add(hex(7.94,-7,-2,M.gold),cyl(3.175,-2,8,M.gold,28),ring(3.3,4.2,0,.5,M.gold),hex(7.94,.5,2.5,M.gold),cyl(1.6,-14,-7,M.gold,16),cyl(.6,-30,-14,M.coax,10));
+  if(kind==='SW')g.add((await glb('grayhill_56SD')).clone(),ring(3.3,4.6,0,.5,M.steel),hex(9.53,.5,2.5,M.steel));
+  if(kind==='USB')g.add((await glb('cazn_socket')).clone());
+  if(!mate)return null;const m=(await glb(mate)).clone();g.add(m);return m}
 
-// Hammond's extrusion (their STEP model), see-through, from z = -L to the top plate at z = 0.
+// Hammond's extrusion (their STEP model), see-through, from z = -L to the top end at z = 0. Each end: Hammond's bezel,
+// then the printed plate on its 1.4 mm flange, then the panel parts.
 const boxG=new THREE.Group();boxG.position.z=-L/2;world.add(boxG);
+const ends=PLATES.map(p=>{const g=new THREE.Group();if(p.end==='bottom'){g.rotation.y=Math.PI;g.position.z=-L}world.add(g);
+  const pl=new THREE.Group();pl.position.z=BZ;g.add(pl);const pg=new THREE.Group();pg.position.z=T;pl.add(pg);return{g,pl,pg}});
 const matedMeshes=[];
-for(const plate of PLATES){const g=new THREE.Group();
-  for(const[k,x]of plate.parts){const p=part(k,x);g.add(p.g);matedMeshes.push(...p.mated)}
-  if(plate.end==='bottom'){g.rotation.y=Math.PI;g.position.z=-L}
-  world.add(g);plate.group=g}
 
 // The STLs are printed outside face down (z = 0 on the bed): turn each over so that face looks out of the box.
-Promise.all([...PLATES.map(async p=>{const geo=await loadSTL(p.file);geo.rotateX(Math.PI);geo.translate(0,0,T);p.group.add(new THREE.Mesh(geo,M.plate))}),
+Promise.all([
+  ...PLATES.map(async(p,i)=>{const geo=await loadSTL(p.file);geo.rotateX(Math.PI);geo.translate(0,0,T);ends[i].pl.add(new THREE.Mesh(geo,M.plate))}),
+  ...PLATES.flatMap((p,i)=>p.parts.map(async([k,x,mate])=>{const m=await part(k,x,mate,ends[i].pg);if(m)matedMeshes.push(m)})),
+  loadHammond('bezel').then(geo=>ends.forEach(e=>e.g.add(new THREE.Mesh(geo,M.bezel)))),
   loadHammond('extrusion_120mm').then(geo=>boxG.add(new THREE.Mesh(geo,M.alu)))])
-  .then(()=>msg.remove())
+  .then(()=>{setMated();msg.remove()})
   .catch(e=>{msg.textContent='Could not load the model';console.error(e)});
 
 function setMated(){const on=document.getElementById('mated').checked;matedMeshes.forEach(m=>m.visible=on)}
-function view(v){const d=cv.clientWidth<600?560:470;if(v==='iso'){cam.position.set(d*.55,d*.35+70,d*.7);ctl.target.set(0,70,0)}
-  if(v==='top'){/* frame the 78 mm plate at about 60 % of the width; with mated parts shown, stay above the antenna tip */const a=Math.max(cv.clientWidth/Math.max(cv.clientHeight,1),.3),h=130/a/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))),up=document.getElementById('mated').checked?250:60;cam.position.set(0,Math.max(h,up),0.01);ctl.target.set(0,0,0)}
+function view(v){const mated=document.getElementById('mated').checked,d=cv.clientWidth<600?860:700,ty=mated?40:-45;
+  if(v==='iso'){const k=mated?1:.72;cam.position.set(d*.55*k,d*.35*k+ty,d*.7*k);ctl.target.set(0,ty,0)}
+  if(v==='top'){/* frame the 78 mm plate at about 60 % of the width; with mated parts shown, stay well above the 180 mm antenna */const a=Math.max(cv.clientWidth/Math.max(cv.clientHeight,1),.3),h=130/a/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))),up=mated?360:60;cam.position.set(0,Math.max(h,up),0.01);ctl.target.set(0,0,0)}
   if(v==='side'){cam.position.set(0,30,d*1.5);ctl.target.set(0,30,0)}ctl.update()}
 
 document.getElementById('mated').onchange=setMated;
@@ -112,7 +100,7 @@ document.getElementById('xray').onchange=e=>{boxG.visible=e.target.checked};
 document.getElementById('vIso').onclick=()=>view('iso');document.getElementById('vTop').onclick=()=>view('top');document.getElementById('vSide').onclick=()=>view('side');
 const ro=new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(cv);
 renderer.setAnimationLoop(()=>{ctl.update();renderer.render(scene,cam)});
-setMated();view('iso');
+view('iso');
 </script>
 </body>
 </html>

@@ -78,3 +78,16 @@
     height: 300px;
   }
 }
+
+// LoRa assembly viewers: one per group of steps, with room for the step numbers.
+.asm-mockup {
+  display: block;
+  width: 100%;
+  height: 480px;
+  border: 1px solid #eeebee;
+  border-radius: 4px;
+
+  @media (max-width: 600px) {
+    height: 380px;
+  }
+}
