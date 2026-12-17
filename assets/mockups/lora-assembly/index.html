@@ -53,16 +53,18 @@ const EMBED=Q.has('embed');
 // Hammond's extrusion runs x -60..60, inside y -12..12; its ABS bezels add a 1.4 mm flange under each 3 mm printed plate.
 const L=120,BZ=1.4,T=3,PIN=L/2+BZ;
 // The printed sled (its STL in print coordinates u, v, Z) turned over into the second board slot:
-// world x = u - 38, y = SO - Z, z = v. Its board face is at SO; the RAK19007 stands on 3 mm spacers above it.
+// world x = u - 59, y = SO - Z, z = v. Its board face is at SO; the RAK19007 stands on 3 mm spacers above it,
+// turned so its USB-C faces the top plate, its USB-C end at world x 5.
 const SO=-.938,DECK=2,BY=SO+3;
-const HOLES=[[-21,11],[-21,-11],[31,11],[33,-13]];               // RAK19007 mounting holes, world x, z
-const MODHOLES=[[-11.25,12.95],[5.15,12.95],[-11.25,-13.05],[5.15,-13.05]];   // RAK4631 screws
+const HOLES=[[1,-11],[1,11],[-51,-11],[-53,13]];                  // RAK19007 mounting holes, world x, z
+const MODHOLES=[[-8.75,-12.95],[-25.15,-12.95],[-8.75,13.05],[-25.15,13.05]];   // RAK4631 screws
 const PANEL={lora:-22.8,sw:0,usb:22.8};                           // top plate x of the panel parts, seen from outside
 const PLATEHOLES=[[35.01,9.51],[-35.01,9.51],[35.01,-9.51],[-35.01,-9.51]];
 // Points on the carrier, world coordinates when it is in the box (RAK's models)
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
-const PT={lora:V(2.74,BY+5.45,-9.22),ble:V(-8.92,BY+5.45,8.79),
-  usb:V(-25.8,BY+2.3,-3.32),jst:V(-15.95,BY+7,-11.75),cell:V(39,SO-DECK-4,9)};
+const PT={lora:V(-22.74,BY+5.45,9.22),ble:V(-11.08,BY+5.45,-8.79),
+  usb:V(5.8,BY+2.3,3.32),jst:V(-4.05,BY+7,11.75),cell:V(8,SO-DECK-4,9)};
+const USBQ=V(16.6,BY+2.35,3.32);                                  // the CAZN plug's ribbon end, seated in the board's USB-C
 
 // ---------- renderer, camera, light ----------
 const cv=document.getElementById('cv'),msg=document.getElementById('msg');
@@ -113,15 +115,15 @@ await Promise.all(NEED.map(n=>(LOAD[n]?LOAD[n]():glb(n)).then(x=>{A[n]=x}))).cat
 msg.remove();
 
 // ---------- parts ----------
-// RAK stack in RAK's coordinates (Z up, board bottom z 0), turned into the world: base (bx, by, bz) -> (bx - 25, BY + bz, 15 - by).
+// RAK stack in RAK's coordinates (Z up, board bottom z 0), turned into the world: base (bx, by, bz) -> (5 - bx, BY + bz, by - 15).
 function stack(){const b=A.rak19007.clone(),c=A.rak4631.clone();c.position.set(56.91,20.5,3.2);
-  const g=grp(b,c);g.rotation.x=-Math.PI/2;g.position.set(-25,BY,15);return{g,c}}
+  const k=grp(b,c);k.rotation.x=-Math.PI/2;const g=grp(k);g.rotation.y=Math.PI;g.position.set(5,BY,-15);return{g,c}}
 function m12(){return grp(cylY(1.1,1.1,0,.7,M.steel,20),cylY(.55,.55,-3,0,M.steel,12))}            // RAK's module screw, head on top
 function cs25(){const g=grp(cylY(2.4,1.25,0,1.4,M.steel,28),cylY(1.25,1.25,1.4,8,M.steel,16));return g}   // M2.5 x 8 countersunk, head face at y 0, up
 function spacer(){const m=ring(1.35,2.5,3,M.nylon);m.rotation.x=-Math.PI/2;return grp(m)}                 // 3 mm, from y 0 up
 function nut25(){const g=grp(cylY(2.887,2.887,0,2,M.steel,6));return g}
-function sledMesh(){const m=part(A.sled,M.print);m.rotation.x=Math.PI/2;m.position.set(-38,SO,0);return m}
-function cellMesh(){return grp(boxM(60,8,40,M.cell,5,SO-DECK-4,0),boxM(5,1.5,14,M.white,36.5,SO-DECK-4,9))}
+function sledMesh(){const m=part(A.sled,M.print);m.rotation.x=Math.PI/2;m.position.set(-59,SO,0);return m}
+function cellMesh(){return grp(boxM(60,8,40,M.cell,-26,SO-DECK-4,0),boxM(5,1.5,14,M.white,5.5,SO-DECK-4,9))}
 // The carrier as built in steps 1-3, in world coordinates when it is in the box.
 function carrier(){const s=stack();const g=grp(sledMesh(),s.g,cellMesh());
   for(const[x,z]of MODHOLES){const m=m12();m.position.set(x,BY+3.2,z);g.add(m)}
@@ -198,27 +200,27 @@ function topLeads(car,top,P){return()=>{const W=(o,v)=>o.localToWorld(v.clone())
   const n=W(top.parts.lora,V(0,0,-25)),sw=W(top.parts.sw,V(0,0,-14.3)),a=W(P.lo,V(0,1.3,0)),j=W(P.jst,V(0,0,0)),c=C(PT.cell);
   out.push(tube([n,V(n.x-5,n.y+1.5,n.z-1.5),V((n.x+a.x)/2+6,9.6,(n.z+a.z)/2+3),V(a.x+6,9.6,a.z+2),V(a.x+1,a.y+3,a.z),a],.6,M.coax));
   for(const[dz,mat]of[[-.75,M.red],[.75,M.wire]]){const d=V(0,0,dz);
-    out.push(tube([c.clone().add(d),V(c.x+4,c.y,c.z+dz),V(c.x+6,SO+1,c.z-4+dz),V((c.x+sw.x)/2+2,4,(c.z+sw.z)/2+dz),V(sw.x-4,1,sw.z+dz),V(sw.x,0,sw.z+dz)],.42,mat))}
+    out.push(tube([c.clone().add(d),V(c.x+2.5,c.y+.4,c.z+dz),V(c.x+3,SO-DECK-.6,c.z+dz),V(c.x+3,SO+1.2,c.z+dz),V(c.x+9,3.2,c.z+1.5+dz),
+      V(c.x+15,4.2,c.z+dz),V((c.x+sw.x)/2+8,4.5,(c.z+sw.z)/2+3+dz),V(sw.x-4,1,sw.z+dz),V(sw.x,0,sw.z+dz)],.42,mat))}
   for(const[i,mat]of[[0,M.red],[1,M.wire]]){const dz=i?-1:1;
-    out.push(tube([V(sw.x,-1.6,sw.z+dz*1.4),V(sw.x-5,2.5,sw.z-1+dz),V(C(V(30,0,0)).x,10.6,-5+dz),V(j.x+10,10.6,j.z+2+dz),V(j.x+2,j.y+4,j.z+dz),V(j.x,j.y+1,j.z+dz),V(j.x,j.y,j.z+dz)],.42,mat))}
+    out.push(tube([V(sw.x,-1.6,sw.z+dz*1.4),V(sw.x-5,2.5,sw.z-1+dz),V(C(V(28,0,0)).x,10.6,8+dz),V(j.x+10,10.6,j.z+2+dz),V(j.x+2,j.y+4,j.z+dz),V(j.x,j.y+1,j.z+dz),V(j.x,j.y,j.z+dz)],.42,mat))}
   return out}}
 function bleLead(ant,P){return()=>{const b=P.ble.localToWorld(V(0,1.3,0)),t=ant.localToWorld(V(12,0,0));
   return[tube([b,V(b.x,b.y+3,b.z),V(b.x-10,10,b.z+2),V(Math.max(t.x+6,(b.x+t.x)/2),10,(b.z+t.z)/2),V(t.x+3,t.y+2,t.z),t],.45,M.coax)]}}
-// FPC from the USB-C socket on the top plate to the plug in the RAK19007's USB-C at the bottom end: down onto the sled's deck
-// beside the board, spare length in a flat Z-fold, along the deck, a U-turn past the sled's end and a twist into the plug.
+// FPC (CAZN 0.1FPC: 78 mm of free ribbon) from the USB-C socket on the top plate to the plug in the RAK19007's USB-C, which
+// faces it: down onto the sled's deck, spare length in a flat Z-fold, then a twisted S across to the plug.
 // The fold shortens as the top plate is held further out, so the ribbon keeps its length.
 function fpcLead(sock,plug,car){return()=>{const s=sock.localToWorld(V(0,0,-14.9)),q=plug.localToWorld(V(0,0,10.8)),cx=car.getWorldPosition(V(0,0,0)).x;
-  const X=x=>x+cx,z=s.z,D=-.8,ZW=V(0,0,1),YW=V(0,1,0),pts=[],w=[],P=(x,y,zz,d=ZW)=>{pts.push(V(x,y,zz));w.push(d)};
-  const leg=Math.min(21,Math.max(.6,21-(s.x-X(49.5))/2)),f2=X(20+leg);
-  P(s.x,s.y,z);P(s.x-3,s.y-.1,z);P(Math.max(X(44),(s.x+X(44))/2),(s.y+D)/2,z);P(X(44),D+.2,z);P(X(42.5),D,z);
-  P(X(21),D,z);P(X(20.2),D+.15,z);P(X(19.6),D+.6,z);P(X(20.2),D+1.05,z);P(X(21),D+1.2,z);
+  const X=x=>x+cx,z=s.z,D=-.8,ZW=V(0,0,1),YW=V(0,1,0),MW=V(0,.7,.7),pts=[],w=[],P=(x,y,zz,d=ZW)=>{pts.push(V(x,y,zz));w.push(d)};
+  const pull=(s.x-X(49.5))+q.distanceTo(car.localToWorld(USBQ.clone())),leg=Math.min(FOLD,Math.max(.6,FOLD-pull/2)),f2=X(33+leg);
+  P(s.x,s.y,z);P(s.x-3,s.y-.1,z);P(Math.max(X(46),(s.x+X(46))/2),(s.y+D)/2,z);P(X(46),D+.2,z);P(X(45),D,z);
+  P(X(34),D,z);P(X(33.2),D+.15,z);P(X(32.6),D+.6,z);P(X(33.2),D+1.05,z);P(X(34),D+1.2,z);
   P(f2-1,D+1.2,z);P(f2+.2,D+1.35,z);P(f2+.8,D+1.8,z);P(f2+.2,D+2.25,z);P(f2-1,D+2.4,z);
-  P(X(21),D+2.4,z);P(X(17),D+2,z);P(X(13),D+.3,z);P(X(10),D,z);P(X(-10),D,z);P(X(-30),D,z);P(X(-45),D,z);P(X(-50),D+.05,z);
-  const ux=X(-53),uy=(D+4.4)/2,r=(4.4-D)/2;P(ux,D,z);P(ux-r*.71,uy-r*.71,z);P(ux-r,uy,z);P(ux-r*.71,uy+r*.71,z);P(ux,4.4,z);
-  const U=V(ux+2.5,4.4,z+.3);P(U.x,U.y,U.z,V(0,.6,.8));
-  for(const f of[.3,.55,.8]){const m=U.clone().lerp(q.clone().add(V(-3,0,0)),f);P(m.x,m.y,m.z,YW)}
-  P(q.x-3,q.y,q.z,V(0,.6,.8));P(q.x-1.4,q.y,q.z);P(q.x,q.y,q.z);
-  return[new THREE.Mesh(ribbonGeo(pts,w,6,.25,240),M.flex)]}}
+  P(X(33),D+2.4,z);P(X(30.5),2.6,z+2.5,MW);P(X(27.5),3.5,z+8.5,YW);P(X(26),3.9,(z+q.z)/2,YW);P(X(24.5),4.1,q.z-8.5,YW);P(X(21.5),4.3,q.z-2.5,MW);
+  P(q.x+1.4,q.y,q.z);P(q.x,q.y,q.z);
+  const g=ribbonGeo(pts,w,6,.25,240);window.__fpcLen=new THREE.CatmullRomCurve3(pts,false,'centripetal').getLength();
+  return[new THREE.Mesh(g,M.flex)]}}
+const FOLD=11.5;                                                  // fold leg with the plate fitted; tuned so the ribbon is 78 mm
 
 // ---------- the steps ----------
 const DIR=V(.5,.66,.72);
@@ -237,7 +239,7 @@ function s2(){const s=stack(),board=grp(s.g),root=grp(sledMesh(),board),moves=[m
   return{root,moves,badges,dir:V(.5,.4,.77)}}
 // 3. Turned over: the cell into the cradle.
 function s3(){const c=carrier(),cell=c.children[2];const root=grp(c);root.rotation.x=Math.PI;root.position.y=-6;
-  return{root,moves:[mv(cell,V(0,-26,0),V(5,-2.9,0))],badges:[],dir:DIR}}
+  return{root,moves:[mv(cell,V(0,-26,0),V(-26,-2.9,0))],badges:[],dir:DIR}}
 // 4. Top plate: the N jack, switch and USB-C socket from inside, their nuts outside; the dust cap's ring under the
 // socket nut, then the cap screwed on. The pigtail, battery leads and FPC come with the parts.
 function s4(){const t=topAsm(0),root=grp(t.g),moves=[];
@@ -251,32 +253,32 @@ function s4(){const t=topAsm(0),root=grp(t.g),moves=[];
     mv(t.u.body,V(0,0,-30),V(0,0,9.8)),mv(t.c.ring,V(0,0,13)),mv(t.u.nut,V(0,0,26),V(0,0,1)),mv(t.c.cap,V(0,0,42),V(0,0,4.9)));
   return{root,moves,badges:[],leads:[strapLead(t)],dir:V(.5,.52,.69)}}
 // 5. Leads into the boards, the top plate held beyond the carrier's top end: N pigtail into the LoRa U.FL, battery lead
-// into the JST, FPC plug into the USB-C (at the bottom end), the BLE antenna into its U.FL.
-function s5(){const car=carrier(),P=plugs(car),top=topAsm(PIN+34),ant=bleAntenna();
-  ant.position.set(-82,-2,-6);ant.rotation.set(0,-.25,1.35);car.add(ant);
-  const plug=plugAt(V(-36.6,BY+2.35,-3.32),V(-1,0,0));car.add(plug);
-  const root=grp(car,top.g),moves=[mv(P.lo,V(0,14,0),V(0,0,0)),mv(P.ble,V(0,14,0),V(0,0,0)),mv(P.jst,V(0,16,0),V(0,-5.6,0)),mv(plug,V(-8,12,0),V(0,0,0))];
+// into the JST, FPC plug into the USB-C (facing the top plate), the BLE antenna into its U.FL.
+function s5(){const car=carrier(),P=plugs(car),top=topAsm(PIN+14),ant=bleAntenna();
+  ant.position.set(-84,-2,-8);ant.rotation.set(0,-.25,1.35);car.add(ant);
+  const plug=plugAt(USBQ,V(1,0,0));car.add(plug);
+  const root=grp(car,top.g),moves=[mv(P.lo,V(0,14,0),V(0,0,0)),mv(P.ble,V(0,14,0),V(0,0,0)),mv(P.jst,V(0,16,0),V(0,-5.6,0)),mv(plug,V(6,8,0),V(0,0,0))];
   return{root,moves,badges:[],leads:[topLeads(car,top,P),bleLead(ant,P),fpcLead(top.parts.usb,plug,car),strapLead(top)],dir:V(.42,.74,.53)}}
 // 6. The carrier slides in from the top end, BLE antenna first, the top plate following on its leads.
 function s6(){const car=carrier(),P=plugs(car),top=topAsm(),bd=body(),hang=grp(top.g),ant=bleAntenna();
-  ant.position.set(-82,-2,-6);ant.rotation.set(0,-.25,1.35);car.add(ant);
-  const plug=plugAt(V(-36.6,BY+2.35,-3.32),V(-1,0,0));car.add(plug);
-  hang.position.x=34;const root=grp(bd,car,hang);
-  const moves=[mv(car,V(124,0,0),V(-33,0,0)),mv(hang,V(124,0,0))];
+  ant.position.set(-84,-2,-8);ant.rotation.set(0,-.25,1.35);car.add(ant);
+  const plug=plugAt(USBQ,V(1,0,0));car.add(plug);
+  hang.position.x=14;const root=grp(bd,car,hang);
+  const moves=[mv(car,V(126,0,0),V(-59,0,0)),mv(hang,V(126,0,0))];
   return{root,moves,badges:[],leads:[topLeads(car,top,P),bleLead(ant,P),fpcLead(top.parts.usb,plug,car),strapLead(top)],dir:DIR}}
 // 7. Top bezel, plate and four screws; the knob on the switch shaft; the TD.95 blade onto the N jack.
 function s7(){const car=carrier(),P=plugs(car),top=topAsm(),bz=bezel(1),{kn,lo}=extras(top.pg),sc=screws(top.pg),ant=bleAntenna();
-  ant.position.set(-82,-2,-6);ant.rotation.set(0,-.25,1.35);car.add(ant);
-  const plug=plugAt(V(-36.6,BY+2.35,-3.32),V(-1,0,0));car.add(plug);
+  ant.position.set(-84,-2,-8);ant.rotation.set(0,-.25,1.35);car.add(ant);
+  const plug=plugAt(USBQ,V(1,0,0));car.add(plug);
   const root=grp(body(),car,bz,top.g);
-  const moves=[mv(bz,V(18,0,0)),mv(top.g,V(42,0,0)),mv(kn,V(0,0,26),V(0,0,2.6)),mv(lo,V(0,0,44),V(0,0,10.4))];
+  const moves=[mv(bz,V(11,0,0)),mv(top.g,V(26,0,0)),mv(kn,V(0,0,26),V(0,0,2.6)),mv(lo,V(0,0,44),V(0,0,10.4))];
   lo.userData.fit=[V(-11,-11,10),V(11,11,10),V(-11,11,58),V(11,-11,58)];
   sc.forEach(s=>moves.push(mv(s,V(0,0,38),V(0,0,-12.7))));
   return{root,moves,badges:[{o:sc[0],a:V(0,5,2),t:'4×'}],leads:[topLeads(car,top,P),bleLead(ant,P),fpcLead(top.parts.usb,plug,car),strapLead(top)],dir:DIR}}
 // 8. Bottom end: the BLE antenna stuck inside the blank plate, then bezel, plate and four screws.
 function s8(){const car=carrier(),P=plugs(car),top=topAsm(),{kn,lo}=extras(top.pg);screws(top.pg);
-  const plug=plugAt(V(-36.6,BY+2.35,-3.32),V(-1,0,0));car.add(plug);
-  const bz=bezel(-1),bot=plate(-1,-PIN),sc=screws(bot.pg),ant=bleAntenna();ant.position.set(8,0,-3.2);bot.pg.add(ant);
+  const plug=plugAt(USBQ,V(1,0,0));car.add(plug);
+  const bz=bezel(-1),bot=plate(-1,-PIN),sc=screws(bot.pg),ant=bleAntenna();ant.position.set(-8,0,-3.2);bot.pg.add(ant);
   const root=grp(body(),car,bezel(1),top.g,bz,bot.g);
   const moves=[mv(bz,V(-18,0,0)),mv(bot.g,V(-52,0,0)),mv(ant,V(0,0,-14),V(0,0,0))];
   sc.forEach(s=>moves.push(mv(s,V(0,0,40),V(0,0,-12.7))));

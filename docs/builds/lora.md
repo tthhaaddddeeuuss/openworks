@@ -49,7 +49,7 @@ Each radio lives in a [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j120
 ### Open points
 
 - The CAZN USB-C socket and its dust cap are modelled from CAZN's drawings. The drawings give no cap height, so the model's is an estimate, and CAZN lists no prices: check the fit and the cost on the first unit.
-- The USB-C socket is on the top plate, but the RAK19007's own USB-C faces the bottom end, so the socket's ribbon runs the length of the box. Order the 200 mm FPC version; the 100 mm one is too short.
+- The RAK19007 is turned so its own USB-C faces the top plate, and sits at the bottom end of the box to leave the socket's ribbon room to fold. Order the 100 mm FPC version (0.1FPC); check the fold on the first unit.
 - The aluminium box shields the RAK's BLE PCB antenna, so it is stuck inside the printed bottom plate: check pairing with the box closed.
 - The box is IP54: splash and dust resistant, not submersible. Fit the N bulkhead's O-ring and the socket's gasket, and keep the dust cap on.
 
@@ -66,7 +66,7 @@ Each radio is built from RAK's EU868 Meshtastic Starter Kit (the RAK19007 base b
 | End plates | Printed top plate and blank bottom plate | 1 set | ≈ €1 of filament |
 | Power switch | Grayhill 56SD36-01-2-AJN, sealed rotary | 1 | €30 |
 | Knob | [Kilo DDS-50-4-6](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), black metal | 1 | €14 |
-| USB-C | [CAZN E10T-FT3.1-PWF/MT3.1-NWA-0.2FPC](https://www.caznelectrics.com/), IP67 threaded panel socket with a 200 mm FPC to a USB-C plug | 1 | ≈ €15 |
+| USB-C | [CAZN E10T-FT3.1-PWF/MT3.1-NWA-0.1FPC](https://www.caznelectrics.com/), IP67 threaded panel socket with a 100 mm FPC to a USB-C plug | 1 | ≈ €15 |
 | Dust cap | [CAZN E10T-VP-ST](https://www.caznelectrics.com/), threaded, on a strap with a ring | 1 | ≈ €2 |
 | RF pigtail | I-PEX to N female bulkhead, 100–150 mm | 1 | ≈ €6 |
 | Screws and seals | #6 × 1/2" countersunk self-tapping screws, O-ring for the N bulkhead | 8 + 1 | ≈ €3 |
@@ -123,7 +123,7 @@ Hammond's end plates are blank aluminium. The printed top plate carries the ante
 | --- | --- | --- | --- |
 | [hammond1455J\_endplate\_D\_top\_LORA-PWR-USB.stl]({{ '/assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB.stl' | relative_url }}) | Top | N Ø16.3 D-flat, switch Ø6.6 in a Ø14.5 pocket, USB-C Ø16.0 D-flat | O and I beside the knob |
 | [hammond1455J\_endplate\_D\_blank.stl]({{ '/assets/files/lora/hammond1455J_endplate_D_blank.stl' | relative_url }}) | Bottom | Screw holes only; the BLE antenna is stuck inside | None |
-| [hammond1455J\_carrier\_sled\_RAK19007.stl]({{ '/assets/files/lora/hammond1455J_carrier_sled_RAK19007.stl' | relative_url }}) | Carrier sled | 4 × M2.5, countersunk on the cell side; 12 cable-tie slots | None |
+| [hammond1455J\_carrier\_sled\_RAK19007.stl]({{ '/assets/files/lora/hammond1455J_carrier_sled_RAK19007.stl' | relative_url }}) | Carrier sled | 4 × M2.5, countersunk on the cell side; 12 cable-tie slots; a slot for the cell's lead | None |
 
 <div class="stl-grid">
   <figure>
@@ -142,7 +142,10 @@ Hammond's end plates are blank aluminium. The printed top plate carries the ante
 
 Drag a view to turn the plate. Click a file name in the table to download it: binary STL in millimetres, outside face down and ready to slice. On the top plate the N hole is 22.8 mm left of centre and the USB-C hole 22.8 mm right, seen from outside, with both flats on the same edge; the N hole is 16.3 mm with a 15.25 mm flat, and the USB-C hole is CAZN's cutout (Ø15.8 with a 15.0 mm flat) opened to 16.0 and 15.15 mm for printing. Both plates are 77.9 × 26.9 mm with 4 mm corners, so they drop into the pocket of Hammond's bezel (78.13 × 27.13 mm, 4 mm corners) with 0.1 mm to spare all round.
 
-The carrier sled holds the boards and the battery. Print it board side down in PETG or ASA, without supports. The board stands on four 3 mm spacers, held by M2.5 × 8 mm countersunk screws from below and nuts on top, and the cell is foam-taped into the cradle, which takes cells up to about 50 mm wide. The sled is 70 mm long and stops short of both end plates. Its four holes match the RAK19007's mounting holes in RAK's 3D model; they look mirrored in the viewer above because the sled is shown as printed, board side down.
+The carrier sled holds the boards and the battery. Print it board side down in PETG or ASA, without supports. The board stands on four 3 mm spacers, held by M2.5 × 8 mm countersunk screws from below and nuts on top, and the cell is foam-taped into the cradle, which takes cells up to about 50 mm wide. The sled is 96 mm long: it reaches to about 2 mm from the bottom plate and stops short of the connectors on the top plate. The board sits at the bottom end with its USB-C facing the top plate, and the cell's lead comes up through the slot just past it. The sled's four holes match the RAK19007's mounting holes in RAK's 3D model, as the drawing below shows; they look mirrored in the viewer above because the sled is shown as printed, board side down.
+
+![Drawing of the RAK19007 outline from RAK's 3D model laid over the sled's deck: on the left as fitted, board side up with the top plate on the right, all four board holes on the sled's holes and the USB-C facing the top plate; on the right as printed, cradle side up, the same pattern mirrored]({{ '/assets/images/lora/sled-holes.png' | relative_url }})
+The RAK19007's holes on the sled. Hole labels are board coordinates in millimetres, as in RAK's model.
 
 There are three ways to make the end plates:
 
@@ -172,7 +175,7 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 
 - [ ] **Hammond 1455J1201BK** × 1 — [RS](https://ie.rs-online.com/web/p/general-purpose-enclosures/7732953), stock no. 773-2953 (€17.80 ex VAT); black anodised aluminium, 120 × 78 × 27 mm, comes with two aluminium end plates, ABS bezels and screws
 - [ ] **Kilo DDS-50-4-6 metal knob** × 1 — [DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), part 226-4020-ND (€14.44 ex VAT at DigiKey FR); black matte, knurled, arrow on the skirt, 1/8" bore for the Grayhill shaft, two 6-32 set screws
-- [ ] **CAZN E10T-FT3.1-PWF/MT3.1-NWA-0.2FPC USB-C socket** × 1 (+1) — [CAZN](https://www.caznelectrics.com/). IP67 rear-mount socket with a 5/8"-27 thread, a gasket and a nut, and a 200 mm FPC ending in a straight USB-C plug. Take the 0.2FPC: the 100 mm 0.1FPC does not reach the board's USB-C at the far end
+- [ ] **CAZN E10T-FT3.1-PWF/MT3.1-NWA-0.1FPC USB-C socket** × 1 (+1) — [CAZN](https://www.caznelectrics.com/). IP67 rear-mount socket with a 5/8"-27 thread, a gasket and a nut, and a 100 mm FPC ending in a straight USB-C plug. Take the 0.1FPC: the board's USB-C faces the top plate, so the 100 mm ribbon reaches it with its spare length folded flat on the deck; the 200 mm 0.2FPC would leave too much to stow
 - [ ] **CAZN E10T-VP-ST dust cap** × 1 (+1) — [CAZN](https://www.caznelectrics.com/). Screws onto the socket's thread; its strap ring goes under the socket's nut
 - [ ] **#6 × 1/2" countersunk self-tapping screws** (or ST3.5 × 13 countersunk, ISO 7050) × 8 (+4) — any fastener shop; the box's own 3/8" screws are 1.5 mm short with a 3 mm printed plate
 - [ ] **4 M2.5 × 3 mm spacers, 4 M2.5 × 8 mm countersunk screws and 4 M2.5 nuts** × 1 set — any fastener shop. The RAK19007's mounting holes are 2.7 mm in RAK's 3D model, which suits M2.5
@@ -191,16 +194,16 @@ The boards ride on the printed sled, which slides into the board slots along the
 </div>
 
 1. Fit the RAK4631 in the core slot and fix it with its four screws. The other WisBlock slots stay empty.
-2. Put a 3 mm spacer on each of the sled's four holes and lay the RAK19007 on them, its USB-C at the end away from the finger notch. Push an M2.5 × 8 mm countersunk screw up through each hole from the cradle side and tighten a nut on top. The holes are not on a rectangle (one sits 2 mm further into its corner), so the board only fits one way round.
-3. Turn the sled over and foam-tape the flat LiPo into the cradle, against its long wall, with its lead at the finger-notch end.
+2. Put a 3 mm spacer on each of the sled's four holes and lay the RAK19007 on them at the end away from the finger notch, its USB-C facing the notch. Push an M2.5 × 8 mm countersunk screw up through each hole from the cradle side and tighten a nut on top. The holes are not on a rectangle (one sits 2 mm further into its corner), so the board only fits one way round.
+3. Turn the sled over and foam-tape the flat LiPo into the cradle, against its long wall, with its lead at the finger-notch end. Push the lead up through the slot just past the board's USB-C.
 
-![3D view of the RAK stack: the RAK4631 core fitted to the RAK19007 base board, with the two U.FL sockets, USB-C, battery JST and mounting holes labelled]({{ '/assets/images/lora/rak-stack.jpg' | relative_url }})
+![3D view of the RAK stack: the RAK4631 core fitted to the RAK19007 base board, with the two U.FL sockets, the USB-C that faces the top plate, battery JST and mounting holes labelled]({{ '/assets/images/lora/rak-stack.jpg' | relative_url }})
 The RAK4631 core on the RAK19007 base board.
 
 ![Exploded 3D view of the RAK stack: the RAK4631 lifted above the core slot, with its four fixing screws above the holes]({{ '/assets/images/lora/rak-stack-exploded.jpg' | relative_url }})
 The same stack pulled apart: the core plugs onto its slot's connector and is held by four screws.
 
-![3D view of the printed carrier sled: on the left, the RAK19007 on 3 mm spacers with nuts on top, the tongues, cable-tie slots and finger notch; on the right, the sled turned over, with the LiPo sliding into a cradle that has one long wall and countersunk holes]({{ '/assets/images/lora/carrier-sled.jpg' | relative_url }})
+![3D view of the printed carrier sled: on the left, the RAK19007 on 3 mm spacers with nuts on top, the tongues, cable-tie slots, lead slot and finger notch; on the right, the sled turned over, with the LiPo sliding into a cradle that has one long wall and countersunk holes]({{ '/assets/images/lora/carrier-sled.jpg' | relative_url }})
 The printed carrier sled: board side on the left, turned over on the right with the cell going into the open cradle.
 
 #### Top plate and leads
@@ -212,7 +215,7 @@ The printed carrier sled: board side on the left, turned over on the right with 
 
 {: start="4" style="counter-reset: step-counter 3"}
 4. Top plate, seen from outside, left to right: push the N bulkhead through its hole from the inside with its O-ring against the plate, then fit the washer and nut outside. Fit the Grayhill switch from the inside, seated in its pocket, then its nut outside. Push the CAZN USB-C socket through from the inside on its gasket, slip the dust cap's ring over the thread outside, tighten the nut over it and screw the cap on. Line all three D-flats up with the printed flats, on the plate's edge nearest the O and I marks. Splice the battery lead through the switch and set its end stops for a two-position throw.
-5. Hold the top plate a few centimetres from the carrier's top end. Plug the N pigtail into the RAK4631's LoRa U.FL, the battery lead into the RAK19007's JST socket and the BLE antenna into the RAK4631's BLE U.FL. Run the CAZN ribbon along the deck beside the board, round the far end of the sled, and push its plug into the RAK19007's USB-C; fold the spare length flat on the deck.
+5. Hold the top plate a few centimetres from the carrier's top end. Plug the N pigtail into the RAK4631's LoRa U.FL, the battery lead into the RAK19007's JST socket and the BLE antenna into the RAK4631's BLE U.FL. Fold the CAZN ribbon's spare length flat on the deck between the board and the top plate, give it a half twist across the deck and push its plug into the RAK19007's USB-C, which faces the top plate.
 
 #### Closing the box
 
@@ -226,7 +229,7 @@ The printed carrier sled: board side on the left, turned over on the right with 
 7. Fit Hammond's bezel over the top end, then the top plate with four #6 × 1/2" countersunk screws. Push the Kilo knob onto the switch shaft with its arrow at O and tighten one set screw on the shaft flat, then screw the TD.95 blade onto the N bulkhead by hand.
 8. At the bottom end, peel the BLE antenna's backing and stick it inside the blank bottom plate, then fit the bezel and the plate with its four screws.
 
-![3D view of the layout inside the box with the top wall cut away: the printed sled in the board slots, the pigtail from the N bulkhead, the battery lead through the switch, the CAZN USB-C socket on the top plate with its ribbon running along the deck to the board's USB-C, and the BLE antenna stuck inside the blank bottom plate]({{ '/assets/images/lora/enclosure-layout.jpg' | relative_url }})
+![3D view of the layout inside the box with the top wall cut away: the printed sled in the board slots, the pigtail from the N bulkhead, the battery lead through the switch, the CAZN USB-C socket on the top plate with its ribbon folded flat on the deck and twisted into the board's USB-C, the board at the bottom end, and the BLE antenna stuck inside the blank bottom plate]({{ '/assets/images/lora/enclosure-layout.jpg' | relative_url }})
 The layout with the top wall cut away. The top plate is on the right, the bottom plate on the left.
 
 ![3D view of closing the box: the carrier sliding into the board slots from the top end, the top plate pulled forward on its pigtail, battery lead and USB-C ribbon, and the blank bottom plate pulled away with the BLE antenna inside it]({{ '/assets/images/lora/final-assembly.jpg' | relative_url }})
@@ -442,7 +445,7 @@ One EUD comes to roughly €140 in parts, against $275 for an assembled 900 MHz 
 | Kilo DDS-50-4-6 metal knob | 1 | €14.44 | €14 |
 | Flat LiPo \~3,000 mAh with PCM and JST PH | 1 | €12 (estimate) | €12 |
 | Pigtail, I-PEX to N female bulkhead | 1 | €6 (estimate) | €6 |
-| CAZN E10T-FT3.1-PWF/MT3.1-NWA-0.2FPC USB-C socket | 1 | €15 (estimate) | €15 |
+| CAZN E10T-FT3.1-PWF/MT3.1-NWA-0.1FPC USB-C socket | 1 | €15 (estimate) | €15 |
 | CAZN E10T-VP-ST dust cap | 1 | €2 (estimate) | €2 |
 | Countersunk screws and O-rings | 1 set | €2.50 | €3 |
 | Sled hardware (spacers, M2.5 screws and nuts) and JST PH lead pair | 1 set | €4 (estimate) | €4 |
