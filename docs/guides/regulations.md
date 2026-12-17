@@ -34,7 +34,7 @@ ERP check, used for every antenna choice:
 ERP (dBm) = TX power (dBm) + antenna gain (dBi) − cable loss (dB) − 2.15
 ```
 
-- LoRa EUD with the Taoglas TI.89.B: 22 dBm + 2 dBi − 0.3 dB − 2.15 ≈ 21.6 dBm ERP, under the 27 dBm limit. On the RAK4631's 22 dBm, antennas up to about 7 dBi stay legal.
+- LoRa EUD with the Taoglas TD.95.6H31: 22 dBm + 1.33 dBi − 0.3 dB − 2.15 ≈ 20.9 dBm ERP, under the 27 dBm limit. On the RAK4631's 22 dBm, antennas up to about 7 dBi stay legal.
 
 Preset airtime matters because of the 10% limit: SHORT\_FAST moves about 10.9 kbps and MEDIUM\_FAST about 3.5 kbps, against 1.1 kbps for the default LONG\_FAST ([preset table](https://d-central.tech/fr/meshtastic-modem-presets/)). A faster preset means shorter packets, more messages per hour, and less range per hop.
 

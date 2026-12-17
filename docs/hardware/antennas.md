@@ -21,10 +21,10 @@ This procurement survey (December 2026) compares Taoglas, Southwest Antennas (SW
 
 Taoglas covers every band here for €4–€51 a piece. Southwest Antennas (SWA) is rugged but costs US$150–525 and is mostly built for the US 902–928 MHz band.
 
-- **LoRa / HaLow:** on an N mount, the Alfa AOA-868-5ACM, then the Taoglas Meteor FW.86.B.NTY.M and TD.95.6H31 Blade. On an SMA socket, the Taoglas TI.89.B used in the [LoRa build]({% link docs/builds/lora.md %}), or the Meteor FW.86.B.SMA.M.
+- **LoRa / HaLow:** on an N mount, the Alfa AOA-868-5ACM, then the Taoglas Meteor FW.86.B.NTY.M and the TD.95.6H31 Blade used in the [LoRa build]({% link docs/builds/lora.md %}). On an SMA socket, the Meteor FW.86.B.SMA.M or the Taoglas TI.89.B.
 - **Wi-Fi:** Taoglas FW.24.SMA.M Meteor for 2.4 GHz, a weatherproof SMA flexible whip; the TU.66.3131 if you also need 5 GHz.
 - **Bluetooth:** Taoglas GW.15.2113 indoors, or the FW.24.SMA.M Meteor outdoors; both are SMA.
-- **GPS:** the Waveshare Q23 (L1/L2/L5, US$15.99) is the cheapest active pick; the [LoRa build]({% link docs/builds/lora.md %}) uses the passive Taoglas TS.15.0111, which needs no bias, and the TS.16.0111 is its active version.
+- **GPS:** the Waveshare Q23 (L1/L2/L5, US$15.99) is the cheapest active pick; the passive Taoglas TS.15.0111 needs no bias, and the TS.16.0111 is its active version.
 - **ADS-B (RIDAR):** the Taoglas PC1900 plugs straight into the ADSBee 1090U's U.FL inside a plastic case (€3.43 at Mouser FR). Outside, use the ADSBee maker's IP67 sleeve dipole on an SMA bulkhead.
 
 Prices are per piece at quantity 1, ex VAT, from EU distributor listings in December 2026. SWA prices are US list prices before shipping and import duty.
@@ -33,13 +33,13 @@ Prices are per piece at quantity 1, ex VAT, from EU distributor listings in Dece
 
 ### N-type mount
 
-These screw straight onto an N-female bulkhead. The Alfa is the pick: 5 dBi, compact and cheap. The Meteor is the tough flexible whip, but needs a metal ground plane. The Blade needs no ground plane, at lower gain. All three are N-male.
+These screw straight onto an N-female bulkhead. The Alfa is the pick: 5 dBi, compact and cheap. The Meteor is the tough flexible whip, but needs a metal ground plane. The Blade needs no ground plane, at lower gain, which suits the small box of the [LoRa build]({% link docs/builds/lora.md %}). All three are N-male.
 
 | Pick | Part | Coverage, gain, size | Price (ex VAT, qty 1) |
 | --- | --- | --- | --- |
 | **Recommended** | [Alfa AOA-868-5ACM](https://www.alfa.com.tw/products/aoa-868-5acm) | 863–870 MHz omni, 5 dBi, 180 × 22 mm | €8.58 ([Getic](https://www.getic.com/product/alfa-lora-halow-antenna-868mhz-5-dbi), VAT status not shown) |
 | 2nd | [Taoglas FW.86.B.NTY.M Meteor](https://www.digikey.gr/en/products/detail/taoglas-limited/FW-86-B-NTY-M/7035227) | Same 868 MHz whip, 3.5 dBi listed, 243 mm, IP67 | €18.11 (DigiKey GR) |
-| 3rd | [Taoglas TD.95.6H31 Blade](https://www.digikey.ie/en/products/detail/taoglas-limited/TD-95-6H31/13534304) | 868/915 MHz dipole, 1.33 dBi, 57% efficiency, 228 mm, IP67 | €14.21 (DigiKey IE) |
+| 3rd | [Taoglas TD.95.6H31 Blade](https://www.digikey.ie/en/products/detail/taoglas-limited/TD-95-6H31/13534304) (used in the LoRa build) | 868/915 MHz dipole, 1.33 dBi, 57% efficiency, 228 mm, IP67 | €14.21 (DigiKey IE) |
 
 Before ordering:
 
@@ -53,7 +53,7 @@ For radios with an SMA-female socket. The Meteor SMA and the TI.89.B are the top
 | Pick | Part | Coverage, gain, size | Price (ex VAT, qty 1) |
 | --- | --- | --- | --- |
 | **Recommended** | [Taoglas FW.86.B.SMA.M Meteor](https://www.digikey.it/en/products/detail/taoglas-limited/FW-86-B-SMA-M/6362785) | 850–890 MHz flexible whip monopole, 2.82 dBi and over 70% efficiency on a 30 × 30 cm ground plane, 240 mm, IP65 | €14.10 (DigiKey IT) |
-| **Recommended** | [Taoglas TI.89.B](https://www.mouser.li/new/taoglas/taoglas-ti-89-b-antennas) (new, used in the LoRa build) | 860–930 MHz dipole, 1.8–2.07 dBi listed, Ø13 × 180 mm, IP67; also sold in white | Not listed yet |
+| **Recommended** | [Taoglas TI.89.B](https://www.mouser.li/new/taoglas/taoglas-ti-89-b-antennas) (new) | 860–930 MHz dipole, 1.8–2.07 dBi listed, Ø13 × 180 mm, IP67; also sold in white | Not listed yet |
 | Alternate | [Taoglas TI.82.A113](https://www.taoglas.com/product/860-870mhz-ip67-terminal-antenna-smam-hinged-2/) | 862–874 MHz hinged terminal antenna, 86.3% efficiency and 2.0 dBi in free space (straight), 84–88% and up to 2.98 dBi on a 15 × 9 cm ground plane, 203 mm, IP67 | Not listed yet; the TI.84.A113 is €9.92 (RS BE) as a fallback |
 | Alternate | [Taoglas FW.79.SMA.A Meteor](https://www.mouser.co.uk/taoglas-fw-79-meteor-antennas) (new) | 700–930 MHz flexible monopole, 1.54–3.25 dBi peak across its bands, overmoulded polyurethane, IP67 | €15.72 (Mouser BE) |
 | Alternate | [Taoglas GSK.868.A.1E1 gooseneck](https://www.taoglas.com/product/gsk-868-ism-lora-868-mhz-flexible-gooseneck-antenna/) | 862–874 MHz omni dipole on a flexible gooseneck, 92.2% efficiency, 1.77 dBi peak, 370 mm long, Ø18 mm, 126 g, IP68 | Not listed yet |
@@ -113,7 +113,7 @@ Avoid the tiny Taoglas GW.26 monopole: it measured 35.6% efficiency and 0.99 dBi
 
 ## GPS / GNSS
 
-The Waveshare Q23 is the cheapest option here at US$15.99, and the only screw-on antenna covering L1, L2 and L5. The Taoglas TS.16.0111 is the closest Taoglas equivalent, but it is L1 only and costs over 3× as much. The [LoRa build]({% link docs/builds/lora.md %}) uses the passive TS.15.0111, so the RAK12501 does not have to power the antenna.
+The Waveshare Q23 is the cheapest option here at US$15.99, and the only screw-on antenna covering L1, L2 and L5. The Taoglas TS.16.0111 is the closest Taoglas equivalent, but it is L1 only and costs over 3× as much.
 
 All four have an SMA-male connector and screw straight onto an SMA-female socket.
 
@@ -121,7 +121,7 @@ All four have an SMA-male connector and screw straight onto an SMA-female socket
 | :-: | --- | --- | --- |
 | **Recommended** | [Waveshare Q23 GNSS Helical Antenna](https://www.waveshare.com/gnss-helical-antenna.htm?sku=35087) | Active quadrifilar helix, GPS L1/L2/L5 plus BDS, GLONASS and Galileo; 2 dB antenna gain, 28 dB LNA, noise figure < 1.5 dB; 56 × 23 mm, IP67 | US$15.99 (Waveshare) |
 | Alternate | [Taoglas TS.16.0111 Accura](https://www.digikey.it/en/products/detail/taoglas-limited/TS-16-0111/22470063) | Active GPS/GLONASS/Galileo/BeiDou L1 plus L-band, direct mount, IP67 | €50.58 (DigiKey IT) |
-| Alternate | [Taoglas TS.15.0111](https://www.digikey.at/en/products/detail/taoglas-limited/TS-15-0111/22470051) (used in the LoRa build) | Passive version of the TS.16: GPS L1, Galileo E1, GLONASS G1, BeiDou B1 plus L-band | €50.63 (DigiKey AT) |
+| Alternate | [Taoglas TS.15.0111](https://www.digikey.at/en/products/detail/taoglas-limited/TS-15-0111/22470051) | Passive version of the TS.16: GPS L1, Galileo E1, GLONASS G1, BeiDou B1 plus L-band | €50.63 (DigiKey AT) |
 |  | [SWA 1027-010](https://southwestantennas.com/gps-antennas/gps-passive-l1/1027-010) | Passive GPS L1 (±10.23 MHz) quadrifilar helix, +1.5 dBic, sealed 3.42 in gooseneck, waterproof to 20 m | US$261 list (SWA) |
 
 Before ordering:
@@ -165,8 +165,8 @@ Also:
 
 ## Connector discipline and testing
 
-- Standardise one connector per role across the team's radios, and label each bulkhead. The LoRa build uses plain SMA female for both LoRa and GNSS; label anything RP-SMA and keep it out of the kit.
-- Fit each bulkhead from the inside with an O-ring under the nut. The [LoRa build]({% link docs/builds/lora.md %})'s printed plate is 3 mm thick, thinned to 2 mm around each SMA so its short thread reaches the nut.
+- Standardise one connector per role across the team's radios, and label each bulkhead. The LoRa build uses an N-female bulkhead for LoRa; label anything RP-SMA and keep it out of the kit.
+- Fit each bulkhead from the inside, with its O-ring between the body and the plate and the nut outside. The [LoRa build]({% link docs/builds/lora.md %})'s printed plate is 3 mm thick, well within the N bulkhead's thread length.
 - Wear the antenna vertical and above shoulder height; the body absorbs strongly at 868 MHz.
 - Keep the GPS patch facing the sky under 2 mm or less of plastic, at least 20 mm from the LoRa feed.
 
