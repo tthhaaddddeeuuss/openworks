@@ -184,7 +184,7 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 
 ### Assembly
 
-The boards ride on the printed sled, which slides into the board slots along the box's side walls, with the flat LiPo in the cradle under it. The two 3D viewers below show steps 4 and 5, and steps 7 and 8. Click a step number to change step, drag to turn, scroll or pinch to zoom, and tick or untick "Exploded view" to pull the parts apart or put them together; [open the viewer full screen]({{ '/assets/mockups/lora-assembly/' | relative_url }}). The pictures show the same build with labels. The RAK boards, the Grayhill switch, the Taoglas antenna and the Hammond box are their makers' own 3D models; the Kilo knob, the CAZN socket and its dust cap are drawn from their drawings; the N bulkhead, the cell, the leads, nuts and spacers are approximate.
+The boards ride on the printed sled, which slides into the board slots along the box's side walls, with the flat LiPo in the cradle under it. The two 3D viewers below show step 4, and steps 7 and 8. Click a step number to change step, drag to turn, scroll or pinch to zoom, and tick or untick "Exploded view" to pull the parts apart or put them together; [open the viewer full screen]({{ '/assets/mockups/lora-assembly/' | relative_url }}). The pictures show the same build with labels. The RAK boards, the Grayhill switch, the Taoglas antenna and the Hammond box are their makers' own 3D models; the Kilo knob, the CAZN socket and its dust cap are drawn from their drawings; the N bulkhead, the cell, the leads, nuts and spacers are approximate.
 
 #### Carrier sled
 
@@ -203,7 +203,7 @@ The printed carrier sled: board side on the left, turned over on the right with 
 
 #### Top plate and leads
 
-<iframe id="lora-asm-2" src="{{ '/assets/mockups/lora-assembly/' | relative_url }}?v=2&amp;embed" class="asm-mockup" title="3D assembly steps 4 and 5: the top plate and its leads" loading="lazy"></iframe>
+<iframe id="lora-asm-2" src="{{ '/assets/mockups/lora-assembly/' | relative_url }}?v=2&amp;embed" class="asm-mockup" title="3D assembly step 4: the top plate" loading="lazy"></iframe>
 <div class="mockup-controls" data-mockup-frame="lora-asm-2">
   <label><input type="checkbox" data-target="explode" checked> Exploded view</label>
 </div>

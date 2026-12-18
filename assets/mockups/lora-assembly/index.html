@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LoRa radio assembly, step by step</title>
 <style>
-/* Wordless, step-by-step assembly of the LoRa radio: ?v=2 the top plate and its leads (steps 4-5), ?v=3 closing the
-   box (steps 7-8). ?v=2 opens pulled apart, ?v=3 put together; the page around it drives the hidden #explode checkbox.
+/* Wordless, step-by-step assembly of the LoRa radio: ?v=2 the top plate (step 4), ?v=3 closing the box (steps 7-8).
+   ?v=2 opens pulled apart, ?v=3 put together; the page around it drives the hidden #explode checkbox.
    Same white bench, light, angle and matt finish as the end-plate and box mock-ups. */
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff;overflow:hidden;font:13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#27262b}
@@ -238,18 +238,12 @@ function s4(){const t=topAsm(0),root=grp(t.g),moves=[];
   moves.push(mv(t.n.body,V(0,0,-30),V(0,0,14)),mv(t.n.nut,V(0,0,22),V(0,0,0)),mv(t.sw,V(0,0,-30),V(0,0,13.8)),mv(t.sn,V(0,0,18),V(0,0,0)),
     mv(t.u.body,V(0,0,-30),V(0,0,9.8)),mv(t.c.ring,V(0,0,13)),mv(t.u.nut,V(0,0,26),V(0,0,1)),mv(t.c.cap,V(0,0,42),V(0,0,4.9)));
   return{root,moves,badges:[],leads:[strapLead(t)],dir:V(.5,.52,.69)}}
-// 5. Leads into the boards, the top plate held beyond the carrier's top end: N pigtail into the LoRa U.FL, battery lead
-// into the JST, FPC plug into the USB-C (facing the top plate), the BLE antenna into its U.FL.
-function s5(){const car=carrier(),P=plugs(car),top=topAsm(PIN+14),ant=bleAntenna();
-  ant.position.set(-84,-2,-8);ant.rotation.set(0,-.25,1.35);car.add(ant);
+// 7. Top bezel, plate and four screws; the knob on the switch shaft; the TD.95 blade onto the N jack. The bottom end is
+// shown already closed, as step 8 leaves it: bezel, blank plate, its screws and the BLE antenna stuck inside.
+function s7(){const car=carrier(),P=plugs(car),top=topAsm(),bz=bezel(1),{kn,lo}=extras(top.pg),sc=screws(top.pg);
   const plug=plugAt(USBQ,V(1,0,0));car.add(plug);
-  const root=grp(car,top.g),moves=[mv(P.lo,V(0,14,0),V(0,0,0)),mv(P.ble,V(0,14,0),V(0,0,0)),mv(P.jst,V(0,16,0),V(0,-5.6,0)),mv(plug,V(6,8,0),V(0,0,0))];
-  return{root,moves,badges:[],leads:[topLeads(car,top,P),bleLead(ant,P),fpcLead(top.parts.usb,plug,car),strapLead(top)],dir:V(.42,.74,.53)}}
-// 7. Top bezel, plate and four screws; the knob on the switch shaft; the TD.95 blade onto the N jack.
-function s7(){const car=carrier(),P=plugs(car),top=topAsm(),bz=bezel(1),{kn,lo}=extras(top.pg),sc=screws(top.pg),ant=bleAntenna();
-  ant.position.set(-84,-2,-8);ant.rotation.set(0,-.25,1.35);car.add(ant);
-  const plug=plugAt(USBQ,V(1,0,0));car.add(plug);
-  const root=grp(body(),car,bz,top.g);
+  const bot=plate(-1,-PIN),ant=bleAntenna();screws(bot.pg);ant.position.set(-8,0,-3.2);bot.pg.add(ant);
+  const root=grp(body(),car,bz,top.g,bezel(-1),bot.g);
   const moves=[mv(bz,V(11,0,0)),mv(top.g,V(26,0,0)),mv(kn,V(0,0,26),V(0,0,2.6)),mv(lo,V(0,0,44),V(0,0,10.4))];
   lo.userData.fit=[V(-11,-11,10),V(11,11,10),V(-11,11,58),V(11,-11,58)];
   sc.forEach(s=>moves.push(mv(s,V(0,0,38),V(0,0,-12.7))));
@@ -264,7 +258,7 @@ function s8(){const car=carrier(),P=plugs(car),top=topAsm(),{kn,lo}=extras(top.p
   lo.userData.fit=[V(-11,-11,10),V(11,11,10),V(-11,11,34),V(11,-11,34)];
   return{root,moves,badges:[{o:sc[3],a:V(0,-7,0),t:'4×'}],leads:[topLeads(car,top,P),bleLead(ant,P),fpcLead(top.parts.usb,plug,car),strapLead(top)],dir:V(-.52,.6,.62)}}
 
-const STEPS={2:[[4,s4],[5,s5]],3:[[7,s7],[8,s8]]}[VIEW];
+const STEPS={2:[[4,s4]],3:[[7,s7],[8,s8]]}[VIEW];
 
 // ---------- framing ----------
 const v=new THREE.Vector3(),tgt=new THREE.Vector3(),right=new THREE.Vector3(),up=new THREE.Vector3(),bb=new THREE.Box3(),tmp=new THREE.Box3();
