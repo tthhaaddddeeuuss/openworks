@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- LoRa variant, bottom USB-C: the 3D views. Serve the repository root (python3 -m http.server 8771) and open
+     /variants/lora-bottom-usbc/source/scene.html?view=out | inside | side | parts. render.cjs saves them to ../images. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bottom end plate: Amphenol MUSBR-M5C1</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;font:15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f}
+canvas{display:block;width:100%;height:100%}
+#ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.lb{position:absolute;width:262px;font-size:14px;line-height:1.3;box-sizing:border-box;padding:4px 8px;background:rgba(255,255,255,.94);border-radius:5px}
+.lb.L{text-align:right}
+.lb b{font-weight:600}
+.lb .n{display:inline-block;min-width:17px;height:17px;border-radius:9px;background:#ff7a1a;color:#fff;font-size:11.5px;font-weight:700;text-align:center;line-height:17px;margin-right:5px}
+#ttl{position:absolute;left:26px;top:18px;font-size:21px;font-weight:600}
+#sub{position:absolute;left:26px;top:48px;font-size:14px;color:#55535a;max-width:740px}
+#ft{position:absolute;left:18px;bottom:10px;font-size:12px;color:#77757c;background:rgba(255,255,255,.92);padding:3px 8px;border-radius:4px}
+</style>
+<script type="importmap">{"imports":{"three":"../../../assets/mockups/lib/three-0.160.0/build/three.module.js","three/addons/":"../../../assets/mockups/lib/three-0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<svg id="ov"></svg>
+<div id="ttl"></div><div id="sub"></div>
+<div id="ft">Plate and connector are exact (Amphenol's STEP). The carrier board, plug and its pigtail are drawn to typical sizes; the sled and cell are only blocked in.</div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {fetchSTL,printMaterial,addLights,MATT} from '../../../assets/mockups/lib/stl.js';
+const q=new URLSearchParams(location.search),VIEW=q.get('view')||'out';
+// ---------- box coordinates (Hammond): x across as seen from outside the bottom end, y up, z out of the box ----------
+const Z0=1.4,OUTER=4.4;
+// assembly-viewer world (X along the box, top plate at +X; Y up; Z across) -> box coordinates: (Z, Y, -X - 60)
+const SO=-.938,DECK=2,BY=SO+3,XE=-34;             // sled board face, deck, RAK19007 underside; RAK19007 USB-C end at X -34
+const UX=-3.32,UY=BY+2.3,UZ=-25.2;                 // RAK19007 USB-C: axis x, y; its mouth at z
+const PADS=[[-4.5,'VBUS',0xd2372d],[-1.5,'D−',0xf1efe7],[1.5,'D+',0x2f9a4a],[4.5,'GND',0x18181a]],PADY=-5.8;
+// carrier board parallel to the plate, on the connector's two rear bosses (connector z -12.25 -> box -10.55), parts and pads on its back
+const PCB={x:12,y0:-8,y1:8,z0:-12.15,z1:-10.55};
+
+const cv=document.getElementById('cv'),W=innerWidth,H=innerHeight;
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(devicePixelRatio);renderer.setSize(W,H,false);renderer.localClippingEnabled=true;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(22,W/H,1,3000);
+addLights(scene);
+const S=(c,o={})=>new THREE.MeshStandardMaterial({color:c,...MATT,...o});
+const M={plate:printMaterial(),box:S(0x26262a),bezel:S(0x121214),zinc:S(0xb9bcc1,{metalness:.55,roughness:.38}),
+ pin:S(0xd8b860,{metalness:.6,roughness:.3}),pcb:S(0x2f6b45,{roughness:.5}),tin:S(0xd0d3d8,{metalness:.6,roughness:.3}),
+ chip:S(0x1a1a1c,{roughness:.45}),res:S(0x2a2a2c,{roughness:.5}),mold:S(0x1d1d20,{roughness:.5}),steel:S(0xc4c7cb,{metalness:.45,roughness:.36}),
+ screw:S(0x1c1c1f,{metalness:.55,roughness:.32}),slot:new THREE.MeshBasicMaterial({color:0}),
+ print:S(0x3a3a3e),cell:S(0x8f9aa5,{metalness:.35,roughness:.45}),nylon:S(0xe9e5d8,{roughness:.6}),ble:S(0x8a6a2e,{metalness:.4,roughness:.45})};
+const grp=(...a)=>{const G=new THREE.Group();a.forEach(x=>G.add(x));return G};
+const mesh=(geo,mat)=>new THREE.Mesh(geo,mat);
+function box(x0,x1,y0,y1,z0,z1,mat){const m=mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);return m}
+function rrZ(w,h,r,z0,z1,mat,x=0,y=0){const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);
+  s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
+  const m=mesh(new THREE.ExtrudeGeometry(s,{depth:z1-z0,bevelEnabled:false,curveSegments:10}),mat);m.position.set(x,y,z0);return m}
+function cylZ(r0,r1,z0,z1,mat,x=0,y=0,seg=40){const m=mesh(new THREE.CylinderGeometry(r1,r0,z1-z0,seg),mat);m.rotation.x=Math.PI/2;m.position.set(x,y,(z0+z1)/2);return m}
+function cylY(r,y0,y1,mat,x=0,z=0,seg=32){const m=mesh(new THREE.CylinderGeometry(r,r,y1-y0,seg),mat);m.position.set(x,(y0+y1)/2,z);return m}
+function ringY(r0,r1,y0,y1,mat,x,z){const s=new THREE.Shape();s.absarc(0,0,r1,0,Math.PI*2);const p=new THREE.Path();p.absarc(0,0,r0,0,Math.PI*2,true);s.holes.push(p);
+  const m=mesh(new THREE.ExtrudeGeometry(s,{depth:y1-y0,bevelEnabled:false,curveSegments:24}),mat);m.rotation.x=-Math.PI/2;m.position.set(x,y0,z);return m}
+function tube(pts,r,mat){return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'centripetal'),48,r,12,false),mat)}
+
+// ---------- load ----------
+const gltf=new GLTFLoader();
+const glb=n=>gltf.loadAsync('../../../assets/mockups/models/'+n+'.glb').then(g=>{g.scene.traverse(o=>{if(o.isMesh){o.material.side=THREE.DoubleSide;
+  if(o.material.name.startsWith('silk')){o.material.polygonOffset=true;o.material.polygonOffsetFactor=-2;o.material.polygonOffsetUnits=-8}}});return g.scene});
+const [gPlate,gConn,gPins,gExt,gBez,rak19007,rak4631]=await Promise.all([fetchSTL('../models/plate_MUSBR-M5C1.stl'),fetchSTL('../models/MUSBR-M5C1.stl'),fetchSTL('../models/MUSBR-M5C1_pins.stl'),
+  fetchSTL('../../../assets/mockups/models/hammond1455J_extrusion_120mm.stl'),fetchSTL('../../../assets/mockups/models/hammond1455J_bezel.stl'),glb('rak19007'),glb('rak4631')]);
+
+// ---------- parts ----------
+const G={};
+// Hammond's extrusion and the bottom end's bezel
+G.box=grp(mesh(gExt,M.box),mesh(gBez,M.bezel));G.box.children[0].position.z=-60;
+// the printed plate and the BLE antenna stuck inside it, upright beside the connector
+G.plate=grp(mesh(gPlate,M.plate),box(22,30,-11.9,11.9,Z0-.4,Z0,M.ble));
+// two M2.5 x 6 countersunk screws (90 deg, head 4.7), flush with the face, into the flange's threads
+function csk(x){const h=grp(cylZ(1.25,2.35,OUTER-1.1,OUTER-.02,M.screw,x,0,36),cylZ(1.25,1.25,-1.6,OUTER-1.1,M.screw,x,0,20));
+  for(const a of[0,Math.PI/2]){const s=box(x-1.5,x+1.5,-.2,.2,OUTER-.5,OUTER+.001,M.slot);s.rotation.z=a;s.position.x=x;h.add(s)}return h}
+G.screws=grp(csk(-9.25),csk(9.25));
+// the connector (Amphenol's model) soldered to its carrier board: 2 x 5.1 kOhm on CC1/CC2, an ESD array, 4 pads
+const conn=grp(mesh(gConn,M.zinc),mesh(gPins,M.pin));
+const pcb=box(-PCB.x,PCB.x,PCB.y0,PCB.y1,PCB.z0,PCB.z1,M.pcb);
+const parts=grp();const bk=PCB.z0;                       // back face of the board
+for(const x of[-8,8])parts.add(box(x-.8,x+.8,-5.4,-4.6,bk-.45,bk,M.res),box(x-.8,x-.55,-5.4,-4.6,bk-.46,bk,M.tin),box(x+.55,x+.8,-5.4,-4.6,bk-.46,bk,M.tin));
+parts.add(box(4.55,7.45,3.7,5.3,bk-1.1,bk,M.chip));
+for(const [x] of PADS)parts.add(box(x-1,x+1,PADY-1.3,PADY+1.3,bk-.04,bk,M.tin));
+G.conn=grp(conn,pcb,parts);
+// right-angle USB-C plug in the RAK19007, cable down, four wires to the pads
+const plug=grp(box(UX-4.12,UX+4.12,UY-1.2,UY+1.2,UZ-6.65,UZ,M.steel),rrZ(10.8,6.2,1.8,UZ+.2,-14.6,M.mold,UX,UY),
+  cylY(2.3,UY-3.1-1.6,UY-3.1,M.mold,UX,-16.6),cylY(1.75,-.4,UY-4.7,M.mold,UX,-16.6));
+const wires=grp();PADS.forEach(([x,,c],i)=>{const xs=UX+(i-1.5)*.75;
+  wires.add(tube([[xs,-.3,-16.6],[(xs+x)/2,-3.6,-15.6],[x,PADY+.2,PCB.z0-.5]],.42,S(c,{roughness:.5})));
+  wires.add(cylZ(.75,.75,PCB.z0-.35,PCB.z0,M.tin,x,PADY+.2,16))});
+G.plug=grp(plug,wires);
+// RAK19007 + RAK4631, turned back so the USB-C faces the bottom plate; on 3 mm spacers on a blocked-in sled, the cell under it
+const Wd=new THREE.Group();Wd.rotation.y=Math.PI/2;Wd.position.z=-60;      // assembly world -> box coordinates
+const k=grp(rak19007,rak4631);rak4631.position.set(56.91,20.5,3.2);k.rotation.x=-Math.PI/2;const st=grp(k);st.position.set(XE,BY,15);Wd.add(st);
+for(const [X,Z] of[[-30,11],[-30,-11],[22,11],[24,-13]]){const sp=ringY(1.35,2.5,SO,BY,M.nylon,0,0);sp.position.set(X,SO,Z);Wd.add(sp)}
+Wd.add(box(-38,32,SO-DECK,SO,-37,37,M.print),box(-38,32,SO-10,SO-DECK,35,37,M.print),box(-38,32,SO-10,SO-DECK,-37,-35,M.print),box(-34,26,SO-10,SO-DECK,-20,20,M.cell));
+G.rak=grp(Wd);
+for(const g of Object.values(G))scene.add(g);
+
+// ---------- views ----------
+const V={
+ out:{ttl:'Bottom end plate with the Amphenol MUSBR-M5C1, centred',sub:'Rugged USB-C, IP67, zinc die-cast, vertical PCB mount (DigiKey MUSBRM5C1M0). Its nose and both screw heads are level with the face of the printed plate; nothing else on this end.',
+  reg:[-39,39,-13.5,13.5,-6,4.4],dir:[.42,.30,.86],
+  det:{kind:'front',c:[0,0],w:25,t:'The connector face, straight on'},
+  L:[['<b>Nose level with the plate face</b>: 10 × 5 mm, in Amphenol\'s 10.55 × 5.55 mm cut-out',[-3.5,2.5,4.4],'L',.30],
+     ['<b>Two countersunk M2.5 screws</b>, flush, 18.5 mm apart, into the flange\'s threads',[-9.25,0,4.4],'L',.55],
+     ['<b>Any USB-C cable</b>; the gasket behind the plate keeps the box sealed with or without one',[2.6,0,4.4],'R',.24],
+     ['Printed plate, 3 mm; 1.4 mm between each countersink and the opening',[24,-6,4.4],'L',.78]]},
+ inside:{ttl:'From inside: what connects it to the RAK board',sub:'Box cut open above the boards. The connector sits on a small carrier board parallel to the plate; a four-wire pigtail with a right-angle USB-C plug goes into the RAK19007, turned back to face this end.',
+  reg:[-24,24,-8,8,-40,4.4],dir:[.30,.82,-.50],clip:[[0,-1,0,6.2]],clipOnly:['box'],
+  L:[['<b>Connector</b>: two screws through the plate into its flange; gasket on the floor of a 0.8 mm pocket',[8,2.94,-5],'L',.24],
+     ['BLE antenna, upright beside the connector',[26,2,1.0],'L',.40],
+     ['<b>Carrier board</b>, 24 × 16 mm, parallel to the plate: the connector\'s tails, 2 × 5.1 kΩ on CC1/CC2, a USB ESD array',[10.5,-3,PCB.z0],'L',.56],
+     ['<b>Four pads</b> on its back: VBUS, D−, D+, GND',[4.5,PADY-1,PCB.z0-.05],'L',.74],
+     ['<b>Right-angle USB-C plug</b>, four-wire pigtail, D+/D− twisted, about 4 cm',[UX+5.4,UY+2.5,-20],'R',.36],
+     ['<b>RAK19007, turned back</b>: its USB-C now faces the bottom plate',[-9,BY+1.7,-36],'R',.60],
+     ['<b>Sled and cell</b> moved about 39 mm toward the top plate; the sled shortened',[-31,SO,-62],'R',.84]]},
+ side:{ttl:'Section through the plug, from the side',sub:'',reg:[-12.2,12.2,-12,9,-40,4.4],dir:[-1,.0,0.0001],clip:[[1,0,0,3.32]],
+  det:{kind:'side',c:[2.2,1.6],w:10,t:'The face: nose, plate and gasket (×3)'},
+  L:[['<b>Nose level with the plate face</b>',[UX,2.5,4.4],'R',.30],
+     ['Gasket and flange in the 0.8 mm pocket',[UX,3.9,1.9],'R',.45],
+     ['Carrier board, 1.6 mm, parallel to the plate on the connector\'s tails',[UX,-6.5,-11.35],'L',.62],
+     ['Plug in the RAK19007\'s USB-C; cable down to the pads',[UX,UY,-20],'L',.30],
+     ['RAK19007 on 3 mm spacers',[UX,BY+.8,-34],'L',.18],
+     ['Sled deck and cell',[UX,-6,-34],'L',.80]]},
+ parts:{ttl:'What it takes',sub:'Exploded along the connector axis; box, sled and cell left out.',
+  reg:[-24,24,-10,10,-84,22],dir:[.80,.42,.42],explode:true,
+  L:[['<span class="n">1</span><b>Printed bottom plate</b>: 0.8 mm pocket inside, 10.55 × 5.55 mm cut-out, two countersunk holes',[-30,8,4.4],'L',.30],
+     ['<span class="n">2</span><b>2 countersunk screws</b>, M2.5 × 6, 90°',[9.25,-2,20.4],'L',.66],
+     ['<span class="n">3</span><b>Amphenol MUSBR-M5C1</b> (MUSBRM5C1M0), vertical, panel gasket fitted',[8,4.4,-15],'R',.56],
+     ['<span class="n">4</span><b>Carrier board</b>, 2 × 5.1 kΩ, USBLC6-2SC6, four pads, soldered to its tails',[11,-7,PCB.z0-16],'R',.74],
+     ['<span class="n">5</span><b>Right-angle USB-C plug with a four-wire pigtail</b>',[UX+5.4,UY+5,-48],'R',.40],
+     ['<span class="n">6</span><b>RAK19007 + RAK4631</b>, turned back: USB-C toward this end',[0,8,-84],'R',.22]]}}[VIEW];
+document.getElementById('ttl').textContent=V.ttl;document.getElementById('sub').textContent=V.sub;
+if(VIEW==='parts'){G.box.visible=false;Wd.children.slice(-4).forEach(o=>o.visible=false);G.screws.position.z=16;G.conn.position.z=-16;G.conn.children[1].position.y-=0;G.plug.position.z=-30;G.plug.position.y=3;G.rak.position.z=-36}
+const CAPC=new Map([[M.plate,0x9a9aa2],[M.box,0x74747c],[M.bezel,0x5a5a60],[M.zinc,0xe2e4e8],[M.pin,0xf0d98a],[M.pcb,0x7fc497],[M.mold,0x5a5a60],
+ [M.steel,0xeeeef0],[M.screw,0x6a6a70],[M.print,0x8a8a92],[M.cell,0xbcc4cc],[M.nylon,0xf6f4ec],[M.ble,0xc9a560],[M.res,0x555558],[M.chip,0x555558]]);
+// clipping: a section (everything cut, caps drawn from the back faces) or a cut-away of the box only
+if(V.clip){const planes=V.clip.map(([a,b,c,d])=>new THREE.Plane(new THREE.Vector3(a,b,c),d));
+  const targets=V.clipOnly?V.clipOnly.map(k=>G[k]):Object.values(G);
+  for(const t of targets){const caps=[];t.traverse(o=>{if(!o.isMesh)return;const src=o.material;o.material=o.material.clone();o.material.clippingPlanes=planes;o.material.side=THREE.FrontSide;
+      const c=new THREE.Mesh(o.geometry,new THREE.MeshBasicMaterial({color:CAPC.get(src)??o.material.color.clone().lerp(new THREE.Color(0xffffff),.42),side:THREE.BackSide,clippingPlanes:planes}));
+      caps.push([o,c])});
+    for(const[o,c]of caps){c.position.copy(o.position);c.quaternion.copy(o.quaternion);c.scale.copy(o.scale);o.parent.add(c)}}}
+scene.updateMatrixWorld(true);
+// ---------- frame the region between the label columns ----------
+const [x0,x1,y0,y1,z0,z1]=V.reg,dir=new THREE.Vector3(...V.dir).normalize();
+const pts=[];for(const x of[x0,x1])for(const y of[y0,y1])for(const z of[z0,z1])pts.push(new THREE.Vector3(x,y,z));
+const R={l:320,r:W-(V.det?350:320),t:110,b:H-50},tgt=new THREE.Vector3((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);let d=200;
+const put=()=>{cam.position.copy(dir).multiplyScalar(d).add(tgt);cam.lookAt(tgt);cam.updateMatrixWorld()};
+const ext=()=>{let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const p of pts){const s=p.clone().project(cam),x=(s.x+1)/2*W,y=(1-s.y)/2*H;a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);e=Math.max(e,y)}return{a,b,c,e}};
+const right=new THREE.Vector3(),up=new THREE.Vector3();
+for(let i=0;i<14;i++){put();const r=ext(),s=Math.max((r.b-r.a)/(R.r-R.l),(r.e-r.c)/(R.b-R.t));d*=s;put();const r2=ext();
+  const kk=2*d*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))/H;right.setFromMatrixColumn(cam.matrixWorld,0);up.setFromMatrixColumn(cam.matrixWorld,1);
+  tgt.addScaledVector(right,((r2.a+r2.b)/2-(R.l+R.r)/2)*kk).addScaledVector(up,-((r2.c+r2.e)/2-(R.t+R.b)/2)*kk)}
+put();renderer.render(scene,cam);
+const ov=document.getElementById('ov'),pr=p=>{const s=new THREE.Vector3(...p).project(cam);return[(s.x+1)/2*W,(1-s.y)/2*H]};
+// ---------- magnified detail, lower right ----------
+if(V.det){const D=V.det,iw=290,ih=230,ix=W-iw-20,iy=H-ih-96,kz=iw/D.w,[cu,cv2]=D.c;
+  const oc=new THREE.OrthographicCamera(-iw/2/kz,iw/2/kz,ih/2/kz,-ih/2/kz,-500,500);
+  if(D.kind==='front'){oc.position.set(cu,cv2,100);oc.lookAt(cu,cv2,0)}else{oc.position.set(-100,cv2,cu);oc.lookAt(0,cv2,cu)}
+  renderer.setScissorTest(true);renderer.setScissor(ix,H-iy-ih,iw,ih);renderer.setViewport(ix,H-iy-ih,iw,ih);renderer.render(scene,oc);renderer.setScissorTest(false);
+  ov.insertAdjacentHTML('beforeend',`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="none" stroke="#ff7a1a" stroke-width="1.6"/>`);
+  if(D.kind==='side'){const fx=ix+iw/2+(OUTER-cu)*kz;
+    const tl=(z,y,t)=>{const px=ix+iw/2+(z-cu)*kz,py=iy+ih/2-(y-cv2)*kz;ov.insertAdjacentHTML('beforeend',`<text x="${px}" y="${py}" text-anchor="middle" font-size="12" font-weight="600" fill="#1d1d1f" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="system-ui,sans-serif">${t}</text>`)};
+    tl(3.3,4.3,'plate');tl(3.2,1.75,'nose');tl(.7,3.3,'flange + gasket');tl(3.1,-.25,'mouth');
+    ov.insertAdjacentHTML('beforeend',`<line x1="${fx}" y1="${iy}" x2="${fx}" y2="${iy+ih}" stroke="#ff7a1a" stroke-width="1.4" stroke-dasharray="6 4"/>
+     <text x="${fx-6}" y="${iy+ih-8}" text-anchor="end" font-size="12.5" fill="#c05400" font-family="system-ui,sans-serif">plate face</text>`);
+    const a=pr([UX,cv2-ih/2/kz,cu-iw/2/kz]),b=pr([UX,cv2+ih/2/kz,cu+iw/2/kz]);
+    ov.insertAdjacentHTML('beforeend',`<rect x="${Math.min(a[0],b[0])}" y="${Math.min(a[1],b[1])}" width="${Math.abs(b[0]-a[0])}" height="${Math.abs(b[1]-a[1])}" fill="none" stroke="#ff7a1a" stroke-width="1.6"/>
+     <line x1="${Math.max(a[0],b[0])}" y1="${(a[1]+b[1])/2}" x2="${ix}" y2="${iy+ih/2}" stroke="#ff7a1a" stroke-width="1.2" stroke-dasharray="4 3"/>`)}
+  else{const lab=(x,y,t,dy)=>{const px=ix+iw/2+(x-cu)*kz,py=iy+ih/2-(y-cv2)*kz;ov.insertAdjacentHTML('beforeend',`<line x1="${px}" y1="${py}" x2="${px}" y2="${py+dy}" stroke="#c05400" stroke-width="1"/><text x="${px}" y="${py+dy+(dy>0?12:-4)}" text-anchor="middle" font-size="11.5" fill="#c05400" font-family="system-ui,sans-serif">${t}</text>`)};
+    lab(-9.25,0,'screw',-56);lab(0,-1.3,'USB-C',62);lab(9.25,0,'screw',-56)}
+  const t=document.createElement('div');t.className='lb';t.style.cssText=`left:${ix-8}px;top:${iy+ih+6}px;width:${iw+16}px;font-size:13px;color:#3a383f`;t.textContent=D.t;document.body.appendChild(t)}
+// ---------- labels in two columns ----------
+for(const [html,p,side,fy] of V.L){const [x,y]=pr(p);
+  const el=document.createElement('div');el.className='lb '+side;el.innerHTML=html;document.body.appendChild(el);
+  const lx=side==='L'?36:W-300,ly=fy*H;el.style.left=lx+'px';el.style.top=(ly-el.offsetHeight/2)+'px';
+  const ex=side==='L'?lx+270:lx-8,ex2=side==='L'?ex+14:ex-14;
+  ov.insertAdjacentHTML('beforeend',`<polyline points="${ex},${ly} ${ex2},${ly} ${x},${y}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><polyline points="${ex},${ly} ${ex2},${ly} ${x},${y}" fill="none" stroke="#1d1d1f" stroke-width="1.1" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="3" fill="#ff7a1a" stroke="#fff" stroke-width="1.2"/>`)}
+window.READY=true;
+</script>
+</body>
+</html>

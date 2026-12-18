@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wiring: Amphenol USB-C to RAK19007</title>
+<style>
+html,body{margin:0;background:#fff;font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f}
+#ttl{position:absolute;left:26px;top:18px;font-size:21px;font-weight:600}
+#sub{position:absolute;left:26px;top:48px;font-size:14px;color:#55535a;max-width:1000px}
+svg{position:absolute;left:0;top:0}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.notes{position:absolute;left:26px;top:560px;width:640px;font-size:13.5px}
+.notes ul{margin:6px 0 0 0;padding-left:18px}.notes li{margin:0 0 5px}
+.notes h3,.bom h3{margin:0;font-size:15px;font-weight:600}
+.bom{position:absolute;left:700px;top:560px;width:674px;font-size:13px}
+.bom table{border-collapse:collapse;width:100%;margin-top:6px}
+.bom td,.bom th{text-align:left;padding:3px 6px;border-bottom:1px solid #e3e2e6;vertical-align:top}
+.bom th{font-weight:600;color:#55535a;font-size:12px}
+.bom td:first-child{width:18px;color:#c05400;font-weight:700}
+</style>
+</head>
+<body>
+<div id="ttl">Wiring: Amphenol USB-C on the bottom plate to the RAK19007</div>
+<div id="sub">USB 2.0 only: four wires reach the RAK. Two 5.1 kΩ resistors on the carrier board tell a USB-C charger a device is there, so it turns its 5 V on.</div>
+<svg width="1400" height="560" viewBox="0 0 1400 560">
+ <defs><marker id="dot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="6" markerHeight="6"><circle cx="3" cy="3" r="2.6" fill="#1d1d1f"/></marker></defs>
+ <!-- connector -->
+ <rect x="26" y="96" width="250" height="420" rx="10" fill="#f3f3f5" stroke="#b9bcc1"/>
+ <text x="40" y="122" font-size="15" font-weight="600">Amphenol MUSBR-M5C1</text>
+ <text x="40" y="141" font-size="12" fill="#55535a">vertical USB-C receptacle, on the plate</text>
+ <g font-size="13.5">
+  <text x="40" y="186">VBUS</text><text x="262" y="186" text-anchor="end" fill="#55535a">A4 B4 A9 B9</text>
+  <text x="40" y="236">D−</text><text x="262" y="236" text-anchor="end" fill="#55535a">A7 B7</text>
+  <text x="40" y="286">D+</text><text x="262" y="286" text-anchor="end" fill="#55535a">A6 B6</text>
+  <text x="40" y="336">CC1</text><text x="262" y="336" text-anchor="end" fill="#55535a">A5</text>
+  <text x="40" y="386">CC2</text><text x="262" y="386" text-anchor="end" fill="#55535a">B5</text>
+  <text x="40" y="436">GND</text><text x="262" y="436" text-anchor="end" fill="#55535a">A1 B1 A12 B12, shell</text>
+ </g>
+ <text x="40" y="478" font-size="12" fill="#77757c">Left open: SBU1/2 (A8 B8) and the</text>
+ <text x="40" y="494" font-size="12" fill="#77757c">four SuperSpeed pairs.</text>
+ <!-- carrier board -->
+ <rect x="336" y="96" width="420" height="420" rx="10" fill="#eaf3ec" stroke="#2f6b45"/>
+ <text x="350" y="122" font-size="15" font-weight="600">Carrier board</text>
+ <text x="350" y="141" font-size="12.5" fill="#55535a">24 × 16 mm, parallel to the plate</text>
+ <g stroke="#1d1d1f" stroke-width="1.6" fill="none">
+  <!-- rails from the connector -->
+  <line x1="276" y1="181" x2="690" y2="181"/>
+  <line x1="276" y1="231" x2="690" y2="231"/>
+  <line x1="276" y1="281" x2="690" y2="281"/>
+  <line x1="276" y1="431" x2="690" y2="431"/>
+  <!-- CC1, CC2 through 5.1k to GND -->
+  <line x1="276" y1="331" x2="390" y2="331"/><rect x="390" y="322" width="60" height="18" fill="#fff"/><line x1="450" y1="331" x2="470" y2="331"/><line x1="470" y1="331" x2="470" y2="431"/>
+  <line x1="276" y1="381" x2="390" y2="381"/><rect x="390" y="372" width="60" height="18" fill="#fff"/><line x1="450" y1="381" x2="470" y2="381"/>
+  <!-- ESD array -->
+  <line x1="555" y1="181" x2="555" y2="305"/><line x1="585" y1="231" x2="585" y2="305"/><line x1="615" y1="281" x2="615" y2="305"/><line x1="585" y1="395" x2="585" y2="431"/>
+  <rect x="535" y="305" width="100" height="90" rx="4" fill="#fff"/>
+ </g>
+ <g fill="#1d1d1f"><circle cx="470" cy="431" r="3.5"/><circle cx="555" cy="181" r="3.5"/><circle cx="585" cy="231" r="3.5"/><circle cx="615" cy="281" r="3.5"/><circle cx="585" cy="431" r="3.5"/></g>
+ <text x="420" y="316" font-size="12.5" text-anchor="middle">R1 5.1 kΩ</text><text x="420" y="366" font-size="12.5" text-anchor="middle">R2 5.1 kΩ</text>
+ <text x="585" y="337" font-size="13" font-weight="600" text-anchor="middle">USBLC6</text><text x="585" y="353" font-size="13" font-weight="600" text-anchor="middle">-2SC6</text>
+ <text x="585" y="373" font-size="11.5" text-anchor="middle" fill="#55535a">ESD array</text>
+ <text x="350" y="478" font-size="12" fill="#3a5d44">A6–B6 and A7–B7 joined: a cable works either way up.</text>
+ <!-- pads -->
+ <g font-size="12.5" font-weight="600">
+  <rect x="690" y="172" width="44" height="18" rx="3" fill="#d0d3d8" stroke="#8a8d92"/><text x="712" y="186" text-anchor="middle">VBUS</text>
+  <rect x="690" y="222" width="44" height="18" rx="3" fill="#d0d3d8" stroke="#8a8d92"/><text x="712" y="236" text-anchor="middle">D−</text>
+  <rect x="690" y="272" width="44" height="18" rx="3" fill="#d0d3d8" stroke="#8a8d92"/><text x="712" y="286" text-anchor="middle">D+</text>
+  <rect x="690" y="422" width="44" height="18" rx="3" fill="#d0d3d8" stroke="#8a8d92"/><text x="712" y="436" text-anchor="middle">GND</text>
+ </g>
+ <!-- pigtail -->
+ <g fill="none" stroke-width="5" stroke-linecap="round">
+  <path d="M734 181 C800 181 830 196 900 196 L960 196" stroke="#d2372d"/>
+  <path d="M734 231 C790 231 800 226 820 222 C840 218 850 236 870 232 C890 228 900 216 960 216" stroke="#cfccc2"/>
+  <path d="M734 281 C790 281 800 240 820 236 C840 232 850 216 870 220 C890 224 900 236 960 236" stroke="#2f9a4a"/>
+  <path d="M734 431 C820 431 860 256 960 256" stroke="#2a2a2c"/>
+ </g>
+ <text x="846" y="150" font-size="13" text-anchor="middle" font-weight="600">Four-wire pigtail</text>
+ <text x="846" y="166" font-size="12" text-anchor="middle" fill="#55535a">about 4 cm, D+/D− twisted</text>
+ <text x="846" y="500" font-size="12" text-anchor="middle" fill="#55535a">VBUS and GND: 26–28 AWG</text>
+ <!-- plug + RAK -->
+ <rect x="960" y="176" width="92" height="100" rx="8" fill="#1d1d20"/>
+ <text x="1006" y="216" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="600">USB-C</text><text x="1006" y="232" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="600">plug</text>
+ <text x="1006" y="252" font-size="11" fill="#c9c9cf" text-anchor="middle">right-angle</text>
+ <rect x="1052" y="206" width="18" height="40" fill="#c4c7cb"/>
+ <rect x="1070" y="96" width="304" height="420" rx="10" fill="#f2f0f6" stroke="#6b5e9a"/>
+ <text x="1086" y="122" font-size="15" font-weight="600">RAK19007 base board</text>
+ <text x="1086" y="141" font-size="12.5" fill="#55535a">its own USB-C, turned to face the bottom plate</text>
+ <g font-size="13.5"><text x="1086" y="190">VBUS → battery charger</text><text x="1086" y="214">D+ / D− → RAK4631 (nRF52840)</text>
+  <text x="1086" y="238" fill="#55535a" font-size="12.5">native USB: serial console,</text><text x="1086" y="254" fill="#55535a" font-size="12.5">UF2 firmware updates</text>
+  <text x="1086" y="300" fill="#55535a" font-size="12.5">CC is not carried through the plug;</text><text x="1086" y="316" fill="#55535a" font-size="12.5">the RAK19007's own CC resistors</text><text x="1086" y="332" fill="#55535a" font-size="12.5">go unused, R1/R2 do their job.</text></g>
+</svg>
+<div class="notes"><h3>Notes</h3><ul>
+<li><b>R1 and R2 are not optional.</b> Without them a USB-C-to-C charger sees nothing plugged in and never turns its 5 V on. Only an A-to-C cable would still charge.</li>
+<li><b>The ESD array</b> sits right behind the connector, which is the one metal part a person touches. It clamps a zap before it reaches the nRF52840.</li>
+<li><b>Shell and the two mounting posts to GND.</b> The plate is plastic, so there is no chassis to bond to.</li>
+<li><b>Keep the pigtail short and D+/D− twisted.</b> Full-speed USB (12 Mbit/s) is forgiving over 4 cm.</li>
+<li><b>No ready-made pigtail?</b> A Pimoroni USB Type-C plug breakout (USB 2.0) with four wires does the same job. Being straight it is longer, so check it fits in the 12 mm between the RAK's USB-C and the carrier board.</li>
+</ul></div>
+<div class="bom"><h3>Parts for this end</h3><table>
+<tr><th></th><th>Part</th><th>Qty</th><th>Note</th></tr>
+<tr><td>1</td><td>Printed bottom plate, new</td><td>1</td><td>0.8 mm pocket, 10.55 × 5.55 cut-out</td></tr>
+<tr><td>2</td><td>Countersunk screw, M2.5&nbsp;×&nbsp;6, 90°</td><td>2</td><td>ISO 7046 / DIN 965, flush</td></tr>
+<tr><td>3</td><td>Amphenol MUSBR-M5C1, DigiKey MUSBRM5C1M0</td><td>1</td><td>with its panel gasket</td></tr>
+<tr><td>4</td><td>Carrier PCB, 2-layer, 1.6 mm, 24 × 16 mm</td><td>1</td><td>on the connector's two rear bosses</td></tr>
+<tr><td>5</td><td>Resistor 5.1 kΩ 1 %, 0603</td><td>2</td><td>CC1, CC2 to GND</td></tr>
+<tr><td>6</td><td>USBLC6-2SC6, SOT-23-6</td><td>1</td><td>ESD on D+, D−, VBUS</td></tr>
+<tr><td>7</td><td>Right-angle USB-C plug, four-wire pigtail, about 5 cm</td><td>1</td><td>into the RAK19007</td></tr>
+<tr><td>8</td><td>Sled, re-cut shorter and moved toward the top plate</td><td>1</td><td>with the RAK19007 turned back</td></tr>
+</table></div>
+<script>window.READY=true</script>
+</body>
+</html>

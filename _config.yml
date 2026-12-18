@@ -78,6 +78,7 @@ exclude:
   - README.md
   - vendor/
   - _templates/
+  - variants/
 
 # Every page uses the theme's layout unless it sets its own
 defaults:

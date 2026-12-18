@@ -11,6 +11,8 @@ Open source builds for off-grid communications.
 - **[Ridar](https://tthhaaddddeeuuss.github.io/openworks/docs/builds/ridar.html)**: a receive-only box that puts Remote ID drones and ADS-B aircraft on an ATAK map.
 - **[RNode](https://tthhaaddddeeuuss.github.io/openworks/docs/builds/rnode.html)**: Reticulum over a €20 LoRa radio, spanning HaLow, LoRa and the internet.
 
+Variants of the builds that are not on the site yet are kept in [`variants/`](variants/).
+
 All builds are drafts written for builders in France and the EU. Ideas and corrections are welcome: see [Contributing](https://tthhaaddddeeuuss.github.io/openworks/docs/contributing.html).
 
 ## Working on the site
