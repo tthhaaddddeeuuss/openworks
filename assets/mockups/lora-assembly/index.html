@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LoRa radio assembly, step by step</title>
 <style>
-/* Wordless, step-by-step assembly of the LoRa radio: ?v=1 the carrier (steps 1-3), ?v=2 the top plate and its leads (4-5),
-   ?v=3 closing the box (6-8). Opens pulled apart; the page around it drives the hidden #explode checkbox.
+/* Wordless, step-by-step assembly of the LoRa radio: ?v=2 the top plate and its leads (steps 4-5), ?v=3 closing the
+   box (steps 7-8). ?v=2 opens pulled apart, ?v=3 put together; the page around it drives the hidden #explode checkbox.
    Same white bench, light, angle and matt finish as the end-plate and box mock-ups. */
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff;overflow:hidden;font:13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#27262b}
@@ -37,6 +37,8 @@ canvas:active{cursor:grabbing}
   <div id="badges"></div>
 </section>
 <div class="ctl"><label><input type="checkbox" id="explode" checked> Exploded view</label></div>
+<script>/* closing the box opens put together; set before the page around it syncs its own checkbox */
+if(new URLSearchParams(location.search).get('v')==='3')document.getElementById('explode').checked=false;</script>
 
 <script type="module">
 import * as THREE from 'three';
@@ -45,7 +47,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {loadSTL,loadHammond,fetchSTL,addLights,MATT} from '../lib/stl.js';
 
 const Q=new URLSearchParams(location.search);
-const VIEW=[1,2,3].includes(+Q.get('v'))?+Q.get('v'):1;
+const VIEW=[2,3].includes(+Q.get('v'))?+Q.get('v'):2;
 const EMBED=Q.has('embed');
 
 // ---------- dimensions, mm ----------
@@ -124,7 +126,7 @@ function spacer(){const m=ring(1.35,2.5,3,M.nylon);m.rotation.x=-Math.PI/2;retur
 function nut25(){const g=grp(cylY(2.887,2.887,0,2,M.steel,6));return g}
 function sledMesh(){const m=part(A.sled,M.print);m.rotation.x=Math.PI/2;m.position.set(-59,SO,0);return m}
 function cellMesh(){return grp(boxM(60,8,40,M.cell,-26,SO-DECK-4,0),boxM(5,1.5,14,M.white,5.5,SO-DECK-4,9))}
-// The carrier as built in steps 1-3, in world coordinates when it is in the box.
+// The carrier as built (the page's steps 1-3), in world coordinates when it is in the box.
 function carrier(){const s=stack();const g=grp(sledMesh(),s.g,cellMesh());
   for(const[x,z]of MODHOLES){const m=m12();m.position.set(x,BY+3.2,z);g.add(m)}
   for(const[x,z]of HOLES){const a=spacer();a.position.set(x,SO,z);const b=cs25();b.position.set(x,SO-DECK,z);const c=nut25();c.position.set(x,BY+1.03,z);g.add(a,b,c)}
@@ -224,22 +226,6 @@ const FOLD=11.5;                                                  // fold leg wi
 
 // ---------- the steps ----------
 const DIR=V(.5,.66,.72);
-// 1. The RAK4631 onto the base board, four screws.
-function s1(){const s=stack(),root=grp(s.g),moves=[],badges=[];
-  const corners=o=>{const b=new THREE.Box3().setFromObject(o);return[V(b.min.x+1,b.min.y+1,0),V(b.max.x-1,b.max.y-1,0)]};
-  moves.push(mv(s.c,V(0,0,20),corners(A.rak4631)));
-  MODHOLES.forEach(([x,z],i)=>{const m=m12();m.position.set(x,BY+3.2,z);root.add(m);moves.push(mv(m,V(0,32,0),V(0,-3,0)));if(i===0)badges.push({o:m,a:V(-4,3,0),t:'4×'})});
-  return{root,moves,badges,dir:DIR}}
-// 2. The board onto the sled: spacers, countersunk screws from below, nuts on top.
-function s2(){const s=stack(),board=grp(s.g),root=grp(sledMesh(),board),moves=[mv(board,V(0,22,0))],badges=[];
-  for(const[x,z]of MODHOLES){const m=m12();m.position.set(x,BY+3.2,z);board.add(m)}
-  HOLES.forEach(([x,z],i)=>{const a=spacer(),b=cs25(),c=nut25();a.position.set(x,SO,z);b.position.set(x,SO-DECK,z);c.position.set(x,BY+1.03,z);root.add(a,b,c);
-    moves.push(mv(a,V(0,11,0)),mv(b,V(0,-18,0),V(0,8,0)),mv(c,V(0,40,0),V(0,0,0)));
-    if(i===3)badges.push({o:b,a:V(7,4,0),t:'4×'},{o:a,a:V(7,1.5,0),t:'4×'},{o:c,a:V(7,1,0),t:'4×'})});
-  return{root,moves,badges,dir:V(.5,.4,.77)}}
-// 3. Turned over: the cell into the cradle.
-function s3(){const c=carrier(),cell=c.children[2];const root=grp(c);root.rotation.x=Math.PI;root.position.y=-6;
-  return{root,moves:[mv(cell,V(0,-26,0),V(-26,-2.9,0))],badges:[],dir:DIR}}
 // 4. Top plate: the N jack, switch and USB-C socket from inside, their nuts outside; the dust cap's ring under the
 // socket nut, then the cap screwed on. The pigtail, battery leads and FPC come with the parts.
 function s4(){const t=topAsm(0),root=grp(t.g),moves=[];
@@ -259,13 +245,6 @@ function s5(){const car=carrier(),P=plugs(car),top=topAsm(PIN+14),ant=bleAntenna
   const plug=plugAt(USBQ,V(1,0,0));car.add(plug);
   const root=grp(car,top.g),moves=[mv(P.lo,V(0,14,0),V(0,0,0)),mv(P.ble,V(0,14,0),V(0,0,0)),mv(P.jst,V(0,16,0),V(0,-5.6,0)),mv(plug,V(6,8,0),V(0,0,0))];
   return{root,moves,badges:[],leads:[topLeads(car,top,P),bleLead(ant,P),fpcLead(top.parts.usb,plug,car),strapLead(top)],dir:V(.42,.74,.53)}}
-// 6. The carrier slides in from the top end, BLE antenna first, the top plate following on its leads.
-function s6(){const car=carrier(),P=plugs(car),top=topAsm(),bd=body(),hang=grp(top.g),ant=bleAntenna();
-  ant.position.set(-84,-2,-8);ant.rotation.set(0,-.25,1.35);car.add(ant);
-  const plug=plugAt(USBQ,V(1,0,0));car.add(plug);
-  hang.position.x=14;const root=grp(bd,car,hang);
-  const moves=[mv(car,V(126,0,0),V(-59,0,0)),mv(hang,V(126,0,0))];
-  return{root,moves,badges:[],leads:[topLeads(car,top,P),bleLead(ant,P),fpcLead(top.parts.usb,plug,car),strapLead(top)],dir:DIR}}
 // 7. Top bezel, plate and four screws; the knob on the switch shaft; the TD.95 blade onto the N jack.
 function s7(){const car=carrier(),P=plugs(car),top=topAsm(),bz=bezel(1),{kn,lo}=extras(top.pg),sc=screws(top.pg),ant=bleAntenna();
   ant.position.set(-84,-2,-8);ant.rotation.set(0,-.25,1.35);car.add(ant);
@@ -285,7 +264,7 @@ function s8(){const car=carrier(),P=plugs(car),top=topAsm(),{kn,lo}=extras(top.p
   lo.userData.fit=[V(-11,-11,10),V(11,11,10),V(-11,11,34),V(11,-11,34)];
   return{root,moves,badges:[{o:sc[3],a:V(0,-7,0),t:'4×'}],leads:[topLeads(car,top,P),bleLead(ant,P),fpcLead(top.parts.usb,plug,car),strapLead(top)],dir:V(-.52,.6,.62)}}
 
-const STEPS={1:[[1,s1],[2,s2],[3,s3]],2:[[4,s4],[5,s5]],3:[[6,s6],[7,s7],[8,s8]]}[VIEW];
+const STEPS={2:[[4,s4],[5,s5]],3:[[7,s7],[8,s8]]}[VIEW];
 
 // ---------- framing ----------
 const v=new THREE.Vector3(),tgt=new THREE.Vector3(),right=new THREE.Vector3(),up=new THREE.Vector3(),bb=new THREE.Box3(),tmp=new THREE.Box3();

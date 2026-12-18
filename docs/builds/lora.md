@@ -184,14 +184,9 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 
 ### Assembly
 
-The boards ride on the printed sled, which slides into the board slots along the box's side walls, with the flat LiPo in the cradle under it. Each 3D viewer below shows a group of steps. Click a step number to change step, drag to turn, scroll or pinch to zoom, and untick "Exploded view" to put the parts together; [open the viewer full screen]({{ '/assets/mockups/lora-assembly/' | relative_url }}). The pictures under each viewer show the same build with labels. The RAK boards, the Grayhill switch, the Taoglas antenna and the Hammond box are their makers' own 3D models; the Kilo knob, the CAZN socket and its dust cap are drawn from their drawings; the N bulkhead, the cell, the leads, nuts and spacers are approximate.
+The boards ride on the printed sled, which slides into the board slots along the box's side walls, with the flat LiPo in the cradle under it. The two 3D viewers below show steps 4 and 5, and steps 7 and 8. Click a step number to change step, drag to turn, scroll or pinch to zoom, and tick or untick "Exploded view" to pull the parts apart or put them together; [open the viewer full screen]({{ '/assets/mockups/lora-assembly/' | relative_url }}). The pictures show the same build with labels. The RAK boards, the Grayhill switch, the Taoglas antenna and the Hammond box are their makers' own 3D models; the Kilo knob, the CAZN socket and its dust cap are drawn from their drawings; the N bulkhead, the cell, the leads, nuts and spacers are approximate.
 
 #### Carrier sled
-
-<iframe id="lora-asm-1" src="{{ '/assets/mockups/lora-assembly/' | relative_url }}?v=1&amp;embed" class="asm-mockup" title="3D assembly steps 1 to 3: the carrier sled" loading="lazy"></iframe>
-<div class="mockup-controls" data-mockup-frame="lora-asm-1">
-  <label><input type="checkbox" data-target="explode" checked> Exploded view</label>
-</div>
 
 1. Fit the RAK4631 in the core slot and fix it with its four screws. The other WisBlock slots stay empty.
 2. Put a 3 mm spacer on each of the sled's four holes and lay the RAK19007 on them at the end away from the finger notch, its USB-C facing the notch. Push an M2.5 × 8 mm countersunk screw up through each hole from the cradle side and tighten a nut on top. The holes are not on a rectangle (one sits 2 mm further into its corner), so the board only fits one way round.
@@ -219,9 +214,9 @@ The printed carrier sled: board side on the left, turned over on the right with 
 
 #### Closing the box
 
-<iframe id="lora-asm-3" src="{{ '/assets/mockups/lora-assembly/' | relative_url }}?v=3&amp;embed" class="asm-mockup" title="3D assembly steps 6 to 8: closing the box" loading="lazy"></iframe>
+<iframe id="lora-asm-3" src="{{ '/assets/mockups/lora-assembly/' | relative_url }}?v=3&amp;embed" class="asm-mockup" title="3D assembly steps 7 and 8: closing the box" loading="lazy"></iframe>
 <div class="mockup-controls" data-mockup-frame="lora-asm-3">
-  <label><input type="checkbox" data-target="explode" checked> Exploded view</label>
+  <label><input type="checkbox" data-target="explode"> Exploded view</label>
 </div>
 
 {: start="6" style="counter-reset: step-counter 5"}
