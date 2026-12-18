@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- LoRa variant, bottom USB-C in a hex well: the 3D views. Serve the repository root (python3 -m http.server 8771) and open
+     /variants/lora-bottom-cazn-hex/source/scene.html?view=out | coin | open | parts. render.cjs saves them to ../images. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bottom end plate: CAZN USB-C in a hex well</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;font:15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f}
+canvas{display:block;width:100%;height:100%}
+#ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.lb{position:absolute;width:262px;font-size:14px;line-height:1.3;box-sizing:border-box;padding:4px 8px;background:rgba(255,255,255,.94);border-radius:5px}
+.lb.L{text-align:right}
+.lb b{font-weight:600}
+.lb .n{display:inline-block;min-width:17px;height:17px;border-radius:9px;background:#ff7a1a;color:#fff;font-size:11.5px;font-weight:700;text-align:center;line-height:17px;margin-right:5px}
+#ttl{position:absolute;left:26px;top:18px;font-size:21px;font-weight:600}
+#sub{position:absolute;left:26px;top:48px;font-size:14px;color:#55535a;max-width:760px;background:rgba(255,255,255,.92);padding:2px 6px 4px 0;border-radius:4px;z-index:2}
+#ttl{background:rgba(255,255,255,.92);padding-right:6px;border-radius:4px;z-index:2}
+#ft{position:absolute;left:18px;bottom:10px;font-size:12px;color:#77757c;background:rgba(255,255,255,.92);padding:3px 8px;border-radius:4px}
+</style>
+<script type="importmap">{"imports":{"three":"../../../assets/mockups/lib/three-0.160.0/build/three.module.js","three/addons/":"../../../assets/mockups/lib/three-0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<svg id="ov"></svg>
+<div id="ttl"></div><div id="sub"></div>
+<div id="ft">CAZN socket and nut drawn from CAZN's drawings. The cap is a new part: 5/8"-27 UNS inside, a flat gasket on the socket's thread end, a coin slot on top.</div>
+<script type="module">
+import * as THREE from 'three';
+import {fetchSTL,printMaterial,addLights,MATT} from '../../../assets/mockups/lib/stl.js';
+const q=new URLSearchParams(location.search),VIEW=q.get('view')||'out';
+const D=await (await fetch('../models/dims.json')).json();
+const Z0=1.4,OUTER=4.4,ZF=D.ZF,ZB=D.ZB;
+const cv=document.getElementById('cv'),W=innerWidth,H=innerHeight;
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(devicePixelRatio);renderer.setSize(W,H,false);renderer.localClippingEnabled=true;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(22,W/H,1,3000);
+addLights(scene);
+const S=(c,o={})=>new THREE.MeshStandardMaterial({color:c,...MATT,...o});
+const M={plate:printMaterial(),box:S(0x26262a),bezel:S(0x121214),pa:S(0x19191b,{roughness:.5}),nut:S(0x1f1f22,{roughness:.48}),cap:S(0x141416,{roughness:.55}),alu:S(0x1c1c20,{metalness:.5,roughness:.42}),brass:S(0xc9a64a,{metalness:.75,roughness:.32}),silver:S(0xc8cbd0,{metalness:.8,roughness:.3}),
+ nickel:S(0xc4c7cb,{metalness:.8,roughness:.3}),tongue:S(0x0c0c0d),rubber:S(0x0e0e0f,{roughness:.9}),orange:S(0xd8641e,{roughness:.6}),fpc:S(0xc98a2e,{roughness:.5})};
+const grp=(...a)=>{const G=new THREE.Group();a.forEach(x=>G.add(x));return G};
+const mesh=(geo,mat)=>new THREE.Mesh(geo,mat);
+const names=['plate_CAZN_hex','cazn_sock','cazn_shell','cazn_tongue','cazn_gasket','cazn_stiff','cazn_fpc','cazn_nut','cazn_cap','cazn_seal','coin_ring','coin_centre'];
+const g={};(await Promise.all(names.map(n=>fetchSTL('../models/'+n+'.stl')))).forEach((x,i)=>g[names[i]]=x);
+const [gExt,gBez]=await Promise.all([fetchSTL('../../../assets/mockups/models/hammond1455J_extrusion_120mm.stl'),fetchSTL('../../../assets/mockups/models/hammond1455J_bezel.stl')]);
+
+// ---------- parts ----------
+const G={};
+G.box=grp(mesh(gExt,M.box),mesh(gBez,M.bezel));G.box.children[0].position.z=-60;
+G.plate=grp(mesh(g.plate_CAZN_hex,M.plate));
+G.sock=grp(mesh(g.cazn_sock,M.pa),mesh(g.cazn_shell,M.nickel),mesh(g.cazn_tongue,M.tongue),mesh(g.cazn_gasket,M.rubber),mesh(g.cazn_stiff,M.orange),mesh(g.cazn_fpc,M.fpc));
+G.nut=grp(mesh(g.cazn_nut,M.nut));
+// the cap, pivoting about its own top centre when it is taken off
+const TOP=ZF+D.CZ0+D.CAP_H;
+const capIn=grp(mesh(g.cazn_cap,M.alu),mesh(g.cazn_seal,M.orange));capIn.position.z=-TOP;
+G.cap=grp(capIn);G.cap.position.z=TOP;
+// a 1 euro coin, edge-on in the slot (the coin's axis along y, the slot along x)
+G.coin=grp(mesh(g.coin_ring,M.brass),mesh(g.coin_centre,M.silver));G.coin.rotation.x=Math.PI/2;G.coin.position.z=TOP-D.SLOT_D+.25+11.625;G.coin.visible=VIEW==='coin';
+for(const k of Object.values(G))scene.add(k);
+if(VIEW==='open'){G.cap.position.set(31,1,OUTER+9);G.cap.rotation.set(-.5,.9,0)}
+
+// ---------- views: labels are [html, anchor, side]; they are stacked beside their anchors ----------
+const V={
+ out:{ttl:'Bottom end plate with the CAZN USB-C socket in a hex well',sub:'The main build\'s CAZN E10T socket and nut sit at the bottom of a plain hex well, 14.4 mm deep. A slotted cap closes it, 0.5 mm under the face, so the radio stands upright on this end.',
+  reg:[-39,39,-13.5,13.5,-6,4.4],dir:[.42,.30,.86],det:{c:[0,0],w:46,t:'The face, straight on'},
+  L:[['<b>Hex well</b>, 20.6 mm across the flats, the same shape all the way down',[-8.9,5.15,OUTER],'L'],
+     ['Printed plate, 3 mm; the hex cup behind it fits the box\'s 24 mm inside height',[-30,-8,OUTER],'L'],
+     ['<b>Cap 0.5 mm under the face</b>, with a slot to turn it with a coin',[4.2,-.6,TOP],'R']]},
+ coin:{ttl:'Opening it',sub:'A coin in the slot turns the cap: the slot is 2.6 mm wide and 1.6 mm deep, right across the cap, so any euro coin fits. The cap rises 0.94 mm a turn and stands 4 mm proud when it comes free, so the last turns go by hand.',
+  reg:[-34,34,-13.5,13.5,-8,27],dir:[.40,.56,.73],
+  L:[['<b>1 euro coin</b> standing in the slot: turn it anticlockwise, about five turns from closed to free',[-6,0,TOP+15],'L'],
+     ['<b>Slotted cap</b>, 19 mm across, in the 20.6 mm hex well',[-3,6.2,TOP],'L']]},
+ open:{ttl:'Cap off',sub:'Any USB-C cable plugs straight in; its overmould has to be under about 20 mm across to reach in. Without a strap, the cap comes right off.',
+  reg:[-39,46,-13.5,13.5,-6,16],dir:[.42,.30,.86],
+  L:[['<b>USB-C mouth</b>, 4.6 mm under the face',[-1.5,0,ZF+D.TE],'L'],
+     ['<b>CAZN nut</b> at the bottom: the well\'s flats hold it, so it can\'t turn',[-10.6,-1.5,ZF+D.NUT_T],'L'],
+     ['<b>New cap</b>: 5/8"-27 thread inside, flat gasket on the socket\'s thread end',[31,1,OUTER+9],'R']]},
+ parts:{ttl:'What goes where',sub:'Exploded along the socket\'s axis. The nut drops in from outside, the socket goes in from inside and turns into it, then the cap screws on.',
+  reg:[-24,24,-13.5,13.5,-50,50],dir:[.70,.40,.59],explode:true,
+  L:[['<span class="n">4</span><b>Slotted cap</b> with its flat gasket',[-6,6,TOP+36],'L'],
+     ['<span class="n">1</span><b>CAZN nut</b>, dropped down the well from outside',[-9.5,3,ZF+D.NUT_T+20],'L'],
+     ['<span class="n">2</span><b>Printed plate</b>, 14.4 mm hex well, cup behind it',[30,-8,OUTER],'R'],
+     ['<span class="n">3</span><b>CAZN socket</b> with its gasket, in from inside: turn it into the held nut until the gasket is squeezed',[6,8.5,-45.5],'R']]}}[VIEW];
+document.getElementById('ttl').textContent=V.ttl;document.getElementById('sub').textContent=V.sub;
+if(V.explode){G.box.visible=false;G.nut.position.z=20;G.cap.position.z+=34;G.sock.position.z=-30}
+scene.updateMatrixWorld(true);
+// ---------- frame the region between the label columns ----------
+const [x0,x1,y0,y1,z0,z1]=V.reg,dir=new THREE.Vector3(...V.dir).normalize();
+if(V.up)cam.up.set(...V.up);
+const pts=[];for(const x of[x0,x1])for(const y of[y0,y1])for(const z of[z0,z1])pts.push(new THREE.Vector3(x,y,z));
+const R={l:320,r:W-(V.det?350:320),t:110,b:H-50},tgt=new THREE.Vector3((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);let d=200;
+const put=()=>{cam.position.copy(dir).multiplyScalar(d).add(tgt);cam.lookAt(tgt);cam.updateMatrixWorld()};
+const ext=()=>{let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const p of pts){const s=p.clone().project(cam),x=(s.x+1)/2*W,y=(1-s.y)/2*H;a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);e=Math.max(e,y)}return{a,b,c,e}};
+const right=new THREE.Vector3(),up=new THREE.Vector3();
+for(let i=0;i<14;i++){put();const r=ext(),s=Math.max((r.b-r.a)/(R.r-R.l),(r.e-r.c)/(R.b-R.t));d*=s;put();const r2=ext();
+  const kk=2*d*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))/H;right.setFromMatrixColumn(cam.matrixWorld,0);up.setFromMatrixColumn(cam.matrixWorld,1);
+  tgt.addScaledVector(right,((r2.a+r2.b)/2-(R.l+R.r)/2)*kk).addScaledVector(up,-((r2.c+r2.e)/2-(R.t+R.b)/2)*kk)}
+put();renderer.render(scene,cam);
+const ov=document.getElementById('ov'),pr=p=>{const s=new THREE.Vector3(...p).project(cam);return[(s.x+1)/2*W,(1-s.y)/2*H]};
+// ---------- straight-on inset, lower right ----------
+if(V.det){const Dt=V.det,iw=290,ih=150,ix=W-iw-20,iy=H-ih-96,kz=iw/Dt.w,[cu,cv2]=Dt.c;
+  const oc=new THREE.OrthographicCamera(-iw/2/kz,iw/2/kz,ih/2/kz,-ih/2/kz,-500,500);oc.position.set(cu,cv2,100);oc.lookAt(cu,cv2,0);
+  renderer.setScissorTest(true);renderer.setScissor(ix,H-iy-ih,iw,ih);renderer.setViewport(ix,H-iy-ih,iw,ih);renderer.render(scene,oc);renderer.setScissorTest(false);
+  ov.insertAdjacentHTML('beforeend',`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="none" stroke="#ff7a1a" stroke-width="1.6"/>`);
+  const t=document.createElement('div');t.className='lb';t.style.cssText=`left:${ix-8}px;top:${iy+ih+6}px;width:${iw+16}px;font-size:13px;color:#3a383f`;t.textContent=Dt.t;document.body.appendChild(t)}
+// ---------- labels in two columns, each beside its anchor's height, pushed apart where they would overlap ----------
+for(const side of['L','R']){
+  const items=V.L.filter(l=>l[2]===side).map(([html,p])=>{const [x,y]=pr(p);const el=document.createElement('div');el.className='lb '+side;el.innerHTML=html;document.body.appendChild(el);
+    return{el,x,y,h:el.offsetHeight,cy:y}}).sort((a,b)=>a.y-b.y);
+  const lo=118,hi=H-48;
+  for(let it=0;it<60;it++){for(let i=1;i<items.length;i++){const a=items[i-1],b=items[i],need=(a.h+b.h)/2+12,gap=b.cy-a.cy;if(gap<need){const m=(need-gap)/2;a.cy-=m;b.cy+=m}}
+    for(const t of items)t.cy=Math.min(hi-t.h/2,Math.max(lo+t.h/2,t.cy))}
+  for(const t of items){const lx=side==='L'?36:W-300,ly=t.cy;t.el.style.left=lx+'px';t.el.style.top=(ly-t.h/2)+'px';
+    const ex=side==='L'?lx+270:lx-8,ex2=side==='L'?ex+14:ex-14;
+    ov.insertAdjacentHTML('beforeend',`<polyline points="${ex},${ly} ${ex2},${ly} ${t.x},${t.y}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><polyline points="${ex},${ly} ${ex2},${ly} ${t.x},${t.y}" fill="none" stroke="#1d1d1f" stroke-width="1.1" stroke-linejoin="round"/><circle cx="${t.x}" cy="${t.y}" r="3" fill="#ff7a1a" stroke="#fff" stroke-width="1.2"/>`)}}
+window.READY=true;
+</script>
+</body>
+</html>
