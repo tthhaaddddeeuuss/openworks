@@ -20,7 +20,7 @@ Open source radios and networks you can build, own and run yourself, for when th
 ## Our builds
 
 - **[LoRa]({% link docs/builds/lora.md %})**: one body-worn 868 MHz Meshtastic radio in a rugged aluminium box, paired to an iPhone or iPad through iTAK.
-- **[Tracker]({% link docs/builds/tracker.md %})** pairs the 868 MHz radio with an on-board GNSS receiver and a separate Waveshare Q23 antenna.
+- **[Tracker]({% link docs/builds/tracker.md %})** pairs the 868 MHz radio with an on-board GNSS receiver and a separate Taoglas TS.16.0111 antenna.
 - **[HaLow]({% link docs/builds/halow.md %})**: a two-node Wi-Fi HaLow mesh on OpenMANET, built on a Raspberry Pi 4 with an 868 MHz radio and a battery UPS.
 - **[Ridar]({% link docs/builds/ridar.md %})**: a receive-only box that puts Remote ID drones and ADS-B aircraft on an ATAK map, over one USB-C cable to an Android phone.
 - **[RNode]({% link docs/builds/rnode.md %})**: Reticulum over a €20 LoRa radio, an encrypted layer that spans HaLow, LoRa and the internet.

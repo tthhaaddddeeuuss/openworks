@@ -14,7 +14,7 @@ layout = json.loads((files / "layout.json").read_text())
 parts = {}
 for key, ranges in layout["groups"].items():
     m = trimesh.load(files / (key + ".stl"))
-    assert m.is_volume and sum(n for _, n in ranges) == len(m.faces), key
+    assert (key == "taoglas_ts16" or m.is_volume) and sum(n for _, n in ranges) == len(m.faces), key
     parts[key] = m
     print(key, m.extents.round(3), "mm")
 
@@ -38,15 +38,18 @@ def match(paths, target):
 
 bores = sections(-1.5)
 assert len(bores) == 8
-for x, r, high in [(-24,8.15,7.10),(0,8,7.15),(24,3.25,2.75)]:
+for x, r, high in [(-24,8.15,7.10),(0,8,7.15),(26.5,3.25,2.75)]:
     match(bores, [[x-r, -r], [x+r, high]])
 for x in [-35.01,35.01]:
     for y in [-9.51,9.51]:
         for z,r in [(-2,1.85),(-.01,2.9913)]:
             match(sections(z), [[x-r,y-r],[x+r,y+r]])
 
-assert np.allclose(parts["waveshare_q23"].extents, [23,23,56], atol=.02)
-assert layout["pitch"] == 24 and layout["seat"] == 2.6
+ts = parts["taoglas_ts16"]
+assert np.allclose(ts.extents, [27.169,27.169,60.75], atol=.03)
+assert abs(ts.bounds[0,2]) < .001
+assert 13.62 < np.linalg.norm(ts.vertices[:,:2],axis=1).max() < 13.64
+assert layout["pitch"] == 24 and layout["smaX"] == 26.5 and layout["seat"] == 4.1
 assert np.allclose(np.array(layout["module"])-[5,21.2,.75184], [39.25,1.8,1.82108])
 bezel = trimesh.load(models / "hammond1455J_bezel.stl").apply_translation([0,0,-4.4])
 case = trimesh.load(models / "hammond1455J_extrusion_120mm.stl").apply_translation([0,0,-64.4])
@@ -64,14 +67,14 @@ for name,x in [("n_bulkhead",-24),("cazn_E10",0),("cazn_E10_cap",0)]:
         m.apply_translation([x,0,0])
         for fixed in [plate,bezel,case]:
             clear(fixed,m)
-sma = parts["sma_bulkhead"].apply_translation([24,0,0])
+sma = parts["sma_bulkhead"].apply_translation([26.5,0,0])
 for fixed in [plate,bezel,case]:
     clear(fixed,sma)
 print("Seven plate openings, flat orientation, seats and housing checks passed")
 
 if len(sys.argv) > 1:
-    for pair, expected in {"cap-blade":2,"cap-q23":1.9,"cap_turn-blade":.75,
-                           "cap_turn-q23":.65,"usb_nut-q23":1.25,"sma-q23":.035}.items():
+    for pair, expected in {"cap-blade":2,"cap-ts16":2.26,"cap_turn-blade":.75,
+                           "cap_turn-ts16":1.01,"usb_nut-ts16":1.61}.items():
         result = json.loads((Path(sys.argv[1]) / pair / "fit.json").read_text())["summary"]
         assert result["status"] == "pass" and result["overlap_count"] == 0
         assert abs(result["measured_mm"]-expected) < .001

@@ -3,7 +3,8 @@
   "thickness": 3.0,
   "screwX": 35.01,
   "screwY": 9.51,
-  "seat": 2.6,
+  "smaX": 26.5,
+  "seat": 4.1,
   "module": [
     44.25,
     23.0,
@@ -16,18 +17,50 @@
         2820
       ]
     ],
-    "waveshare_q23": [
+    "taoglas_ts16": [
+      [
+        "ceramic",
+        2277
+      ],
+      [
+        "ceramic",
+        44
+      ],
+      [
+        "ceramic",
+        39
+      ],
+      [
+        "ceramic",
+        4
+      ],
+      [
+        "gold",
+        1435
+      ],
+      [
+        "gold",
+        126
+      ],
+      [
+        "ceramic",
+        72
+      ],
+      [
+        "gold",
+        396
+      ],
+      [
+        "ceramic",
+        72
+      ],
+      [
+        "dark",
+        216
+      ],
       [
         "radome",
-        4316
-      ],
-      [
-        "gold",
-        476
-      ],
-      [
-        "gold",
-        236
+        13597
       ]
     ],
     "sma_bulkhead": [
