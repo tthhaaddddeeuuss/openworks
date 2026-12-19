@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LoRa radio assembly, step by step</title>
 <style>
-/* Wordless, step-by-step assembly of the LoRa radio: ?v=2 the top plate (step 4), ?v=3 closing the box (steps 7-8,
-   named Top and Bottom in a bar under the view). ?v=2 opens pulled apart, ?v=3 put together; the page around it drives
+/* Wordless, step-by-step assembly of the LoRa radio: ?v=2 the top plate (step 4, no step number shown), ?v=3 closing
+   the box (steps 7-8, named Top and Bottom in a bar under the view). ?v=2 opens pulled apart, ?v=3 put together; the page around it drives
    the hidden #explode checkbox.
    Same white bench, light, angle and matt finish as the end-plate and box mock-ups. */
 *{box-sizing:border-box}
@@ -286,7 +286,7 @@ function extent(){bb.makeEmpty();const pts=[];
 function frame(){const pts=extent(),dir=S.dir.clone().normalize();
   const put=d=>{cam.position.copy(dir).multiplyScalar(d).add(tgt);cam.lookAt(tgt);cam.updateMatrixWorld()};
   const ext=()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of pts){v.copy(p).project(cam);if(v.z>=1)return null;x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}return{x0,x1,y0,y1}};
-  bb.getCenter(tgt);let d=0;const top=BELOW?.92:cv.clientWidth<520?.7:.8;   // room for the step numbers, unless they sit under the view
+  bb.getCenter(tgt);let d=0;const top=BELOW||STEPS.length<2?.92:cv.clientWidth<520?.7:.8;   // room for the step numbers, unless they sit under the view or there is one step
   for(let k=0;k<3;k++){let lo=20,hi=5000;for(let i=0;i<30;i++){const m=(lo+hi)/2;put(m);const r=ext();if(r&&r.x1-r.x0<1.8&&r.y1-r.y0<top+.88&&r.y1<top)hi=m;else lo=m}
     d=hi;put(d);const r=ext();if(!r)break;const h=d*Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
     right.setFromMatrixColumn(cam.matrixWorld,0);up.setFromMatrixColumn(cam.matrixWorld,1);
@@ -302,7 +302,7 @@ function show(i){if(i===cur)return;cur=i;if(S){scene.remove(S.root);for(const b 
   [...nav.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'));
   touched=false;apply();frame()}
 if(BELOW){document.body.classList.add('below');document.querySelector('.bench').after(nav)}
-STEPS.forEach(([n,,name],i)=>{const b=document.createElement('button');b.type='button';b.textContent=name||n;b.setAttribute('aria-label','Step '+n+(name?': '+name.toLowerCase()+' end':''));b.id='s'+n;b.addEventListener('click',()=>show(i));nav.append(b)});
+if(STEPS.length>1)STEPS.forEach(([n,,name],i)=>{const b=document.createElement('button');b.type='button';b.textContent=name||n;b.setAttribute('aria-label','Step '+n+(name?': '+name.toLowerCase()+' end':''));b.id='s'+n;b.addEventListener('click',()=>show(i));nav.append(b)});
 function placeBadges(){const k=ease(e);for(const b of S.badges){const show=k>.6?(k-.6)/.4:0;b.el.style.opacity=show;if(!show)continue;
   b.o.localToWorld(v.copy(b.a));v.project(cam);b.el.style.left=((v.x+1)/2*cv.clientWidth)+'px';b.el.style.top=((1-v.y)/2*cv.clientHeight)+'px'}}
 

@@ -3,27 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>End plate 3D view</title>
+<title>Printed parts 3D view</title>
 <style>
+/* 3D view of printable STLs from assets/files/lora/.
+   ?p=Name,file.stl[,z] repeated: several parts, picked in a bar under the view, as in the Tracker mock-up.
+   ?f=file.stl[&up=z]: one part, no bar. z: show the part as it lies on the print bed (end plates stand up by default). */
+*{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+main{position:relative;flex:1;min-height:0}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-#msg{position:absolute;inset:0;display:grid;place-items:center;font:14px system-ui,sans-serif;color:#5c5962}
+#msg{position:absolute;inset:0;display:grid;place-items:center;font:14px system-ui,sans-serif;color:#5c5962;pointer-events:none}
+#msg[hidden]{display:none}
+nav{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;border-top:1px solid #eeebee;background:#fff;padding:8px}
+nav[hidden]{display:none}
+nav button{border:1px solid transparent;border-radius:4px;padding:7px 12px;background:#fff;color:#34323c;font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+nav button:hover{background:#f4f3fa}
+nav button[aria-pressed="true"]{color:#5135ba;background:#f0edff;font-weight:600}
+nav button:focus-visible{outline:2px solid #7253ed}
 </style>
 </head>
 <body>
-<canvas id="cv"></canvas>
-<div id="msg">Loading…</div>
+<main>
+  <canvas id="cv"></canvas>
+  <div id="msg">Loading…</div>
+</main>
+<nav id="parts" aria-label="Parts" hidden></nav>
 <script type="importmap">{"imports":{"three":"../lib/three-0.160.0/build/three.module.js","three/addons/":"../lib/three-0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {loadSTL,printMaterial,addLights} from '../lib/stl.js';
 
-const msg=document.getElementById('msg');
-const qs=new URLSearchParams(location.search),name=qs.get('f')||'';
-const flat=qs.get('up')==='z';   // ?up=z: show the part as it lies on the print bed (end plates stand up by default)
-if(!/^[\w.-]+\.stl$/.test(name)){msg.textContent='No file';throw new Error('bad file name');}
+const msg=document.getElementById('msg'),nav=document.getElementById('parts');
+const qs=new URLSearchParams(location.search);
+let parts=qs.getAll('p').map(s=>{const[n,f,u]=s.split(',');return{n,f,flat:u==='z'}});
+if(!parts.length)parts=[{n:'',f:qs.get('f')||'',flat:qs.get('up')==='z'}];
+if(parts.some(p=>!/^[\w.-]+\.stl$/.test(p.f))){msg.textContent='No file';throw new Error('bad file name');}
 
 const cv=document.getElementById('cv');
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
@@ -33,32 +50,44 @@ addLights(scene);
 const cam=new THREE.PerspectiveCamera(30,1,1,2000);
 const ctl=new OrbitControls(cam,cv);
 ctl.enablePan=false;ctl.minDistance=60;ctl.maxDistance=600;
+const mat=printMaterial();
 
 function draw(){renderer.render(scene,cam);}
-let radius=0,touched=false;
-const dir=flat?new THREE.Vector3(.42,.82,.62).normalize():new THREE.Vector3(.5,.66,.72).normalize();   // default 3/4 view: in front, to the right and above
-function frame(){ // fit the plate in both fields of view
-  if(!radius)return;
+let P=null,mesh=null,touched=false;
+function frame(){ // fit the part in both fields of view
+  if(!mesh)return;
+  const r=mesh.geometry.boundingSphere.radius,flat=P.flat;
+  // default 3/4 view: in front, to the right and above; a flat part is seen more from above
+  const dir=flat?new THREE.Vector3(.42,.82,.62).normalize():new THREE.Vector3(.5,.66,.72).normalize();
   const v=THREE.MathUtils.degToRad(cam.fov),hz=2*Math.atan(Math.tan(v/2)*cam.aspect);
-  // the plate's long side runs across the view, its short side and thickness up it
-  const d=Math.max(radius*1.08/Math.sin(hz/2),radius*(flat?1.06:.7)/Math.sin(v/2));   // a flat part seen from above is as deep as it is wide
+  // the long side runs across the view, the short side and thickness up it; a flat part seen from above is as deep as it is wide
+  const d=Math.max(r*1.08/Math.sin(hz/2),r*(flat?1.06:.7)/Math.sin(v/2));
   cam.position.copy(dir).multiplyScalar(d);ctl.target.set(0,0,0);ctl.update();
 }
 function size(){const w=cv.clientWidth,h=Math.max(cv.clientHeight,1);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!touched)frame();draw();}
 ctl.addEventListener('start',()=>{touched=true;});
-addEventListener('resize',size);
+new ResizeObserver(size).observe(cv);
 ctl.addEventListener('change',draw);
 
-loadSTL(name).then(g=>{
-  if(flat)g.rotateX(-Math.PI/2);   // print bed down
-  else g.rotateX(Math.PI/2);       // printed face-down: stand the outside face up, toward the viewer
-  g.center();
-  const m=new THREE.Mesh(g,printMaterial());
-  scene.add(m);
-  g.computeBoundingSphere();radius=g.boundingSphere.radius;
-  msg.remove();size();
-}).catch(e=>{msg.textContent='Could not load the model';console.error(e);});
-size();
+const cache={};
+function geo(p){return cache[p.f]??=loadSTL(p.f).then(g=>{
+  if(p.flat)g.rotateX(-Math.PI/2);   // print bed down
+  else g.rotateX(Math.PI/2);         // printed face-down: stand the outside face up, toward the viewer
+  g.center();g.computeBoundingSphere();return g})}
+function show(i){P=parts[i];
+  [...nav.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'));
+  if(mesh){scene.remove(mesh);mesh=null;draw()}
+  msg.textContent='Loading…';msg.hidden=false;
+  const want=P;
+  geo(P).then(g=>{if(P!==want)return;mesh=new THREE.Mesh(g,mat);scene.add(mesh);msg.hidden=true;touched=false;size();})
+    .catch(e=>{if(P===want)msg.textContent='Could not load the model';console.error(e);});
+}
+if(parts.length>1){
+  parts.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.n;b.addEventListener('click',()=>show(i));nav.append(b)});
+  nav.hidden=false;
+  parts.slice(1).forEach(p=>geo(p).catch(()=>{}));   // the other parts load in the background
+}
+show(0);
 </script>
 </body>
 </html>

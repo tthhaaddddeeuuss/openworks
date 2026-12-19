@@ -127,20 +127,12 @@ Hammond's end plates are blank aluminium. The printed top plate carries the ante
 
 <div class="stl-grid">
   <figure>
-    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_endplate_D_top_LORA-PWR-USB.stl" title="3D view of the top end plate" loading="lazy"></iframe>
-    <figcaption>Top plate: LoRa N, switch and USB-C</figcaption>
-  </figure>
-  <figure>
-    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_endplate_D_blank.stl" title="3D view of the blank bottom end plate" loading="lazy"></iframe>
-    <figcaption>Bottom plate: blank</figcaption>
-  </figure>
-  <figure>
-    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?f=hammond1455J_carrier_sled_RAK19007.stl&amp;up=z" title="3D view of the carrier sled" loading="lazy"></iframe>
-    <figcaption>Carrier sled, as printed: board side down, LiPo cradle up</figcaption>
+    <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?p=Top,hammond1455J_endplate_D_top_LORA-PWR-USB.stl&amp;p=Bottom,hammond1455J_endplate_D_blank.stl&amp;p=Sled,hammond1455J_carrier_sled_RAK19007.stl,z" title="3D view of the printed parts: top end plate, blank bottom end plate and carrier sled" loading="lazy"></iframe>
+    <figcaption>Top plate: LoRa N, switch and USB-C. Bottom plate: blank. Sled: as printed, board side down, LiPo cradle up</figcaption>
   </figure>
 </div>
 
-Drag a view to turn the plate. Click a file name in the table to download it: binary STL in millimetres, outside face down and ready to slice. On the top plate the N hole is 22.8 mm left of centre and the USB-C hole 22.8 mm right, seen from outside, with both flats on the same edge; the N hole is 16.3 mm with a 15.25 mm flat, and the USB-C hole is CAZN's cutout (Ø15.8 with a 15.0 mm flat) opened to 16.0 and 15.15 mm for printing. Both plates are 77.9 × 26.9 mm with 4 mm corners, so they drop into the pocket of Hammond's bezel (78.13 × 27.13 mm, 4 mm corners) with 0.1 mm to spare all round.
+Pick Top, Bottom or Sled under the view and drag to turn the part. Click a file name in the table to download it: binary STL in millimetres, outside face down and ready to slice. On the top plate the N hole is 22.8 mm left of centre and the USB-C hole 22.8 mm right, seen from outside, with both flats on the same edge; the N hole is 16.3 mm with a 15.25 mm flat, and the USB-C hole is CAZN's cutout (Ø15.8 with a 15.0 mm flat) opened to 16.0 and 15.15 mm for printing. Both plates are 77.9 × 26.9 mm with 4 mm corners, so they drop into the pocket of Hammond's bezel (78.13 × 27.13 mm, 4 mm corners) with 0.1 mm to spare all round.
 
 The carrier sled holds the boards and the battery. Print it board side down in PETG or ASA, without supports. The board stands on four 3 mm spacers, held by M2.5 × 8 mm countersunk screws from below and nuts on top, and the cell is foam-taped into the cradle, which takes cells up to about 50 mm wide. The sled is 96 mm long: it reaches to about 2 mm from the bottom plate and stops short of the connectors on the top plate. The board sits at the bottom end with its USB-C facing the top plate, and the cell's lead comes up through the slot just past it. The sled's four holes match the RAK19007's mounting holes in RAK's 3D model, as the drawing below shows; they look mirrored in the viewer above because the sled is shown as printed, board side down.
 

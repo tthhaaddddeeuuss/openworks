@@ -34,7 +34,7 @@
   }
 }
 
-// 3D views of the printable STL files, full width like the case mock-up
+// 3D view of the printable STL files, full width like the case mock-up
 .stl-grid {
   margin: $sp-4 0 $sp-6;
 
@@ -43,7 +43,7 @@
   iframe {
     display: block;
     width: 100%;
-    height: 360px;
+    height: 410px;   // the view and the bar of parts under it
     border: 1px solid #eeebee;
     border-radius: 4px;
   }
