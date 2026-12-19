@@ -119,18 +119,18 @@ Hammond's end plates are blank aluminium. The printed top plate carries the ante
 | Bottom | [hammond1455J\_endplate\_D\_blank.stl]({{ '/assets/files/lora/hammond1455J_endplate_D_blank.stl' | relative_url }}) |
 | Carrier sled | [hammond1455J\_carrier\_sled\_RAK19007.stl]({{ '/assets/files/lora/hammond1455J_carrier_sled_RAK19007.stl' | relative_url }}) |
 
+There are three ways to make the end plates:
+
+- **3D print them**, yourself or through [JLCPCB's 3D printing service](https://jlc3dp.com/): upload the STL files as they are. Use black ASA (UV-stable outdoors) or PETG, 0.2 mm layers and 5 walls or 100 % infill; each plate takes about 30 minutes on a home printer.
+- **CNC machine the top plate** in aluminium through [JLCPCB's CNC service](https://jlccnc.com/) for a metal finish like Hammond's own plates. JLCPCB recommends STEP files for CNC work rather than STL ([JLCCNC file formats](https://jlccnc.com/help/article/introduction-of-stl-stp-file-formats)). Upload [hammond1455J\_endplate\_D\_top\_LORA-PWR-USB\_CNC.step]({{ '/assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.step' | relative_url }}) with its [drawing (PDF)]({{ '/assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.pdf' | relative_url }}), and order 6061 aluminium with a black anodised finish. The STEP matches the printed top plate except for the USB-C hole: it is Ø15.85 with a 15.05 mm flat, the middle of CAZN's cut-out (Ø15.8 +0.1/0, flat 15.0 +0.1/0), so it is never under size after anodising. The drawing asks for +0.05/0 on that hole, tighter than a general tolerance, so upload it too. Keep the bottom plate printed: the BLE antenna inside it needs the plastic to reach the phone.
+- **Drill Hammond's own top plate.** The box comes with two 1.5 mm aluminium end plates. Print the [1:1 drilling template]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }}) (PDF, A4) at 100 %, check its 100 mm scale bar with a ruler, tape the drawing to the outside of the plate over the screw holes, then centre-punch and drill. The template's "How to use" notes list each step. Print the blank bottom plate all the same: an aluminium one would shield the BLE antenna.
+- 
 <div class="stl-grid">
   <figure>
     <iframe src="{{ '/assets/mockups/stl-viewer/' | relative_url }}?p=Top,hammond1455J_endplate_D_top_LORA-PWR-USB.stl&amp;p=Bottom,hammond1455J_endplate_D_blank.stl&amp;p=Sled,hammond1455J_carrier_sled_RAK19007.stl,z" title="3D view of the printed parts: top end plate, blank bottom end plate and carrier sled" loading="lazy"></iframe>
     <figcaption>Top plate: LoRa N, switch and USB-C. Bottom plate: blank. Sled: as printed, board side down, LiPo cradle up</figcaption>
   </figure>
 </div>
-
-There are three ways to make the end plates:
-
-- **3D print them**, yourself or through [JLCPCB's 3D printing service](https://jlc3dp.com/): upload the STL files as they are. Use black ASA (UV-stable outdoors) or PETG, 0.2 mm layers and 5 walls or 100 % infill; each plate takes about 30 minutes on a home printer.
-- **CNC machine the top plate** in aluminium through [JLCPCB's CNC service](https://jlccnc.com/) for a metal finish like Hammond's own plates. JLCPCB recommends STEP files for CNC work rather than STL ([JLCCNC file formats](https://jlccnc.com/help/article/introduction-of-stl-stp-file-formats)). Upload [hammond1455J\_endplate\_D\_top\_LORA-PWR-USB\_CNC.step]({{ '/assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.step' | relative_url }}) with its [drawing (PDF)]({{ '/assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.pdf' | relative_url }}), and order 6061 aluminium with a black anodised finish. The STEP matches the printed top plate except for the USB-C hole: it is Ø15.85 with a 15.05 mm flat, the middle of CAZN's cut-out (Ø15.8 +0.1/0, flat 15.0 +0.1/0), so it is never under size after anodising. The drawing asks for +0.05/0 on that hole, tighter than a general tolerance, so upload it too. Keep the bottom plate printed: the BLE antenna inside it needs the plastic to reach the phone.
-- **Drill Hammond's own top plate.** The box comes with two 1.5 mm aluminium end plates. Print the [1:1 drilling template]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }}) (PDF, A4) at 100 %, check its 100 mm scale bar with a ruler, tape the drawing to the outside of the plate over the screw holes, then centre-punch and drill. The template's "How to use" notes list each step. Print the blank bottom plate all the same: an aluminium one would shield the BLE antenna.
 
 ### Parts to buy (1 EUD + spares)
 
@@ -163,8 +163,6 @@ Quantities are for one radio plus spares. Every shop below lists France or the E
 
 The boards ride on the printed sled, which slides into the board slots along the box's side walls, with the flat LiPo in the cradle under it. The two 3D viewers below show step 4, and steps 7 and 8. Click a step number to change step, drag to turn, scroll or pinch to zoom, and tick or untick "Exploded view" to pull the parts apart or put them together; [open the viewer full screen]({{ '/assets/mockups/lora-assembly/' | relative_url }}). The pictures show the same build with labels. The RAK boards, the Grayhill switch, the Taoglas antenna and the Hammond box are their makers' own 3D models; the Kilo knob, the CAZN socket and its dust cap are drawn from their drawings; the N bulkhead, the cell, the leads, nuts and spacers are approximate.
 
-#### Carrier sled
-
 1. Fit the RAK4631 in the core slot and fix it with its four screws. The other WisBlock slots stay empty.
 2. Put a 3 mm spacer on each of the sled's four holes and lay the RAK19007 on them at the end away from the finger notch, its USB-C facing the notch. Push an M2.5 × 8 mm countersunk screw up through each hole from the cradle side and tighten a nut on top. The holes are not on a rectangle (one sits 2 mm further into its corner), so the board only fits one way round.
 3. Turn the sled over and foam-tape the flat LiPo into the cradle, against its long wall, with its lead at the finger-notch end. Push the lead up through the slot just past the board's USB-C.
@@ -178,8 +176,6 @@ The same stack pulled apart: the core plugs onto its slot's connector and is hel
 ![3D view of the printed carrier sled: on the left, the RAK19007 on 3 mm spacers with nuts on top, the tongues, cable-tie slots, lead slot and finger notch; on the right, the sled turned over, with the LiPo sliding into a cradle that has one long wall and countersunk holes]({{ '/assets/images/lora/carrier-sled.jpg' | relative_url }})
 The printed carrier sled: board side on the left, turned over on the right with the cell going into the open cradle.
 
-#### Top plate and leads
-
 <iframe id="lora-asm-2" src="{{ '/assets/mockups/lora-assembly/' | relative_url }}?v=2&amp;embed" class="asm-mockup" title="3D assembly step 4: the top plate" loading="lazy"></iframe>
 <div class="mockup-controls" data-mockup-frame="lora-asm-2">
   <label><input type="checkbox" data-target="explode" checked> Exploded view</label>
@@ -188,8 +184,6 @@ The printed carrier sled: board side on the left, turned over on the right with 
 {: start="4" style="counter-reset: step-counter 3"}
 4. Top plate, seen from outside, left to right: push the N bulkhead through its hole from the inside with its O-ring against the plate, then fit the washer and nut outside. Fit the Grayhill switch from the inside, seated in its pocket, then its nut outside. Push the CAZN USB-C socket through from the inside on its gasket, slip the dust cap's ring over the thread outside, tighten the nut over it and screw the cap on. Line all three D-flats up with the printed flats, on the plate's edge nearest the O and I marks. Splice the battery lead through the switch and set its end stops for a two-position throw.
 5. Hold the top plate a few centimetres from the carrier's top end. Plug the N pigtail into the RAK4631's LoRa U.FL, the battery lead into the RAK19007's JST socket and the BLE antenna into the RAK4631's BLE U.FL. Fold the CAZN ribbon's spare length flat on the deck between the board and the top plate, give it a half twist across the deck and push its plug into the RAK19007's USB-C, which faces the top plate.
-
-#### Closing the box
 
 <iframe id="lora-asm-3" src="{{ '/assets/mockups/lora-assembly/' | relative_url }}?v=3&amp;embed" class="asm-mockup" title="3D assembly steps 7 and 8: closing the box" loading="lazy"></iframe>
 <div class="mockup-controls" data-mockup-frame="lora-asm-3">
