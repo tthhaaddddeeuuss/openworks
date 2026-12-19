@@ -328,9 +328,8 @@ async function start() {
       views.Guide=tour.reset;
     }else{
       place();
-      function show({mated=true,inside=false,xray=false}={}) {
+      function show({mated=true,xray=false}={}) {
         blade.visible=ts.visible=lid.visible=strap.visible=mated;
-        enclosure.visible=!inside;
         shell(xray);
       }
       views.Radio = () => {
@@ -349,10 +348,6 @@ async function start() {
       views['X-ray'] = () => {
         show({xray:true});
         pose([.15,1,.32],[1,0,0],-8,[0,0,-53],109,180);
-      };
-      views.Inside = () => {
-        show({inside:true,mated:false});
-        pose([0,1,.42],[1,0,0]);
       };
     }
   }
@@ -389,7 +384,7 @@ async function start() {
     if (o.isMesh) o.castShadow = o.receiveShadow = true;
   });
   function draw(){renderer.render(scene,camera);tour?.labels()}
-  let active = Object.keys(views)[0];
+  let active = model ? Object.keys(views)[0] : 'Top end';
   const nav = document.querySelector('#views');
   function select(key) {
     active = key;
@@ -417,7 +412,7 @@ async function start() {
 start().catch(e => {
   const still = new Image();
   const step = Number(new URLSearchParams(location.search).get('step'))||1;
-  const name = model==='assembly' ? 'step-'+step : ['boards','plate'].includes(model) ? model : 'radio';
+  const name = model==='assembly' ? 'step-'+step : ['boards','plate','radio'].includes(model) ? model : 'top';
   still.src = '../../images/tracker/' + name + '.jpg';
   still.alt = canvas.getAttribute('aria-label').split('.')[0].replace('Interactive','Static');
   still.style.cssText = 'height:100%;width:100%;object-fit:contain;min-height:0';

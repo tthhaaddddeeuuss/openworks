@@ -53,22 +53,6 @@ Print the A4 drawing at 100% and check the 100 mm scale bar before using the low
 
 In the clearance model the cap body clears the blade by **2.00 mm** and the TS.16 by **2.26 mm**. The turning tab comes within **0.75 mm** of the blade and **1.01 mm** of the TS.16. Those gaps exclude print variation, the flexible tether and your fingers. Test the cap, actual plug and both antennas together before printing a batch.
 
-## Receiver and radio
-
-The RAK4631 handles LoRa and Bluetooth. The green board beside it is the **RAK12501** with a Quectel L76K receiver. Its 24-pin connector uses **slot A (J4)** on the top of the RAK19007. The long board extends over slot B, which stays empty. The small gold socket at the far end of the green board is the GNSS antenna input.
-
-<iframe src="{{ '/assets/mockups/tracker/' | relative_url }}?model=boards" title="RAK19007 with the RAK4631 core and RAK12501 in slot A" class="box-mockup" loading="lazy"></iframe>
-
-[Inspect the board stack full screen]({{ '/assets/mockups/tracker/' | relative_url }}?model=boards). The receiver talks to the core over UART. The TS.16.0111 is an active antenna covering GPS L1, Galileo E1, BeiDou B1 and GLONASS G1.
-
-### Power for the TS.16.0111
-
-[Taoglas specifies 1.8–5.5 V and 12 mA at 3 V](https://www.taoglas.com/datasheets/TS.16.0111.pdf#page=5). The [L76K antenna output](https://files.waveshare.com/upload/d/db/Quectel_L76K_Hardware_Design_V1.0.pdf#page=19) follows its supply. On [RAK’s schematic](https://images.docs.rakwireless.com/wisblock/rak12501/datasheet/rak12501-schematic.png), pin 14 feeds J8 through R24 (10 Ω) and L1. At that load, **3.30 V − 0.012 A × 10 Ω = 3.18 V** before other losses.
-
-![RAK12501 passing DC to the TS.16.0111 and receiving GNSS signals over the same coax and SMA jack]({{ '/assets/images/tracker/gnss-feed.svg' | relative_url }})
-
-The estimate falls within the antenna’s input range. This build uses the receiver’s own supply over a DC-continuous coax lead. Verify loaded voltage at the SMA on battery power and confirm an outdoor fix.
-
 ## Bill of materials
 
 Quantities are for one prototype. Check the drawing against the actual jack and cable assemblies before ordering multiples.
