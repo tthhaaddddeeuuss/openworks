@@ -119,11 +119,11 @@ The [Hammond 1455J1201BK](https://www.hammfg.com/part/1455j1201bk) is an extrude
 
 Hammond's end plates are blank aluminium. The printed top plate carries the antenna connector, the switch and the USB-C; the printed bottom plate is blank, so the BLE antenna stuck inside it can reach the phone; the sled holds the boards and battery in the box's slots.
 
-| File | Plate | Holes | Engraving |
-| --- | --- | --- | --- |
-| [hammond1455J\_endplate\_D\_top\_LORA-PWR-USB.stl]({{ '/assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB.stl' | relative_url }}) | Top | N Ø16.3 D-flat, switch Ø6.6 in a Ø14.5 pocket, USB-C Ø16.0 D-flat | O and I beside the knob |
-| [hammond1455J\_endplate\_D\_blank.stl]({{ '/assets/files/lora/hammond1455J_endplate_D_blank.stl' | relative_url }}) | Bottom | Screw holes only; the BLE antenna is stuck inside | None |
-| [hammond1455J\_carrier\_sled\_RAK19007.stl]({{ '/assets/files/lora/hammond1455J_carrier_sled_RAK19007.stl' | relative_url }}) | Carrier sled | 4 × M2.5, countersunk on the cell side; 12 cable-tie slots; a slot for the cell's lead | None |
+| Plate | File |
+| --- | --- |
+| Top | [hammond1455J\_endplate\_D\_top\_LORA-PWR-USB.stl]({{ '/assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB.stl' | relative_url }}) |
+| Bottom | [hammond1455J\_endplate\_D\_blank.stl]({{ '/assets/files/lora/hammond1455J_endplate_D_blank.stl' | relative_url }}) |
+| Carrier sled | [hammond1455J\_carrier\_sled\_RAK19007.stl]({{ '/assets/files/lora/hammond1455J_carrier_sled_RAK19007.stl' | relative_url }}) |
 
 <div class="stl-grid">
   <figure>
