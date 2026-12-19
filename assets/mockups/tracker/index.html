@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracker · OpenWorks</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;color:#34323c;font:14px/1.35 system-ui,sans-serif}
+main{flex:1;min-height:0;position:relative;background:linear-gradient(155deg,#fff 40%,#f6f7fa)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1em}
+nav{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;border-top:1px solid #eeebee;background:white;padding:8px}
+nav:empty{display:none}
+button{color:inherit;background:white;font:inherit;border:1px solid transparent;cursor:pointer;padding:7px 12px;border-radius:4px}
+button:hover{background:#f4f3fa}
+button[aria-pressed=true]{color:#5135ba;background:#f0edff;font-weight:600}
+button:focus-visible{outline:2px solid #7253ed}
+#reset{position:absolute;right:10px;top:10px;padding:6px;line-height:0;background:#ffffffdf;border-color:#e9e9ee}
+@media(max-width:460px){button{padding:7px 6px;font-size:13px}nav{gap:1px;padding:6px 1px}}
+</style>
+<script type="importmap">{"imports":{"three":"../lib/three-0.160.0/build/three.module.js","three/addons/":"../lib/three-0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main>
+  <canvas aria-label="Interactive Tracker model. Drag to turn and pinch or scroll to zoom."></canvas>
+  <div id="msg" role="status">Loading Tracker…</div>
+  <button id="reset" title="Reset view" aria-label="Reset view">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.45 7.24M3 4v7h7"/></svg>
+  </button>
+</main>
+<nav aria-label="Model views"></nav>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

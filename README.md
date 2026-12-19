@@ -7,6 +7,7 @@ Open source builds for off-grid communications.
 ## Builds
 
 - **[LoRa](https://tthhaaddddeeuuss.github.io/openworks/docs/builds/lora.html)**: one body-worn 868 MHz Meshtastic radio in a rugged aluminium box, paired to an iPhone or iPad through iTAK.
+- **[Tracker](https://tthhaaddddeeuuss.github.io/openworks/docs/builds/tracker.html)** pairs the 868 MHz radio with an on-board GNSS receiver and a separate Waveshare Q23 antenna.
 - **[HaLow](https://tthhaaddddeeuuss.github.io/openworks/docs/builds/halow.html)**: a two-node Wi-Fi HaLow mesh on OpenMANET, built on a Raspberry Pi 4.
 - **[Ridar](https://tthhaaddddeeuuss.github.io/openworks/docs/builds/ridar.html)**: a receive-only box that puts Remote ID drones and ADS-B aircraft on an ATAK map.
 - **[RNode](https://tthhaaddddeeuuss.github.io/openworks/docs/builds/rnode.html)**: Reticulum over a €20 LoRa radio, spanning HaLow, LoRa and the internet.

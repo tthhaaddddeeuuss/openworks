@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="246" viewBox="0 0 740 246" role="img" aria-labelledby="name desc">
+  <title id="name">Tracker GNSS antenna feed</title>
+  <desc id="desc">Proposed 50 ohm signal path. The Q23 on SMA receives DC from a bias tee. A DC block separates that supply from J8 on the RAK12501. The regulated supply still needs to be selected.</desc>
+  <defs>
+    <marker id="rf" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#383641" d="M0 0 6 3 0 6Z"/></marker>
+    <marker id="power" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#583ac4" d="M0 0 6 3 0 6Z"/></marker>
+  </defs>
+  <rect x="1" y="1" width="738" height="244" rx="8" fill="#fafafd" stroke="#e4e3eb"/>
+  <g stroke="#484653" stroke-width="1.5" fill="#fff">
+    <rect x="24" y="36" width="154" height="84" rx="5"/>
+    <rect x="293" y="36" width="154" height="84" rx="5"/>
+    <rect x="562" y="36" width="154" height="84" rx="5"/>
+    <rect x="246" y="175" width="248" height="47" rx="5" stroke="#583ac4" fill="#f3efff"/>
+  </g>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#292833" font-size="18">
+    <g font-weight="600" font-size="21">
+      <text x="101" y="71">Q23</text>
+      <text x="370" y="71">Bias tee</text>
+      <text x="639" y="71">RAK12501</text>
+    </g>
+    <text x="101" y="98">SMA</text>
+    <text x="370" y="98">50 Ω</text>
+    <text x="639" y="98">J8 · I-PEX</text>
+    <text x="235" y="52">RF</text>
+    <text x="505" y="52">RF</text>
+    <text x="505" y="102">DC block</text>
+    <g fill="#583ac4">
+      <text x="235" y="116">DC</text>
+      <text x="370" y="205" font-weight="600">Regulated supply</text>
+    </g>
+  </g>
+  <g stroke-width="2.3" fill="none">
+    <path d="M178 66H291M447 66H500M500 54V78M509 54V78" stroke="#383641"/>
+    <path d="M178 66H291M509 66H560" stroke="#383641" marker-end="url(#rf)"/>
+    <path d="M293 91H180M370 175V122" stroke="#583ac4" marker-end="url(#power)"/>
+  </g>
+</svg>
