@@ -13,12 +13,6 @@ Draft
 One body-worn 868 MHz Meshtastic radio in a rugged aluminium box, paired to an iPhone or iPad through iTAK.
 {: .fs-6 .fw-300 }
 
-This radio build is written for builders in France: suppliers, prices and radio rules are French and EU (see [Regulations]({% link docs/guides/regulations.md %})).
-
----
-
-## Summary
-
 Build one body-worn radio on Meshtastic: a RAK4631 core on a RAK19007 base board inside a black Hammond aluminium box with 3D-printed end plates and a quality LoRa blade antenna, paired to iPhone and iPad through the Meshtastic app. The radio has no GPS of its own: it takes its position from the paired phone. Expect roughly €140 in parts. I will ultimately present a 1W repeater as a separate build.
 
 | Decision | Choice | Why |
@@ -132,20 +126,11 @@ Hammond's end plates are blank aluminium. The printed top plate carries the ante
   </figure>
 </div>
 
-Pick Top, Bottom or Sled under the view and drag to turn the part. Click a file name in the table to download it: binary STL in millimetres, outside face down and ready to slice. On the top plate the N hole is 22.8 mm left of centre and the USB-C hole 22.8 mm right, seen from outside, with both flats on the same edge; the N hole is 16.3 mm with a 15.25 mm flat, and the USB-C hole is CAZN's cutout (Ø15.8 with a 15.0 mm flat) opened to 16.0 and 15.15 mm for printing. Both plates are 77.9 × 26.9 mm with 4 mm corners, so they drop into the pocket of Hammond's bezel (78.13 × 27.13 mm, 4 mm corners) with 0.1 mm to spare all round.
-
-The carrier sled holds the boards and the battery. Print it board side down in PETG or ASA, without supports. The board stands on four 3 mm spacers, held by M2.5 × 8 mm countersunk screws from below and nuts on top, and the cell is foam-taped into the cradle, which takes cells up to about 50 mm wide. The sled is 96 mm long: it reaches to about 2 mm from the bottom plate and stops short of the connectors on the top plate. The board sits at the bottom end with its USB-C facing the top plate, and the cell's lead comes up through the slot just past it. The sled's four holes match the RAK19007's mounting holes in RAK's 3D model, as the drawing below shows; they look mirrored in the viewer above because the sled is shown as printed, board side down.
-
-![Drawing of the RAK19007 outline from RAK's 3D model laid over the sled's deck: on the left as fitted, board side up with the top plate on the right, all four board holes on the sled's holes and the USB-C facing the top plate; on the right as printed, cradle side up, the same pattern mirrored]({{ '/assets/images/lora/sled-holes.png' | relative_url }})
-The RAK19007's holes on the sled. Hole labels are board coordinates in millimetres, as in RAK's model.
-
 There are three ways to make the end plates:
 
 - **3D print them**, yourself or through [JLCPCB's 3D printing service](https://jlc3dp.com/): upload the STL files as they are. Use black ASA (UV-stable outdoors) or PETG, 0.2 mm layers and 5 walls or 100 % infill; each plate takes about 30 minutes on a home printer.
 - **CNC machine the top plate** in aluminium through [JLCPCB's CNC service](https://jlccnc.com/) for a metal finish like Hammond's own plates. JLCPCB recommends STEP files for CNC work rather than STL ([JLCCNC file formats](https://jlccnc.com/help/article/introduction-of-stl-stp-file-formats)). Upload [hammond1455J\_endplate\_D\_top\_LORA-PWR-USB\_CNC.step]({{ '/assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.step' | relative_url }}) with its [drawing (PDF)]({{ '/assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.pdf' | relative_url }}), and order 6061 aluminium with a black anodised finish. The STEP matches the printed top plate except for the USB-C hole: it is Ø15.85 with a 15.05 mm flat, the middle of CAZN's cut-out (Ø15.8 +0.1/0, flat 15.0 +0.1/0), so it is never under size after anodising. The drawing asks for +0.05/0 on that hole, tighter than a general tolerance, so upload it too. Keep the bottom plate printed: the BLE antenna inside it needs the plastic to reach the phone.
 - **Drill Hammond's own top plate.** The box comes with two 1.5 mm aluminium end plates. Print the [1:1 drilling template]({{ '/assets/files/lora/hammond1455J_drilling_template_1to1.pdf' | relative_url }}) (PDF, A4) at 100 %, check its 100 mm scale bar with a ruler, tape the drawing to the outside of the plate over the screw holes, then centre-punch and drill. The template's "How to use" notes list each step. Print the blank bottom plate all the same: an aluminium one would shield the BLE antenna.
-
-Whichever way you choose, test-fit the N bulkhead, switch, USB-C socket, dust cap and screws on a first plate before making the final set.
 
 ### Parts to buy (1 EUD + spares)
 
@@ -469,30 +454,3 @@ If you already own a printer with an enclosure and a VNA, the cash outlay drops 
 - [ ] Does the battery plug, which goes into the RAK19007 from above, clear the lid with its lead bent over?
 - [ ] Base station with OpenTAKServer and MESH-API now, or after the field exercise?
 - [ ] Team colour scheme and callsign format for the ID plates
-
-### Sources
-
-- [Meshtastic LoRa configuration (EU\_868 limits)](https://meshtastic.org/docs/configuration/radio/lora/)
-- [Meshtastic radio settings (868 MHz band)](https://meshtastic.org/docs/overview/radio-settings/)
-- [TTN EU868 sub-bands](https://www.thethingsnetwork.org/docs/lorawan/regional-parameters/eu868/)
-- [Meshtastic modem preset table](https://d-central.tech/fr/meshtastic-modem-presets/)
-- [Meshtastic iOS TAK server announcement](https://meshtastic.org/blog/tak-server-integration-ios/)
-- [Chaos Koalas: ATAK over Meshtastic, verified Oct 2026](https://chaoskoalas.com/advanced-guides/meshtastic-atak-integration/)
-- [Meshtastic ATAK plugin docs](https://meshtastic.org/docs/software/integrations/integrations-atak-plugin/)
-- [Meshtastic app on the App Store](https://apps.apple.com/app/meshtastic/id1586432531)
-- [TAK Aware on the App Store](https://apps.apple.com/us/app/-/id6738631659)
-- [TAK Meshtastic Gateway](https://pypi.org/project/TAK-Meshtastic-Gateway)
-- [OpenTAKServer Meshtastic integration](https://deepwiki.com/brian7704/OpenTAKServer/7.1-meshtastic-mesh-network-integration)
-- [RAK WisBlock Meshtastic Starter Kit](https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit)
-- [RAK WisMesh High Power Booster Starter Kit](https://store.rakwireless.com/products/meshtastic-1w-lora-booster-kit-rak3401)
-- [RAK19007 overview](https://docs.rakwireless.com/product-categories/wisblock/rak19007/overview/)
-- [Meshtastic RAK base-board notes](https://meshtastic.org/docs/hardware/devices/rak/base-board)
-- [RAK printable portable enclosures](https://docs.rakwireless.com/product-categories/accessories/3d-printable-enclosures/portable/)
-- [Atlavox M1](https://atlavox.com/products/atlavox-m1) and [Atlavox Beacon](https://atlavox.com/products/atlavox-beacon-solar-meshtastic-node)
-- [Sunkworks Rugged Mesh EUD](https://sunkworkstec.com/products/rugged-mesh-e-u-d-base-no-antennas)
-- [Muzi Works R1](https://muzi.works/products/r1-with-external-antenna)
-- [GoTAK](https://getgotak.com/)
-- [Hexaspot EU868 antenna guide](https://hexaspot.com/blogs/news/maximise-your-meshtastic-range-the-complete-eu868-antenna-guide) and [GT-800 whip](https://hexaspot.com/products/flexible-lora-antenna-868mhz)
-- [NomadShell](https://www.printables.com/model/1255554-nomadshell), [MESH.ops](https://makerworld.com/models/2227901), [Rugged RAK 1W case](https://makerworld.com/models/2911641)
-
-Enclosure sources: [Hammond 1455J1201BK part page](https://www.hammfg.com/part/1455j1201bk) (end-plate and extrusion drawing, STEP models), [RS 773-2953](https://ie.rs-online.com/web/p/general-purpose-enclosures/7732953), [Kilo DDS-50-4-6 on DigiKey](https://www.digikey.com/en/products/detail/kilo-international/DDS-50-4-6/305314), [Grayhill series 56 datasheet](https://www.mouser.com/datasheet/2/626/grhls00363_1-2289344.pdf), [Grayhill 56SDP36 on DigiKey](https://www.digikey.com/en/products/detail/grayhill-inc/56SDP36-01-2-AJN/2678565), [Taoglas TD.95.6H31 on DigiKey](https://www.digikey.ie/en/products/detail/taoglas-limited/TD-95-6H31/13534304), [CAZN Electrics](https://www.caznelectrics.com/), [end-plate 3D mock-up]({{ '/assets/mockups/lora-endplate/' | relative_url }}), [3D assembly viewer]({{ '/assets/mockups/lora-assembly/' | relative_url }}).
