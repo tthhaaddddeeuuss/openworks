@@ -1,54 +1,59 @@
 # LoRa variant: a 4-hole flange N jack on the top plate
 
-A variant of the [LoRa build](../../docs/builds/lora.md). The main build's single-hole N bulkhead is held by one nut against a printed plate. Over time the plastic creeps under the nut, the nut loosens, and the 228 mm blade levers the jack loose. This variant swaps it for an N jack on a 1" square, 4-hole flange. The two outer flange holes sit over the box's own corner screws, so the antenna's leverage goes into the aluminium extrusion rather than into the plastic.
+A variant of the [LoRa build](../../docs/builds/lora.md). The main build's single-hole N bulkhead is held by one nut against a printed plate. Over time the plastic creeps under the nut, the nut loosens, and the 228 mm blade turns and levers the jack loose. This variant swaps it for the IMS 198.62.2218.095, an N jack on a 17.5 mm square, 4-hole flange. Four M3 screws hold it, so it can't turn, and the blade's load is spread over four points.
 
 **Status:** concept.
 - **Plate:** drawn and ready to print. Not yet printed or fitted.
-- **Jack:** not yet in hand. RAK publishes no drawing for its pigtail, so the flange is assumed to be the common 1" square with 0.718" (18.24 mm) hole spacing. Measure it before printing (see [Open points](#open-points)).
+- **Jack:** not yet in hand. It is drawn from IMS's drawing and product picture, not from a 3D model; check it against the jack before printing (see [Open points](#open-points)).
 - **Site:** this folder is not published on the site.
 
 ![The top plate from outside](images/01-outside.png)
 
 ## Pictures
 
+The pictures leave the antenna out.
+
 | | |
 |---|---|
-| [Outside](images/01-outside.png) | The plate with the flange jack, screws and the main build's switch, knob, USB-C and antenna, and the face straight on |
-| [Inside](images/02-inside.png) | The inserts, the 13 mm hole and the pigtail cable, with the box hidden |
-| [Parts](images/03-parts.png) | Pulled apart in assembly order |
+| [Outside](images/01-outside.png) | The plate with the flange jack, its screws and the main build's switch, knob and USB-C, and the face straight on |
+| [Inside](images/02-inside.png) | The inserts, the nuts, the jack's dielectric and pin, and the cable soldered to the pin and the tag, with the box hidden |
+| [Parts](images/03-parts.png) | Pulled apart along the jack's axis, in assembly order |
 
 ## How it works
 
-- **The jack moves 3.1 mm outward,** from x −22.8 to x −25.89 seen from outside. In the main build's place, the flange's two outer holes would land 3.1 mm from the box's corner screws, too close to share the plate with them.
-- **At −25.89, the flange's two outer holes sit over the box's two left corner screws** (x −35.01, y ±9.51). Those two screws become #6 × 5/8" pan heads that go through the flange, the gasket and the plate into the extrusion's corner channels. The flange's holes sit 0.39 mm off the screws in y, so they are drilled out to 4.5 mm (a #6 screw needs at least 4.28 mm).
-- **The two inner flange holes** take M3 × 6 pan-head screws into M3 × 3 mm heat-set inserts. The inserts are the plate's full thickness and go in from the outside face, so the flange clamps straight onto their ends.
-- **The knob gets more room.** The gap between the Kilo knob's skirt (r 9.42) and the TD.95's body (r 11.4) grows from 2.0 mm to 5.1 mm.
-- **The flange's corners** stand 0.88 mm past the plate's 4 mm corner radius. They sit above the bezel rim, so this is only a looks matter.
+- **The jack stays where the main build has it,** at x −22.8 seen from outside. The antenna and the knob keep the main build's spacing: 2.0 mm between the Kilo knob's skirt and the TD.95's body. The jack can't go further out: the flange's edge is already 0.5 mm from the countersinks of the box's left corner screws.
+- **The jack is made for a metal panel.** It mounts from the front: the flange bears on the outside face, and a 4 mm dielectric with a 1.3 mm solder pin goes back through a small hole. Behind the flange, the drawing gives 7.3 mm of dielectric and pin (26 mm overall, 18.7 mm in front). Through the 1 mm gasket and the 3 mm plate, the dielectric ends 1 mm past the inside face, and the pin 2.3 mm beyond it.
+- **Four M3 screws on a 12.7 mm square.**
+  - **Outer pair:** M3 × 6 pan heads into M3 × 3 mm heat-set inserts. A nut on the lower one would touch the extrusion's inner ribs.
+  - **Inner pair:** M3 × 10 pan heads through the plate, with nuts inside.
+- **The braid needs its own path to ground.** On a metal panel, the flange grounds the cable's braid through the panel. On a printed plate nothing metal is behind the flange. So the braid is soldered to a tag under the lower inner screw's nut, and the screw ties it to the flange. The tag's tab is bent down, away from the plastic, and its solder hole is 4.6 mm from the pin.
+- **The cable is a U.FL (MHF1) pigtail with a bare end,** 1.13 mm coax, 100–150 mm like the main build's. Its centre conductor is soldered along the pin and its braid to the tag.
 
-`source/plate.py` checks the fits against Hammond's extrusion and bezel models: the jack, its rear, the gasket, the inserts and the M3 screws don't touch either. The #6 screws overlap the extrusion only in its corner channels, where their thread bites.
+`source/plate.py` checks the fits against Hammond's extrusion and bezel models and the main build's switch, knob and USB-C models. The jack, gasket, inserts, screws, nuts and tag don't touch any of them. The nuts are 6.9 mm from the switch body.
 
 ## Parts to buy
 
 | # | Part | Qty | Note |
 |---|---|---|---|
 | 1 | Printed top plate, [files/hammond1455J_endplate_top_LORA-PWR-USB_N-flange.stl](files/hammond1455J_endplate_top_LORA-PWR-USB_N-flange.stl) | 1 | Replaces the main build's top plate |
-| 2 | N jack on a 4-hole flange, wired to a U.FL/MHF-1 plug. Either: | 1 | |
-| 2a | [RAK 910169](https://store.rakwireless.com/products/ipex-to-n-type-antenna-connector) "MHF to N-Type", 15 cm | | Ready-made pigtail, about $5. Flange size not published |
-| 2b | Amphenol RF 901-9720 (stainless, N jack to SMA jack, 1.00" square flange, 2.0 mm thick) + Amphenol RF 095-902-544-100 (AMC plug to SMA plug, 100 mm, 1.13 mm cable) | | All-Amphenol, no soldering, adds one SMA joint |
-| 3 | Flange gasket, [files/N-flange_gasket_TPU_1mm.stl](files/N-flange_gasket_TPU_1mm.stl), printed in TPU | 1 | Optional, or cut from 1 mm rubber sheet |
-| 4 | #6 × 5/8" pan-head thread-forming screws, stainless | 2 | Through the flange into the box's two left corner channels |
+| 2 | [IMS 198.62.2218.095](https://www.imscs.com/en/eCatalog/product/198-62-2218-095), N jack, 4-hole flange 17.5 mm, solder pin | 1 | IMS lists it as a 50 Ω straight panel jack with an extended dielectric |
+| 3 | U.FL (MHF1) plug to bare end pigtail, 1.13 mm coax, 100–150 mm | 1 | Replaces the main build's I-PEX to N bulkhead pigtail |
+| 4 | Flange gasket, [files/N-flange_gasket_TPU_1mm.stl](files/N-flange_gasket_TPU_1mm.stl), printed in TPU | 1 | Optional, or cut from 1 mm rubber sheet. Without it, the dielectric ends 2 mm past the inside face |
 | 5 | M3 × 6 pan-head screws, stainless | 2 | Into the inserts |
-| 6 | M3 × 3 mm heat-set inserts, for a 4.0 mm hole | 2 | The short kind, e.g. CNC Kitchen M3 short; check the maker's hole size against the plate's 4.0 mm |
+| 6 | M3 × 10 pan-head screws, stainless | 2 | Through the plate |
+| 7 | M3 nuts, stainless | 2 | Inside, on the M3 × 10 screws |
+| 8 | M3 solder tag (ring tag), tinned | 1 | Under the lower nut |
+| 9 | M3 × 3 mm heat-set inserts, for a 4.0 mm hole | 2 | The short kind, e.g. CNC Kitchen M3 short; check the maker's hole size against the plate's 4.0 mm |
 
-The main build's N bulkhead and its I-PEX pigtail are not needed. Its two right-hand #6 countersunk screws stay as they are.
+The main build's N bulkhead and its pigtail are not needed. The box's four #6 countersunk corner screws stay as they are.
 
 ## The plate
 
-It is the main build's printed top plate with only the antenna end changed. It keeps the same outline (77.9 × 26.9 mm, 3 mm thick, 4 mm corners) and the same switch, USB-C, labels and right-hand countersinks.
+It is the main build's printed top plate with only the antenna end changed. It keeps the same outline (77.9 × 26.9 mm, 3 mm thick, 4 mm corners), the same switch and USB-C holes, labels and corner countersinks.
 - **Old N D-hole:** filled.
-- **Jack hole:** round, 13 mm, at x −25.89, for the jack's rear body and the cable.
-- **Left corner holes:** 3.68 mm through as before, but the countersinks are filled: pan heads now bear on the flange.
-- **Insert holes:** 4.0 mm through, at x −16.77, y ±9.12. They leave 2.33 mm of plastic to the plate's edge and 4.4 mm to the jack hole.
+- **Dielectric hole:** 4.3 mm, at x −22.8. IMS gives 4.1 mm for a metal panel; printed holes come out small.
+- **Insert holes:** 4.0 mm through, at x −29.15, y ±6.35. They leave 1.7 mm of plastic to the corner countersinks at the face and 5.1 mm to the plate's edge.
+- **Through-holes:** 3.4 mm, at x −16.45, y ±6.35.
 
 Print it like the other plates:
 - black ASA (UV-stable outdoors) or PETG;
@@ -57,35 +62,49 @@ Print it like the other plates:
 
 ## Assembly
 
-1. **Measure the flange** when it arrives: its size, its hole spacing and the diameter of its rear body. If the spacing isn't 18.24 mm, or the rear body is over 12.5 mm across, change `SPACING` or `HOLE_R` in `source/plate.py` and run it again before printing.
-2. **Drill the flange's two outer holes to 4.5 mm.** Pick one side; the flange is symmetric.
-3. **Print the plate.** Press the two inserts in from the outside face with a soldering iron, flush with the face.
-4. **Fit the plate** to the box as in the main build, with its two right-hand countersunk screws only.
-5. **Feed the pigtail's U.FL end in** through the 13 mm hole from outside. Lay the gasket and the flange on the face, with the drilled holes over the box's corner holes.
-6. **Fit the screws:** the two #6 × 5/8" through the drilled holes into the box, then the two M3 × 6 into the inserts. Snug, evenly; don't crush the gasket.
-7. **Plug the U.FL end** straight down onto the RAK4631's LoRa socket, as in the main build. Tape or clip the cable to the sled about 2 cm from the plug.
-8. **Screw the TD.95 blade** onto the jack by hand. Don't power up without the antenna.
+1. **Check the jack** when it arrives: the flange's size and hole spacing, the dielectric's diameter, and how far the pin reaches behind the flange (7.3 mm by the drawing). If the flange or its holes differ, change `FLANGE` or `SPACING` in `source/plate.py` and run it again before printing.
+2. **Print the plate.** Press the two inserts in from the outside face with a soldering iron, flush with the face.
+3. **Fit the jack:**
+   1. Lay the gasket and the jack on the face, the dielectric through the centre hole.
+   2. Fit the two M3 × 6 screws into the inserts.
+   3. Push the two M3 × 10 screws through the inner holes.
+   4. Inside, put the solder tag on the lower screw, its tab toward the pin, then a nut on each screw.
+   5. Tighten evenly, snug; don't crush the gasket.
+   6. Bend the tag's tab down, away from the plate.
+4. **Solder the cable,** with the plate on the bench:
+   1. Strip about 3 mm of the bare end.
+   2. Solder the centre conductor along the pin and the braid to the tag. Keep the unshielded length as short as you can.
+   3. Work quickly with a hot iron: the plastic is close.
+5. **Plug the U.FL end** into the RAK4631's LoRa socket and close the top end, as in the main build's steps 5 and 7. Tape or clip the cable to the sled about 2 cm from the plug.
+6. **Screw the TD.95 blade** onto the jack by hand. Don't power up without the antenna.
 
 **Tests:**
-- **Wiggle:** the jack doesn't move when the blade is pushed sideways.
+- **Continuity, before closing:** the pin to the U.FL plug's centre, the flange to the plug's shell, and no short between pin and flange.
+- **Wiggle:** the jack doesn't move or turn when the blade is pushed sideways.
 - **Knob:** turns fully with the antenna fitted.
 - **Signal:** Meshtastic shows the same RSSI to a known node as with the main build's bulkhead.
 
 ## Open points
 
-- **The RAK flange's size and hole spacing** are unknown until one is in hand. The plate assumes a 1" flange with 0.718" spacing.
-- **The #6 screw's grip:** with the flange and gasket under the head, a 5/8" screw has about the same length in the extrusion as the main build's 1/2" countersunk one. Check it pulls up tight.
-- **Water:** the gasket seals the flange to the plate. The jack itself is not sealed between its body and flange on every model; a bead of neutral-cure silicone round the flange's edge is the fallback.
-- **The Amphenol pair (2b)** adds an SMA joint inside the box. At 868 MHz its loss is small, but it is one more connector to keep tight.
+- **The jack's model is drawn from a small drawing.**
+  - **Dimensioned on the drawing:** the flange (17.5 mm, 2 mm thick), its holes (3.1 mm on 12.7 mm), the 4.1 mm panel hole, the thread and the lengths (26 mm overall, 18.7 mm in front). The plate depends only on these.
+  - **Assumed:** the dielectric's 5 mm length, which is the drawing's unlabelled "5", the split of the front between neck and thread, and the N interface inside.
+- **Grounding through a tag** adds a few millimetres of ground path. At 868 MHz this should matter little. A NanoVNA sweep against the main build's bulkhead would confirm it.
+- **The 3.1 mm flange holes** take M3 screws with little play. If they are tight, open them to 3.2 mm.
+- **Water:**
+  - The gasket seals the flange to the plate and covers the four screw holes.
+  - Whether the jack seals between its dielectric and body isn't stated. A bead of neutral-cure silicone round the flange's edge is the fallback.
+- **Strength:** the screws stop the jack turning. The blade's leverage still goes into the printed plate, through the inserts and the nuts, so print it solid.
 
 ## Files
 
 | Path | What |
 |---|---|
 | `files/` | The plate and the gasket to print, STL in mm, outside face down |
-| `models/` | The plate, flange jack, gasket, inserts and screws in box coordinates, for the 3D views; `dims.json` holds the key sizes |
+| `models/` | The plate, the jack (body, insulators, contacts), gasket, inserts, screws, nuts, solder tag and the box's corner screws in box coordinates, for the 3D views; `dims.json` holds the key sizes |
+| `models/IMS_198.62.2218.095_N_jack.stl` | The jack on its own, as drawn: axis on z, the flange's back face (the panel face) at z 0, the front at +z |
 | `images/` | The pictures above, at 2× |
-| `source/plate.py` | Makes everything in `files/` and `models/` from the main build's top plate, and checks the fits against the Hammond box |
+| `source/plate.py` | Makes everything in `files/` and `models/` from the main build's top plate, and checks the fits |
 | `source/scene.html` | The 3D views: `?view=out`, `in` or `parts` |
 | `source/render.cjs` | Saves the pictures into `images/` |
 
@@ -104,12 +123,9 @@ python3 -m http.server 8771
 node variants/lora-top-n-flange/source/render.cjs
 ```
 
-The 3D views use the site's three.js, its Hammond box models and the main build's switch, knob, USB-C and antenna models in `assets/mockups/`.
+The 3D views use the site's three.js, its Hammond box models and the main build's switch, knob and USB-C models in `assets/mockups/`.
 
 ## Sources
 
-- [RAK 910169, MHF to N-Type LoRa/LTE Antenna Connector](https://store.rakwireless.com/products/ipex-to-n-type-antenna-connector): MHF plug, 15 cm cable, N jack on a square 4-hole plate.
-- [RAK MHF to SMA connector](https://store.rakwireless.com/products/mhf-to-sma-connector): lists the RAK4631 among the MHF-1 modules.
-- [Amphenol RF 901-9720](https://www.amphenolrf.com/901-9720.html): SMA jack to N jack, 4-hole flange; 1.00" square, 0.080" thick flange in Amphenol's adapter catalogue.
-- [Amphenol RF 095-902-544-100](https://www.testequity.com/product/55650-1-095-902-544-100): AMC right-angle plug to SMA straight plug, 100 mm.
+- [IMS 198.62.2218.095](https://www.imscs.com/en/eCatalog/product/198-62-2218-095), IMS Connector Systems' product page: the drawing (mounting detail, side and front views) and the product picture the jack is drawn from; [product data sheet](https://www.imscs.com/en/eCatalog/files/productdatasheet/pds_198.62.2218.095.pdf).
 - [The LoRa build](../../docs/builds/lora.md), whose top plate, parts and enclosure this varies.

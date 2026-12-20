@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<!-- LoRa variant, top plate with a 4-hole flange N jack: the 3D views. Serve the repository root (python3 -m http.server 8771) and open
-     /variants/lora-top-n-flange/source/scene.html?view=out | in | parts. render.cjs saves them to ../images. -->
+<!-- LoRa variant, top plate with a 4-hole flange N jack (IMS 198.62.2218.095): the 3D views. Serve the repository root
+     (python3 -m http.server 8771) and open /variants/lora-top-n-flange/source/scene.html?view=out | in | parts.
+     render.cjs saves them to ../images. The antenna is left out. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -14,7 +15,7 @@ canvas{display:block;width:100%;height:100%}
 .lb b{font-weight:600}
 .lb .n{display:inline-block;min-width:17px;height:17px;border-radius:9px;background:#ff7a1a;color:#fff;font-size:11.5px;font-weight:700;text-align:center;line-height:17px;margin-right:5px}
 #ttl{position:absolute;left:26px;top:18px;font-size:21px;font-weight:600}
-#sub{position:absolute;left:26px;top:48px;font-size:14px;color:#55535a;max-width:760px;background:rgba(255,255,255,.92);padding:2px 6px 4px 0;border-radius:4px;z-index:2}
+#sub{position:absolute;left:26px;top:48px;font-size:14px;color:#55535a;max-width:820px;background:rgba(255,255,255,.92);padding:2px 6px 4px 0;border-radius:4px;z-index:2}
 #ttl{background:rgba(255,255,255,.92);padding-right:6px;border-radius:4px;z-index:2}
 #ft{position:absolute;left:18px;bottom:10px;font-size:12px;color:#77757c;background:rgba(255,255,255,.92);padding:3px 8px;border-radius:4px}
 </style>
@@ -24,75 +25,84 @@ canvas{display:block;width:100%;height:100%}
 <canvas id="cv"></canvas>
 <svg id="ov"></svg>
 <div id="ttl"></div><div id="sub"></div>
-<div id="ft">The flange jack is drawn as a generic 1" square, 0.718" hole-spacing N jack, not from a maker's drawing. Switch, knob, USB-C and antenna are the main build's models.</div>
+<div id="ft">The N jack is drawn from IMS's drawing and picture of 198.62.2218.095; its front interface is approximate. Switch, knob and USB-C are the main build's models.</div>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {fetchSTL,printMaterial,addLights,MATT} from '../../../assets/mockups/lib/stl.js';
 const q=new URLSearchParams(location.search),VIEW=q.get('view')||'out';
 const D=await (await fetch('../models/dims.json')).json();
-const {NX,Z0,OUTER,ZG,ZF,SCREW_X,SCREW_Y,INS,NUT_FRONT}=D;
+const {NX,Z0,OUTER,ZF,ZE,SCREW_X,SCREW_Y,OUTER_PAIR,INNER_PAIR,PIN_END,DIEL_END,TAG_END}=D;
 const cv=document.getElementById('cv'),W=innerWidth,H=innerHeight;
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-renderer.setPixelRatio(devicePixelRatio);renderer.setSize(W,H,false);renderer.localClippingEnabled=true;
+renderer.setPixelRatio(devicePixelRatio);renderer.setSize(W,H,false);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(22,W/H,1,3000);
 addLights(scene);
 const S=(c,o={})=>new THREE.MeshStandardMaterial({color:c,...MATT,...o});
-const CLIP=[new THREE.Plane(new THREE.Vector3(0,0,-1),OUTER+48)];   // the antenna, cut 48 mm above the face
-const M={plate:printMaterial(),box:S(0x26262a),bezel:S(0x121214),nickel:S(0xc4c7cb,{metalness:.8,roughness:.3}),brass:S(0xc9a64a,{metalness:.75,roughness:.32}),
- gold:S(0xd8b860,{metalness:.6,roughness:.3}),steel:S(0x9aa0a6,{metalness:.8,roughness:.32}),ptfe:S(0xefeee8,{roughness:.7}),rubber:S(0x1a1a1c,{roughness:.9}),coax:S(0x3a3a3c,{roughness:.5})};
+const M={plate:printMaterial(),box:S(0x26262a),bezel:S(0x121214),silver:S(0xd2d4d6,{metalness:.8,roughness:.28}),brass:S(0xc9a64a,{metalness:.75,roughness:.32}),
+ gold:S(0xd8b860,{metalness:.6,roughness:.3}),steel:S(0xa4a9ae,{metalness:.8,roughness:.32}),screw:S(0x1c1c1f,{metalness:.55,roughness:.32}),
+ tin:S(0xc8cbcf,{metalness:.7,roughness:.35}),ptfe:S(0xefeee8,{roughness:.7}),rubber:S(0x1a1a1c,{roughness:.9}),coax:S(0x3a3a3c,{roughness:.5}),
+ copper:S(0xc8743a,{metalness:.7,roughness:.3}),braid:S(0xb9bcc0,{metalness:.6,roughness:.45})};
 const grp=(...a)=>{const G=new THREE.Group();a.forEach(x=>G.add(x));return G};
 const mesh=(geo,mat)=>new THREE.Mesh(geo,mat);
-const names=['plate_N_flange','n_gasket','n_jack','n_pin','n_rear','n_inserts','n_screw6','n_screwM3'];
+const names=['plate_N_flange','n_gasket','n_jack','n_ptfe','n_pin','n_inserts','n_screws','n_nuts','n_tag','n_boxscrews'];
 const g={};(await Promise.all(names.map(n=>fetchSTL('../models/'+n+'.stl')))).forEach((x,i)=>g[names[i]]=x);
 const HM='../../../assets/mockups/models/';
 const [gExt,gBez]=await Promise.all([fetchSTL(HM+'hammond1455J_extrusion_120mm.stl'),fetchSTL(HM+'hammond1455J_bezel.stl')]);
 const gl=new GLTFLoader(),glb=n=>gl.loadAsync(HM+n+'.glb').then(x=>x.scene);
-const [sw,knob,usb,cap,ant]=await Promise.all(['grayhill_56SD','kilo_DDS50','cazn_E10','cazn_E10_cap','taoglas_TD95'].map(glb));
+const [sw,knob,usb,cap]=await Promise.all(['grayhill_56SD','kilo_DDS50','cazn_E10','cazn_E10_cap'].map(glb));
 
 // ---------- parts: the main build's switch, knob and USB-C at their places on the face (panel frame: face at z 0) ----------
 const G={};
 G.box=grp(mesh(gExt,M.box),mesh(gBez,M.bezel));G.box.children[0].position.z=-60;
-G.plate=grp(mesh(g.plate_N_flange,M.plate));
+G.plate=grp(mesh(g.plate_N_flange,M.plate),mesh(g.n_boxscrews,M.screw));
 const panel=grp();panel.position.z=OUTER;
-const swG=grp(sw);const usbG=grp(usb,cap);usbG.position.x=22.8;const knobG=grp(knob);
-panel.add(swG,knobG,usbG);G.panel=panel;
+const usbG=grp(usb,cap);usbG.position.x=22.8;
+panel.add(grp(sw),grp(knob),usbG);G.panel=panel;
 G.inserts=grp(mesh(g.n_inserts,M.brass));
 G.gasket=grp(mesh(g.n_gasket,M.rubber));
-// the cable: from the rear ferrule, into the box toward the RAK4631's LoRa socket
-const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(NX,0,Z0-15),new THREE.Vector3(NX,-1.5,Z0-27),new THREE.Vector3(NX+8,-4,Z0-42),new THREE.Vector3(NX+16,-6,Z0-58)]);
-G.jack=grp(mesh(g.n_jack,M.nickel),mesh(g.n_pin,M.ptfe),mesh(g.n_rear,M.nickel),mesh(new THREE.TubeGeometry(curve,48,.69,12),M.coax));
-G.screws=grp(mesh(g.n_screw6,M.steel),mesh(g.n_screwM3,M.steel));
-// the TD.95 blade on the jack (its model starts at the bulkhead's thread; lifted to the flange jack's), cut short
-ant.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.clippingPlanes=CLIP}});
-G.ant=grp(ant);G.ant.position.set(NX,0,OUTER+(ZF-OUTER+NUT_FRONT)-14.4);G.ant.visible=VIEW==='out';
+G.jack=grp(mesh(g.n_jack,M.silver),mesh(g.n_ptfe,M.ptfe),mesh(g.n_pin,M.gold));
+G.screws=grp(mesh(g.n_screws,M.steel));
+G.tag=grp(mesh(g.n_tag,M.tin));
+G.nuts=grp(mesh(g.n_nuts,M.steel));
+// the cable: 1.13 mm coax from the RAK4631's LoRa socket; its centre conductor soldered along the pin, its braid to the tag
+const v3=(x,y,z)=>new THREE.Vector3(x,y,z),J=v3(NX+2.1,-2.6,-3.4);
+const tube=(pts,r,mat)=>mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,r,10),mat);
+G.cable=grp(tube([J,v3(NX+3.4,-4.4,-9),v3(NX+7.5,-6,-20),v3(NX+14,-6.5,-34),v3(NX+20,-6.5,-50)],.565,M.coax),
+  tube([v3(J.x,J.y,J.z),v3(NX+1.2,-1.2,-2.4),v3(NX+.55,-.25,-1.2),v3(NX+.55,-.1,-.2)],.2,M.copper),
+  tube([v3(J.x+.2,J.y-.3,J.z+.2),v3(TAG_END[0]-.2,TAG_END[1]-.9,TAG_END[2]-1.2),v3(...TAG_END)],.3,M.braid));
 for(const k of Object.values(G))scene.add(k);
 
 // ---------- views: labels are [html, anchor, side]; they are stacked beside their anchors ----------
+const [OX,OY]=OUTER_PAIR[1],[IX,IY]=INNER_PAIR[1],[IX0,IY0]=INNER_PAIR[0];
 const V={
- out:{ttl:'Top end plate with a 4-hole flange N jack',sub:'The N jack moves 3.1 mm outward. The flange\'s two outer holes sit over the box\'s own corner screws, which go through flange and plate into the aluminium extrusion; the two inner ones take M3 screws into heat-set inserts.',
-  reg:[-39,39,-13.5,13.5,-6,52],dir:[.36,.34,.87],det:{c:[0,0],w:88,t:'The face, straight on, without the antenna'},
-  L:[['<b>Box corner screws</b>, #6 × 5/8" pan head, through the flange into the extrusion',[SCREW_X,SCREW_Y,ZF+2.4],'L'],
-     ['<b>Flange N jack</b>, 1" square, on a 1 mm TPU gasket',[NX-12.2,-11,ZF],'L'],
-     ['<b>TD.95 blade</b>, cut short here: 5.1 mm clear of the knob (2.0 mm before)',[NX-11.4,0,OUTER+40],'L'],
-     ['<b>M3 × 6 screws</b> into heat-set inserts in the plate',[INS[0][0],INS[0][1],ZF+1.65],'L'],
+ out:{ttl:'Top end plate with a 4-hole flange N jack',sub:'IMS 198.62.2218.095 in the main build\'s place. Its 17.5 mm flange is held by four M3 screws: the outer two into heat-set inserts in the plate, the inner two through it with nuts inside. The antenna is left out.',
+  reg:[-39,39,-13.5,13.5,-6,ZE+1],dir:[.36,.34,.87],det:{c:[0,0],w:88,t:'The face, straight on'},
+  L:[['<b>IMS 198.62.2218.095</b> N jack, 17.5 mm square flange, on a 1 mm TPU gasket',[NX-6,-8.75,ZF],'L'],
+     ['<b>M3 × 6 pan heads</b> into heat-set inserts in the plate',[OX,OY,ZF+1.65],'L'],
+     ['<b>Box corner screws</b>, #6 countersunk, as in the main build',[SCREW_X,SCREW_Y,OUTER],'L'],
+     ['<b>M3 × 10 pan heads</b> through the plate, nuts inside',[IX,IY,ZF+1.65],'R'],
      ['Switch, knob and USB-C as in the main build',[22.8,-9,OUTER+10],'R']]},
- in:{ttl:'From inside',sub:'The inserts are 3 mm long, the plate\'s full thickness, and are pressed in from the outside face, so the flange clamps straight onto their ends. The jack\'s rear and its cable come through a round 13 mm hole.',
-  reg:[-39,39,-13.5,13.5,-14,ZF+2],dir:[-.30,.36,-.88],hideBox:true,
-  L:[['<b>Pigtail cable</b> to the RAK4631\'s LoRa socket',[NX+16,-6,Z0-58],'L'],
-     ['<b>Brass M3 inserts</b>, flush with the inside face',[INS[1][0],INS[1][1],Z0],'R'],
-     ['<b>#6 screws</b>, into the box\'s corner channels (box hidden here)',[SCREW_X,-SCREW_Y,ZF-15.9],'R'],
-     ['<b>13 mm hole</b> for the jack\'s rear body',[NX+4.6,3,Z0],'R']]},
- parts:{ttl:'What goes where',sub:'Exploded along the jack\'s axis. The inserts go in from outside first; then the gasket, the jack (cable fed in through the hole) and the four screws.',
-  reg:[-39,39,-13.5,13.5,-40,70],dir:[.62,.40,.68],explode:true,
-  L:[['<span class="n">4</span><b>Screws</b>: two #6 × 5/8" pan heads into the box, two M3 × 6 into the inserts',[SCREW_X,SCREW_Y,ZF+2.4+56],'L'],
-     ['<span class="n">3</span><b>Flange N jack</b>: drill its two outer holes to 4.5 mm first',[NX-12.2,-12,ZF+36],'L'],
-     ['<span class="n">2</span><b>TPU gasket</b>, 1 mm',[NX+12.2,12,OUTER+1+18],'L'],
-     ['<span class="n">1</span><b>M3 × 3 mm heat-set inserts</b>, pressed in from the outside face',[INS[0][0],INS[0][1],OUTER+8],'R'],
-     ['<b>Printed plate</b>: old D-hole filled, left countersinks filled',[33,-11.5,OUTER],'R']]}}[VIEW];
+ in:{ttl:'From inside',sub:'Box hidden. The jack\'s 4 mm dielectric comes through a 4.3 mm hole with its 1.3 mm solder pin. The cable\'s centre conductor is soldered to the pin, its braid to a tag under the nut of the lower inner screw.',
+  reg:[-36,-8,-11,11,-12,ZF],dir:[-.30,.36,-.88],hideBox:true,
+  L:[['<b>Coax</b>, 1.13 mm, to the RAK4631\'s LoRa socket',[NX+7.5,-6,-20],'L'],
+     ['<b>Braid</b> soldered to the tag, whose tab is bent away from the plastic',[TAG_END[0],TAG_END[1],TAG_END[2]],'L'],
+     ['<b>Centre conductor</b> soldered along the 1.3 mm pin',[NX+.55,-.2,-.8],'R'],
+     ['<b>Dielectric</b>, 4 mm, through a 4.3 mm hole',[NX,2,DIEL_END+.5],'R'],
+     ['<b>M3 nuts</b>; the lower one clamps the solder tag',[IX,IY,Z0-2.4],'R'],
+     ['<b>Brass M3 inserts</b>, flush with the inside face',[OX,OY,Z0],'R']]},
+ parts:{ttl:'What goes where',sub:'Exploded along the jack\'s axis, seen from the plate\'s left end, the switch and USB-C left out. The inserts go in from outside first; then the gasket, the jack and the four screws, with the tag and the nuts inside.',
+  reg:[-39,-6,-13.5,13.5,Z0-38,ZF+76],dir:[-.74,.38,.56],explode:true,
+  L:[['<span class="n">4</span><b>Screws</b>: two M3 × 6 into the inserts, two M3 × 10 through',[IX,IY,ZF+1.65+72],'R'],
+     ['<span class="n">3</span><b>IMS N jack</b>: dielectric and pin through the 4.3 mm hole',[NX+8.75,8.75,ZF+42],'R'],
+     ['<span class="n">2</span><b>TPU gasket</b>, 1 mm',[NX+8.75,-8.75,OUTER+1+24],'R'],
+     ['<span class="n">1</span><b>M3 × 3 mm heat-set inserts</b>, pressed in from the outside face',[OX,OY,OUTER+12],'L'],
+     ['<b>Printed plate</b>: old D-hole filled; insert holes, M3 holes and the 4.3 mm hole added',[-38.95,-4,OUTER-1.5],'L'],
+     ['<span class="n">5</span><b>Solder tag</b> under the lower inner screw\'s nut',[IX0-3,IY0,Z0-20.25],'L'],
+     ['<span class="n">6</span><b>M3 nuts</b> on the two inner screws',[IX0-2.7,IY0,Z0-34-1.7],'L']]}}[VIEW];
 document.getElementById('ttl').textContent=V.ttl;document.getElementById('sub').textContent=V.sub;
 if(V.hideBox)G.box.children[0].visible=false;
-if(V.explode){G.box.visible=false;G.inserts.position.z=8;G.gasket.position.z=18;G.jack.position.z=36;G.screws.position.z=56}
+if(V.explode){G.box.visible=false;G.cable.visible=false;G.panel.visible=false;G.inserts.position.z=12;G.gasket.position.z=24;G.jack.position.z=42;G.screws.position.z=72;G.tag.position.z=-20;G.nuts.position.z=-34}
 scene.updateMatrixWorld(true);
 // ---------- frame the region between the label columns ----------
 const [x0,x1,y0,y1,z0,z1]=V.reg,dir=new THREE.Vector3(...V.dir).normalize();
@@ -106,10 +116,10 @@ for(let i=0;i<14;i++){put();const r=ext(),s=Math.max((r.b-r.a)/(R.r-R.l),(r.e-r.
   tgt.addScaledVector(right,((r2.a+r2.b)/2-(R.l+R.r)/2)*kk).addScaledVector(up,-((r2.c+r2.e)/2-(R.t+R.b)/2)*kk)}
 put();renderer.render(scene,cam);
 const ov=document.getElementById('ov'),pr=p=>{const s=new THREE.Vector3(...p).project(cam);return[(s.x+1)/2*W,(1-s.y)/2*H]};
-// ---------- straight-on inset, lower right (antenna hidden) ----------
+// ---------- straight-on inset, lower right ----------
 if(V.det){const Dt=V.det,iw=290,ih=110,ix=W-iw-20,iy=H-ih-96,kz=iw/Dt.w,[cu,cv2]=Dt.c;
   const oc=new THREE.OrthographicCamera(-iw/2/kz,iw/2/kz,ih/2/kz,-ih/2/kz,-500,500);oc.position.set(cu,cv2,100);oc.lookAt(cu,cv2,0);
-  G.ant.visible=false;renderer.autoClear=false;
+  renderer.autoClear=false;
   renderer.setScissorTest(true);renderer.setScissor(ix,H-iy-ih,iw,ih);renderer.setViewport(ix,H-iy-ih,iw,ih);renderer.clear();renderer.render(scene,oc);renderer.setScissorTest(false);
   ov.insertAdjacentHTML('beforeend',`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="none" stroke="#ff7a1a" stroke-width="1.6"/>`);
   const t=document.createElement('div');t.className='lb';t.style.cssText=`left:${ix-8}px;top:${iy+ih+6}px;width:${iw+16}px;font-size:13px;color:#3a383f`;t.textContent=Dt.t;document.body.appendChild(t)}
