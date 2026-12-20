@@ -1,11 +1,11 @@
 """LoRa variant, top plate with a 4-hole square-flange N jack (IMS 198.62.2218.095): the top end plate, the gasket, and the
 parts for the 3D views.
 Starts from the main build's printed top plate (assets/files/lora/) and changes only the antenna end:
-  - the old N D-hole (x -22.8) is filled; the jack stays at x -22.8, so the antenna and knob keep the main build's spacing;
+  - the old N D-hole (x -22.8) is filled; the jack sits 1 mm further in, at x -21.8, so that the nut on its lower outer
+    screw clears the lip of the box's corner-screw channel whichever way the nut ends up turned (0.8 mm needed);
   - a 4.3 mm hole takes the jack's extended dielectric (IMS: 4.1 mm panel hole, dielectric 4 mm);
-  - the flange's 12.7 mm hole square gets two 4.0 mm holes for M3 x 3 mm heat-set inserts (the outer pair, near the
-    box wall) and two 3.4 mm through-holes (the inner pair) for M3 screws with nuts inside, one nut clamping the solder
-    tag that grounds the cable's braid;
+  - the flange's 12.7 mm hole square gets four 3.4 mm through-holes for M3 x 10 screws with nuts inside, the lower
+    inner nut clamping the solder tag that grounds the cable's braid;
   - the four corner holes and their countersinks stay as in the main build.
 The jack is drawn from IMS's drawing and product picture: flange 17.5 mm square, 2 mm thick, 3.1 mm holes on 12.7 mm;
 5/8"-24 UNEF thread; 18.7 mm from the flange's back face to the front; 26 mm overall; behind the flange a 4 mm
@@ -16,7 +16,7 @@ Writes, from this folder:
   ../files/N-flange_gasket_TPU_1mm.stl                           a 1 mm gasket for under the flange
   ../models/                                                     the plate and the parts in box coordinates, for scene.html,
                                                                  and the jack on its own (IMS_198.62.2218.095_N_jack.stl)
-Needs numpy, trimesh, rtree and manifold3d (pip install numpy trimesh rtree manifold3d). Run: python3 plate.py"""
+Needs numpy, scipy, trimesh, rtree and manifold3d (pip install numpy scipy trimesh rtree manifold3d). Run: python3 plate.py"""
 import os, json, struct, numpy as np, trimesh
 from manifold3d import Manifold, Mesh, CrossSection, JoinType
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -51,25 +51,24 @@ def write(path, m, name='openworks top plate N flange'):
 Z0, OUTER = 1.4, 4.4
 T = OUTER - Z0
 SCREW_X, SCREW_Y, CSK_R = -35.01, 9.51, 2.955       # the box's corner screws and their countersinks, as in the main build
-NX, NY = -22.8, 0.0                                 # the main build's N position
+OLD_NX = -22.8                                      # the main build's N position
+NX, NY = OLD_NX + 1.0, 0.0                          # 1 mm in, so every nut clears the box's corner-screw channel
 FLANGE, SPACING, FL_T, FL_HOLE_R, FL_CH = 17.5, 12.7, 2.0, 1.55, 1.2   # IMS drawing; corner chamfer from the picture
 FRONT, REAR_DIEL, REAR_ALL = 18.7, 5.0, 26.0 - 18.7  # flange back face to the front; dielectric; dielectric + pin
 DIEL_R, PIN_R = 2.0, 0.65
 HOLE_R = 2.15                                       # 4.3 mm for the 4 mm dielectric (IMS: 4.1 in metal)
-INS_R = 2.0                                         # M3 short heat-set insert: 4.0 mm hole, 3 mm long
 THRU_R = 1.7                                        # M3 clearance
 GASK_T = 1.0
-OUTER_PAIR = [(NX - SPACING / 2, s * SPACING / 2) for s in (-1, 1)]   # into inserts (near the box wall)
+OUTER_PAIR = [(NX - SPACING / 2, s * SPACING / 2) for s in (-1, 1)]   # through, nuts inside
 INNER_PAIR = [(NX + SPACING / 2, s * SPACING / 2) for s in (-1, 1)]   # through, nuts inside; the lower one holds the tag
 
 # ---------- the plate, in print coordinates (outside face at z 0, y mirrored; every new hole is symmetric in y) ----------
 orig = from_tm(trimesh.load(SRC))
 assert orig.status().name == 'NoError', orig.status()
-p = orig + cyl(8.6, 0, T, NX, 0)                                    # fill the old D-hole
+p = orig + cyl(8.6, 0, T, OLD_NX, 0)                                # fill the old D-hole
 p = p ^ rrect(77.9, 26.9, 4.0, -1, T + 1)                           # trim the fill to the plate outline
 p = p - cyl(HOLE_R, -1, T + 1, NX, NY)
-for x, y in OUTER_PAIR: p = p - cyl(INS_R, -1, T + 1, x, y)
-for x, y in INNER_PAIR: p = p - cyl(THRU_R, -1, T + 1, x, y, 48)
+for x, y in OUTER_PAIR + INNER_PAIR: p = p - cyl(THRU_R, -1, T + 1, x, y, 48)
 os.makedirs(FILES, exist_ok=True); os.makedirs(MODELS, exist_ok=True)
 write(f'{FILES}/hammond1455J_endplate_top_LORA-PWR-USB_N-flange.stl', p)
 
@@ -109,24 +108,19 @@ for a in (0, 90):
     sock = sock - box(-.18, .18, -2, 2, ZE - 6, ZE - 4).rotate((0, 0, a)).translate((NX, NY, 0))
 pin = sock + cyl(PIN_R, ZG - REAR_ALL + .3, ZG - REAR_DIEL + .05, NX, NY, 32) + cyl(.35, ZG - REAR_ALL, ZG - REAR_ALL + .3, NX, NY, 32, PIN_R)
 
-inserts = Manifold()
-for x, y in OUTER_PAIR:
-    ins = cyl(INS_R, Z0, OUTER, x, y, 32) - cyl(1.25, Z0 - 1, OUTER + 1, x, y, 24)
-    for k in range(3): ins = ins - cyl(INS_R + .3, Z0 + .45 + k * .9, Z0 + .75 + k * .9, x, y, 32) + cyl(INS_R - .2, Z0 + .45 + k * .9, Z0 + .75 + k * .9, x, y, 32)
-    inserts = inserts + ins
 def m3(x, y, L):                                     # M3 pan head with a cross recess, head on the flange
     s = cyl(2.75, ZF, ZF + 1.65, x, y, 48) + cyl(1.5, ZF - L, ZF, x, y, 32)
     for a in (0, 90): s = s - box(-.3, .3, -1.6, 1.6, ZF + 1.0, ZF + 2).rotate((0, 0, a)).translate((x, y, 0))
     return s
 L_IN = 10.0                                          # flange 2 + gasket 1 + plate 3 + tag .5 + nut 2.4 = 8.9
 screws = Manifold()
-for x, y in OUTER_PAIR: screws = screws + m3(x, y, 6.0)
-for x, y in INNER_PAIR: screws = screws + m3(x, y, L_IN)
+for x, y in OUTER_PAIR + INNER_PAIR: screws = screws + m3(x, y, L_IN)
 TAG_T = .5
 TX, TY = INNER_PAIR[0]                               # the lower inner screw (y -6.35)
 def hexnut(x, y, z0, z1):
     return CrossSection.circle(5.5 / np.sqrt(3), 6).extrude(z1 - z0).rotate((0, 0, 30)).translate((x, y, z0)) - cyl(1.5, z0 - 1, z1 + 1, x, y, 24)
-nuts = hexnut(TX, TY, Z0 - TAG_T - 2.4, Z0 - TAG_T) + hexnut(INNER_PAIR[1][0], INNER_PAIR[1][1], Z0 - 2.4, Z0)
+nuts = hexnut(TX, TY, Z0 - TAG_T - 2.4, Z0 - TAG_T)
+for x, y in OUTER_PAIR + INNER_PAIR[1:]: nuts = nuts + hexnut(x, y, Z0 - 2.4, Z0)
 # Solder tag: an M3 ring under the nut, its tab toward the pin, bent down into the box so the braid is soldered off the plastic.
 d = np.array([NX - TX, NY - TY]); d /= np.linalg.norm(d); ang = np.degrees(np.arctan2(d[1], d[0]))
 TAB_FLAT, TAB_DOWN = 4.6, 3.6
@@ -143,7 +137,7 @@ boxscrews = Manifold()
 for x in (-1, 1):
     for y in (-1, 1): boxscrews = boxscrews + csk6(x * -SCREW_X, y * SCREW_Y)
 
-parts = {'gasket': gasket, 'jack': body, 'ptfe': ptfe, 'pin': pin, 'inserts': inserts, 'screws': screws, 'nuts': nuts,
+parts = {'gasket': gasket, 'jack': body, 'ptfe': ptfe, 'pin': pin, 'screws': screws, 'nuts': nuts,
          'tag': tag, 'boxscrews': boxscrews}
 for f in os.listdir(MODELS):
     if (f.startswith('n_') or f.startswith('IMS_')) and f.endswith('.stl'): os.remove(os.path.join(MODELS, f))   # parts of earlier drafts
@@ -161,15 +155,14 @@ print('plate', p.status().name, 'genus', p.genus(), 'volume', round(p.volume(), 
 print(f'flange x {NX - FLANGE / 2:.2f}..{NX + FLANGE / 2:.2f}, y +-{FLANGE / 2:.2f}; left countersinks reach x {SCREW_X + CSK_R:.2f},'
       f' {NX - FLANGE / 2 - (SCREW_X + CSK_R):.2f} mm short of the flange')
 for x, y in OUTER_PAIR:
-    print(f'insert ({x:.2f}, {y:+.2f}): to the plate edge {13.45 - abs(y) - INS_R:.2f}, to the corner countersink'
-          f' {np.hypot(x - SCREW_X, abs(y) - SCREW_Y) - INS_R - CSK_R:.2f}, to the dielectric hole {np.hypot(x - NX, y) - INS_R - HOLE_R:.2f}')
+    print(f'outer hole ({x:.2f}, {y:+.2f}): to the plate edge {13.45 - abs(y) - THRU_R:.2f}, to the corner countersink'
+          f' {np.hypot(x - SCREW_X, abs(y) - SCREW_Y) - THRU_R - CSK_R:.2f}, to the dielectric hole {np.hypot(x - NX, y) - THRU_R - HOLE_R:.2f}')
 for x, y in INNER_PAIR:
     print(f'through-hole ({x:.2f}, {y:+.2f}): to the switch pocket (r 7.25) {np.hypot(x, y) - 7.25 - THRU_R:.2f}, to the dielectric hole'
           f' {np.hypot(x - NX, y) - THRU_R - HOLE_R:.2f}; nut corner to the switch body (x -6.41) {-6.41 - (x + 5.5 / np.sqrt(3)):.2f}')
 print(f'tag solder hole at ({TAG_END[0]:.2f}, {TAG_END[1]:.2f}, {TAG_END[2]:.2f}); pin {ZG - REAR_ALL:.2f}..{ZG - REAR_DIEL:.2f};'
       f' dielectric out of the inside face by {Z0 - (ZG - REAR_DIEL):.2f} mm')
-print(f'knob skirt (r 9.42 at x 0) to the jack thread (r {MAJ:.2f}) {-NX - MAJ - 9.42:.2f}, to the flange {-NX - FLANGE / 2 - 9.42:.2f};'
-      f' antenna body (r 11.4) as in the main build {-NX - 11.4 - 9.42:.2f}')
+print(f'knob skirt (r 9.42 at x 0) to the jack thread (r {MAJ:.2f}) {-NX - MAJ - 9.42:.2f}, to the flange {-NX - FLANGE / 2 - 9.42:.2f}')
 ext = from_tm(trimesh.load(os.path.join(HAMMOND, 'hammond1455J_extrusion_120mm.stl'))).translate((0, 0, -60))
 bez = from_tm(trimesh.load(os.path.join(HAMMOND, 'hammond1455J_bezel.stl')))
 def glb(n):
@@ -177,10 +170,23 @@ def glb(n):
     return from_tm(trimesh.convex.convex_hull(t)).translate((0, 0, OUTER))   # hull: a conservative envelope
 sw, usb, knob = glb('grayhill_56SD'), glb('cazn_E10').translate((22.8, 0, 0)), glb('kilo_DDS50')
 def inter(a, b): return round((a ^ b).volume(), 3)
-for k in ('jack', 'ptfe', 'pin', 'gasket', 'inserts', 'screws', 'nuts', 'tag'):
+for k in ('jack', 'ptfe', 'pin', 'gasket', 'screws', 'nuts', 'tag'):
     print(f'overlap {k:8s} extrusion {inter(parts[k], ext):7.3f}  bezel {inter(parts[k], bez):7.3f}  plate {inter(parts[k], pb):7.3f}'
           f'  switch {inter(parts[k], sw):6.3f}  knob {inter(parts[k], knob):6.3f}  usb {inter(parts[k], usb):6.3f} mm3')
 print('box screws vs plate', inter(boxscrews, pb), '(in their countersinks; the main build\'s plate:',
       inter(boxscrews, orig.rotate((180, 0, 0)).translate((0, 0, OUTER))), ')')
 print('plate vs extrusion', inter(pb, ext), ' plate vs bezel', inter(pb, bez), '(the main build\'s plate:',
       inter(orig.rotate((180, 0, 0)).translate((0, 0, OUTER)), ext), inter(orig.rotate((180, 0, 0)).translate((0, 0, OUTER)), bez), ')')
+# every nut, at every angle it might end up at, against the box (the lower outer one sits nearest its corner-screw channel)
+worst = max((hexnut(x, y, Z0 - 2.4, Z0).rotate((0, 0, 0)).translate((-x, -y, 0)).rotate((0, 0, a)).translate((x, y, 0)) ^ ext).volume()
+            for x, y in OUTER_PAIR + INNER_PAIR for a in range(0, 60, 5))
+print(f'nuts turned 0..55 deg, worst overlap with the extrusion {worst:.3f} mm3')
+# the TD.95 on this jack against the knob, mesh to mesh (its model starts at the bulkhead's thread; the IMS jack's front is higher)
+from scipy.spatial import cKDTree
+def mesh(n):
+    sc = trimesh.load(os.path.join(HAMMOND, n + '.glb')); return sc.to_geometry() if hasattr(sc, 'to_geometry') else sc
+ant, kn = mesh('taoglas_TD95'), mesh('kilo_DDS50')
+pa, _ = trimesh.sample.sample_surface_even(ant, 200000, seed=1); pa = pa[pa[:, 2] < 40]
+tree = cKDTree(trimesh.sample.sample_surface_even(kn, 60000, seed=1)[0])
+lift = (ZE - OUTER) - 14.4                           # the main build's bulkhead front stands 14.4 above the face
+print(f'antenna to knob: {tree.query(pa + [NX, 0, lift])[0].min():.2f} mm (main build {tree.query(pa + [OLD_NX, 0, 0])[0].min():.2f})')

@@ -1,6 +1,6 @@
 # LoRa variant: a 4-hole flange N jack on the top plate
 
-A variant of the [LoRa build](../../docs/builds/lora.md). The main build's single-hole N bulkhead is held by one nut against a printed plate. Over time the plastic creeps under the nut, the nut loosens, and the 228 mm blade turns and levers the jack loose. This variant swaps it for the IMS 198.62.2218.095, an N jack on a 17.5 mm square, 4-hole flange. Four M3 screws hold it, so it can't turn, and the blade's load is spread over four points.
+A variant of the [LoRa build](../../docs/builds/lora.md). The main build's single-hole N bulkhead is held by one nut against a printed plate. Over time the plastic creeps under the nut, the nut loosens, and the 228 mm blade turns and levers the jack loose. This variant swaps it for the IMS 198.62.2218.095, an N jack on a 17.5 mm square, 4-hole flange. Four M3 bolts with nuts inside hold it, so it can't turn, and the blade's load is spread over four points.
 
 **Status:** concept.
 - **Plate:** drawn and ready to print. Not yet printed or fitted.
@@ -16,20 +16,21 @@ The pictures leave the antenna out.
 | | |
 |---|---|
 | [Outside](images/01-outside.png) | The plate with the flange jack, its screws and the main build's switch, knob and USB-C, and the face straight on |
-| [Inside](images/02-inside.png) | The inserts, the nuts, the jack's dielectric and pin, and the cable soldered to the pin and the tag, with the box hidden |
+| [Inside](images/02-inside.png) | The four nuts, the jack's dielectric and pin, and the cable soldered to the pin and the tag, with the box hidden |
 | [Parts](images/03-parts.png) | Pulled apart along the jack's axis, in assembly order |
 
 ## How it works
 
-- **The jack stays where the main build has it,** at x −22.8 seen from outside. The antenna and the knob keep the main build's spacing: 2.0 mm between the Kilo knob's skirt and the TD.95's body. The jack can't go further out: the flange's edge is already 0.5 mm from the countersinks of the box's left corner screws.
+- **The jack sits 1 mm further in than the main build's N,** at x −21.8 seen from outside.
+  - **Why:** at the main build's x −22.8, the nut on the lower outer screw would touch the lip of the box's lower-left corner-screw channel. Clearing it takes 0.3 to 0.8 mm, depending on how the nut ends up turned; 1 mm clears it at any angle.
+  - **It can't go the other way:** at x −22.8, the flange's edge is only 0.5 mm from the left corner screws' countersinks. At x −21.8 it is 1.5 mm.
+  - **Knob and antenna:** the TD.95 is 5.9 mm from the Kilo knob (6.5 mm in the main build), measured between their models. The IMS jack stands 5.3 mm taller than the main build's bulkhead, so the antenna's base sits above the knob's skirt.
 - **The jack is made for a metal panel.** It mounts from the front: the flange bears on the outside face, and a 4 mm dielectric with a 1.3 mm solder pin goes back through a small hole. Behind the flange, the drawing gives 7.3 mm of dielectric and pin (26 mm overall, 18.7 mm in front). Through the 1 mm gasket and the 3 mm plate, the dielectric ends 1 mm past the inside face, and the pin 2.3 mm beyond it.
-- **Four M3 screws on a 12.7 mm square.**
-  - **Outer pair:** M3 × 6 pan heads into M3 × 3 mm heat-set inserts. A nut on the lower one would touch the extrusion's inner ribs.
-  - **Inner pair:** M3 × 10 pan heads through the plate, with nuts inside.
+- **Four M3 × 10 pan heads on a 12.7 mm square,** through the plate, with nuts inside.
 - **The braid needs its own path to ground.** On a metal panel, the flange grounds the cable's braid through the panel. On a printed plate nothing metal is behind the flange. So the braid is soldered to a tag under the lower inner screw's nut, and the screw ties it to the flange. The tag's tab is bent down, away from the plastic, and its solder hole is 4.6 mm from the pin.
 - **The cable is a U.FL (MHF1) pigtail with a bare end,** 1.13 mm coax, 100–150 mm like the main build's. Its centre conductor is soldered along the pin and its braid to the tag.
 
-`source/plate.py` checks the fits against Hammond's extrusion and bezel models and the main build's switch, knob and USB-C models. The jack, gasket, inserts, screws, nuts and tag don't touch any of them. The nuts are 6.9 mm from the switch body.
+`source/plate.py` checks the fits against Hammond's extrusion and bezel models and the main build's switch, knob and USB-C models. The jack, gasket, screws, nuts and tag don't touch any of them, and no nut touches the box at any angle. The inner nuts are 5.9 mm from the switch body.
 
 ## Parts to buy
 
@@ -39,11 +40,9 @@ The pictures leave the antenna out.
 | 2 | [IMS 198.62.2218.095](https://www.imscs.com/en/eCatalog/product/198-62-2218-095), N jack, 4-hole flange 17.5 mm, solder pin | 1 | IMS lists it as a 50 Ω straight panel jack with an extended dielectric |
 | 3 | U.FL (MHF1) plug to bare end pigtail, 1.13 mm coax, 100–150 mm | 1 | Replaces the main build's I-PEX to N bulkhead pigtail |
 | 4 | Flange gasket, [files/N-flange_gasket_TPU_1mm.stl](files/N-flange_gasket_TPU_1mm.stl), printed in TPU | 1 | Optional, or cut from 1 mm rubber sheet. Without it, the dielectric ends 2 mm past the inside face |
-| 5 | M3 × 6 pan-head screws, stainless | 2 | Into the inserts |
-| 6 | M3 × 10 pan-head screws, stainless | 2 | Through the plate |
-| 7 | M3 nuts, stainless | 2 | Inside, on the M3 × 10 screws |
-| 8 | M3 solder tag (ring tag), tinned | 1 | Under the lower nut |
-| 9 | M3 × 3 mm heat-set inserts, for a 4.0 mm hole | 2 | The short kind, e.g. CNC Kitchen M3 short; check the maker's hole size against the plate's 4.0 mm |
+| 5 | M3 × 10 pan-head screws, stainless | 4 | Through the flange, gasket and plate |
+| 6 | M3 nuts, stainless | 4 | Inside |
+| 7 | M3 solder tag (ring tag), tinned | 1 | Under the lower inner nut |
 
 The main build's N bulkhead and its pigtail are not needed. The box's four #6 countersunk corner screws stay as they are.
 
@@ -51,9 +50,8 @@ The main build's N bulkhead and its pigtail are not needed. The box's four #6 co
 
 It is the main build's printed top plate with only the antenna end changed. It keeps the same outline (77.9 × 26.9 mm, 3 mm thick, 4 mm corners), the same switch and USB-C holes, labels and corner countersinks.
 - **Old N D-hole:** filled.
-- **Dielectric hole:** 4.3 mm, at x −22.8. IMS gives 4.1 mm for a metal panel; printed holes come out small.
-- **Insert holes:** 4.0 mm through, at x −29.15, y ±6.35. They leave 1.7 mm of plastic to the corner countersinks at the face and 5.1 mm to the plate's edge.
-- **Through-holes:** 3.4 mm, at x −16.45, y ±6.35.
+- **Dielectric hole:** 4.3 mm, at x −21.8. IMS gives 4.1 mm for a metal panel; printed holes come out small.
+- **Screw holes:** four 3.4 mm through-holes, at x −28.15 and −15.45, y ±6.35. The outer two leave 2.9 mm of plastic to the corner countersinks at the face and 5.4 mm to the plate's edge.
 
 Print it like the other plates:
 - black ASA (UV-stable outdoors) or PETG;
@@ -63,14 +61,13 @@ Print it like the other plates:
 ## Assembly
 
 1. **Check the jack** when it arrives: the flange's size and hole spacing, the dielectric's diameter, and how far the pin reaches behind the flange (7.3 mm by the drawing). If the flange or its holes differ, change `FLANGE` or `SPACING` in `source/plate.py` and run it again before printing.
-2. **Print the plate.** Press the two inserts in from the outside face with a soldering iron, flush with the face.
+2. **Print the plate.**
 3. **Fit the jack:**
    1. Lay the gasket and the jack on the face, the dielectric through the centre hole.
-   2. Fit the two M3 × 6 screws into the inserts.
-   3. Push the two M3 × 10 screws through the inner holes.
-   4. Inside, put the solder tag on the lower screw, its tab toward the pin, then a nut on each screw.
-   5. Tighten evenly, snug; don't crush the gasket.
-   6. Bend the tag's tab down, away from the plate.
+   2. Push the four screws through.
+   3. Inside, put the solder tag on the lower inner screw, its tab toward the pin, then a nut on each screw.
+   4. Tighten evenly, snug; don't crush the gasket.
+   5. Bend the tag's tab down, away from the plate.
 4. **Solder the cable,** with the plate on the bench:
    1. Strip about 3 mm of the bare end.
    2. Solder the centre conductor along the pin and the braid to the tag. Keep the unshielded length as short as you can.
@@ -94,14 +91,14 @@ Print it like the other plates:
 - **Water:**
   - The gasket seals the flange to the plate and covers the four screw holes.
   - Whether the jack seals between its dielectric and body isn't stated. A bead of neutral-cure silicone round the flange's edge is the fallback.
-- **Strength:** the screws stop the jack turning. The blade's leverage still goes into the printed plate, through the inserts and the nuts, so print it solid.
+- **Strength:** the screws stop the jack turning. The blade's leverage still goes into the printed plate, through the flange and the nuts, so print it solid.
 
 ## Files
 
 | Path | What |
 |---|---|
 | `files/` | The plate and the gasket to print, STL in mm, outside face down |
-| `models/` | The plate, the jack (body, insulators, contacts), gasket, inserts, screws, nuts, solder tag and the box's corner screws in box coordinates, for the 3D views; `dims.json` holds the key sizes |
+| `models/` | The plate, the jack (body, insulators, contacts), gasket, screws, nuts, solder tag and the box's corner screws in box coordinates, for the 3D views; `dims.json` holds the key sizes |
 | `models/IMS_198.62.2218.095_N_jack.stl` | The jack on its own, as drawn: axis on z, the flange's back face (the panel face) at z 0, the front at +z |
 | `images/` | The pictures above, at 2× |
 | `source/plate.py` | Makes everything in `files/` and `models/` from the main build's top plate, and checks the fits |
@@ -111,7 +108,7 @@ Print it like the other plates:
 ## Making the files again
 
 ```bash
-pip install numpy trimesh rtree manifold3d
+pip install numpy scipy trimesh rtree manifold3d
 cd variants/lora-top-n-flange/source
 python3 plate.py
 ```
