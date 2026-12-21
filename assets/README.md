@@ -4,15 +4,17 @@
 
 ## Top plate
 
-| Build | Part | Print | STEP / STP | Drawing |
-| --- | --- | --- | --- | --- |
-| **Main · [LoRa](../docs/builds/lora.md)** | N bulkhead, switch, USB-C | [STL](files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB.stl) | [CNC STEP](files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.step) | [CNC drawing](files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.pdf) · [Drill template](files/lora/hammond1455J_drilling_template_1to1.pdf) |
-| **Main · [Tracker](../docs/builds/tracker.md)** | Rev C · N, USB-C, GNSS SMA | [STL](files/tracker/hammond1455J_tracker_top.stl) | [STEP](files/tracker/hammond1455J_tracker_top.step) | [Drawing + template](files/tracker/tracker-top-plate.pdf) |
-| Variant · [LoRa N flange](../variants/lora-top-n-flange/README.md) | Flanged N, switch, USB-C | [STL](../variants/lora-top-n-flange/files/hammond1455J_endplate_top_LORA-PWR-USB_N-flange.stl) | — | — |
-| Variant · [LoRa SMA flanges](../variants/lora-top-sma-flange/README.md) | Twin SMA and switch | [STL](../variants/lora-top-sma-flange/files/hammond1455J_endplate_top_SMA-PWR-SMA.stl) | — | — |
-| Variant · [LoRa TNC flanges](../variants/lora-top-tnc-flange/README.md) | Twin TNC and switch · fit study | [STL](../variants/lora-top-tnc-flange/files/hammond1455J_endplate_top_TNC-PWR-TNC.stl) | — | — |
+[All seven A3 sheets](drawings/top-plates/OW-1455J-top-plates.pdf) · [Drawing template](../_templates/top-plates/README.md)
 
-For the LoRa aluminium top, send the CNC STEP **and** drawing together. The USB-C cutout differs from the print.
+| Build | Part | A3 specs | Print | STEP / STP | Shop drawing or template |
+| --- | --- | --- | --- | --- | --- |
+| **Main · [LoRa](../docs/builds/lora.md)** | N bulkhead, switch, USB-C | [Print](drawings/top-plates/OW-1455J-101.pdf) · [CNC](drawings/top-plates/OW-1455J-102.pdf) · [Stock](drawings/top-plates/OW-1455J-103.pdf) | [STL](files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB.stl) | [CNC STEP](files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.step) | [CNC drawing](files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.pdf) · [Drill template](files/lora/hammond1455J_drilling_template_1to1.pdf) |
+| **Main · [Tracker](../docs/builds/tracker.md)** | Rev C · N, USB-C, GNSS SMA | [PDF](drawings/top-plates/OW-1455J-201.pdf) | [STL](files/tracker/hammond1455J_tracker_top.stl) | [STEP](files/tracker/hammond1455J_tracker_top.step) | [Drawing + template](files/tracker/tracker-top-plate.pdf) |
+| Variant · [LoRa N flange](../variants/lora-top-n-flange/README.md) | Flanged N, switch, USB-C | [PDF](drawings/top-plates/OW-1455J-111.pdf) | [STL](../variants/lora-top-n-flange/files/hammond1455J_endplate_top_LORA-PWR-USB_N-flange.stl) | — | — |
+| Variant · [LoRa SMA flanges](../variants/lora-top-sma-flange/README.md) | Twin SMA and switch | [PDF](drawings/top-plates/OW-1455J-112.pdf) | [STL](../variants/lora-top-sma-flange/files/hammond1455J_endplate_top_SMA-PWR-SMA.stl) | — | — |
+| Variant · [LoRa TNC flanges](../variants/lora-top-tnc-flange/README.md) | Twin TNC and switch · fit study | [PDF](drawings/top-plates/OW-1455J-113.pdf) | [STL](../variants/lora-top-tnc-flange/files/hammond1455J_endplate_top_TNC-PWR-TNC.stl) | — | — |
+
+For the machined LoRa plate, send the **CNC STEP and original CNC drawing** together. For the supplied 1.5 mm Hammond plate, use the **Stock** sheet and 1:1 drill template. All three LoRa versions have different USB-C cutouts.
 
 ## Bottom plate
 
