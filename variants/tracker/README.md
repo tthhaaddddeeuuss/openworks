@@ -59,6 +59,10 @@ These limits exclude tolerances, flex, finger space and tool access. The antenna
 
 The [RAK circuit](https://images.docs.rakwireless.com/wisblock/rak12501/datasheet/rak12501-schematic.png) has 10 Ω between the antenna supply and L1. At the TS.16's stated 12 mA at 3 V, a 3.3 V rail gives about 3.18 V before other losses. This lies within 1.8–5.5 V. Use a DC-continuous lead and measure under load.
 
+## Top plate drawing
+
+The [Rev C spec](../../assets/drawings/top-plates/OW-1455J-201.pdf) includes a 1:1 outline. Use the [shared drawing template](../../_templates/top-plates/README.md#rebuild) to rebuild and check the plate sheets.
+
 ## Illustrated assembly and cable checks
 
 [The viewer](../../assets/mockups/tracker/) shares geometry between the radio and eight assembly steps. The PCB mapping is (15 − y, 2.062 + z, −59.4 − x). The plate is at the positive end. In the seated view, the blue lead runs from N to the LoRa U.FL and the violet lead runs from SMA to J8. The 6 × 0.25 mm strip has two rounded returns, nominal radius 1.17 mm. The assumed free length follows the LoRa model. Check the actual CAZN bend specification. Keep the two-pin battery link disconnected until both antennas are on.
@@ -68,7 +72,6 @@ With Playwright, Chromium, SciPy, rtree and ReportLab installed, serve the repos
 ```sh
 node variants/tracker/render.cjs /tmp/tracker-routes.json
 python variants/tracker/verify_routes.py /tmp/tracker-routes.json
-python variants/tracker/drawing.py
 python variants/tracker/guide.py
 ```
 

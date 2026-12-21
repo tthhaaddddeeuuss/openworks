@@ -32,7 +32,7 @@ The antenna centres are 50.5 mm apart. The cap strap loops over the long edge. T
 
 [Download the top plate STL]({{ '/assets/files/tracker/hammond1455J_tracker_top.stl' | relative_url }}){: .btn .btn-primary .mr-2 .mb-2 }
 [Download STEP]({{ '/assets/files/tracker/hammond1455J_tracker_top.step' | relative_url }}){: .btn .mr-2 .mb-2 }
-[A4 drawing and 1:1 template]({{ '/assets/files/tracker/tracker-top-plate.pdf' | relative_url }}){: .btn .mb-2 }
+[Tracker spec and 1:1 outline]({{ '/assets/drawings/top-plates/OW-1455J-201.pdf' | relative_url }}){: .btn .mb-2 }
 
 <div class="stl-grid">
   <figure>
@@ -49,7 +49,7 @@ The plate measures **77.9 × 26.9 × 3 mm** with 4 mm corner radii. All three op
 | CAZN E10T · USB-C | Centre | Ø16.0 mm | 15.15 mm |
 | SMA female · GNSS | 26.5 mm right | Ø6.5 mm | 6.0 mm |
 
-Print the A4 drawing at 100% and check the 100 mm scale bar before using the lower outline. The STL is in millimetres, outside face down. The four countersinks match the LoRa plate. The SMA cutout follows drawing 336313-12, rev B, for the [Amphenol rear-mount jack](https://www.amphenolrf.com/part/336313-12-0150). The maximum panel thickness is 3.2 mm. Check how far the actual jack projects past the nut and whether the antenna engages fully.
+For a full-size check, print the spec at 100% and measure the 100 mm bar. Use only the outline marked **1:1** above the bar. The STL is in millimetres, outside face down. The four countersinks match the LoRa plate. The SMA cutout follows drawing 336313-12, rev B, for the [Amphenol rear-mount jack](https://www.amphenolrf.com/part/336313-12-0150). The maximum panel thickness is 3.2 mm. Check how far the actual jack projects past the nut and whether the antenna engages fully.
 
 In the clearance model the cap body clears the blade by **2.00 mm** and the TS.16 by **2.26 mm**. The turning tab comes within **0.75 mm** of the blade and **1.01 mm** of the TS.16. Those gaps exclude print variation, the flexible tether and your fingers. Test the cap, actual plug and both antennas together before printing a batch.
 

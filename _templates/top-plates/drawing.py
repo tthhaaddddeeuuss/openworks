@@ -150,9 +150,11 @@ def header(d):
     if d.stock:
         process=('Modify the supplied aluminium panel. Align the', 'template on the outside, drill pilots, open the holes',
                  'and file both flats. Deburr both faces.')
-    for x,w,title,body in [(16,74,'VERWENDUNG   /   INTENDED USE',d.purpose),
-                           (96,74,'FERTIGUNG   /   PROCESS',process),
-                           (176,77,'MONTAGE   /   ASSEMBLY',d.mounting)]:
+    columns = [(16,66),(86,66),(156,66)] if d.full_size else [(16,74),(96,74),(176,77)]
+    for (x,w),(title,body) in zip(columns, [
+            ('VERWENDUNG   /   INTENDED USE',d.purpose),
+            ('FERTIGUNG   /   PROCESS',process),
+            ('MONTAGE   /   ASSEMBLY',d.mounting)]):
         label(x,17,title,'left',w)
         seg(x,20.7,x+w-2,20.7,.18)
         for k,s in enumerate(body):
@@ -162,10 +164,14 @@ def header(d):
     label(16,166,'UNTEN   /   BOTTOM','left',28)
     label(16,79,'LEFT','left')
     label(226,79,'RIGHT')
-    label(225,54.5,'2:1')
+    label(214 if d.full_size else 225,54.5,'2:1')
     label(324,73,'INNEN   /   INSIDE     /     X REVERSED')
     label(52.5,149.5,'AUSSEN   /   OUTSIDE',maxw=35)
-    label(395,64,'ISOMETRIE   /   1:1','right')
+    if d.full_size:
+        label(404,16,'ISOMETRIE   /   1:1','right')
+        full_size(d)
+    else:
+        label(395,64,'ISOMETRIE   /   1:1','right')
 
 
 def arc(x,y,r,a,b,n=48):
@@ -283,11 +289,36 @@ def edge_views(d):
         line([uv(-end,0),uv(end,0),uv(end,t),uv(-end,t)],EDGE,close=True)
 
 
+def full_size(d):
+    # Physical size on A3. This inset and its bar can also be printed as a
+    # selection at 100% on smaller paper. Through holes are alignment targets.
+    x,y=273,35
+    w,h,_=d.size
+    label(x,16,'1:1   /   OUTSIDE     /     PRINT AT 100%')
+    c.setLineWidth(.2)
+    c.roundRect(x-w/2,H-y-h/2,w,h,4,stroke=1,fill=0)
+    for f in d.stations:
+        pts=bore(f.x,0,f.bore/2,f.flat if f.height else None)
+        line([(x+u,y-v) for u,v in pts],.2,close=True)
+    for u,v in screws():
+        circle(x+u,y-v,1.75 if d.stock else 1.85,.16)
+    for u,v in screws()+[(f.x,0) for f in d.stations]:
+        length=1.15 if v else 1.85
+        seg(x+u-length,y-v,x+u+length,y-v,.12)
+        seg(x+u,y-v-length,x+u,y-v+length,.12)
+    seg(x-50,57,x+50,57,.20)
+    for k in range(-5,6):
+        u=x+10*k
+        seg(u,57,u,53.8 if k%5==0 else 55.35,.2)
+    for k,s in ((-50,'0'),(0,'50'),(50,'100 mm')):
+        txt(x+k,60.8,s,2.95,'DIN','mid')
+
+
 def iso(d):
     # Isometric projection of the two faces, with the back contours clipped
     # to the front openings. No hidden edges are drawn in this view.
     def xy(x,y,z=0):
-        return 325+(x+y)*sqrt(3)/2,38+(x-y)/2+z
+        return (362 if d.full_size else 325)+(x+y)*sqrt(3)/2,38+(x-y)/2+z
     def proj(points,z=0):
         return [xy(u,v,z) for u,v in points]
     t=d.size[2]
@@ -537,7 +568,10 @@ def identity(d):
     axis(388.5,236.4,388.5,245.6)
     txt(228,253,'openworks',8.4,'DIN',spacing=-.17)
     txt(228,261.4,'FUNKTECHNIK    /    RADIO SYSTEMS',2.95,'DIN',spacing=.19)
-    txt(228,267.4,'REFERENCE DRAWING     /     DO NOT SCALE',2.9,'Narrow',spacing=.08)
+    notice='ACTUAL SIZE ONLY IN THE 1:1 OUTLINE' if d.full_size else 'REFERENCE DRAWING     /     DO NOT SCALE'
+    if d.cnc:
+        notice='USE WITH REV D CNC STEP     /     DO NOT SCALE'
+    txt(228,267.4,notice,2.9,'Narrow',spacing=.08)
     txt(300,251.1,'BENENNUNG   /   PART NAME',2.45)
     txt(300,258.2,d.title,6,'DIN',maxw=106)
     txt(300,266.4,'DECKPLATTE   /   '+d.detail.upper(),3.6,'DIN',spacing=.15)
@@ -545,7 +579,7 @@ def identity(d):
     cell(264,272,33,'SOURCE   /   GIT',MODEL_REV,3.45)
     txt(300,274.8,'ZEICHNUNGSNUMMER   /   DRAWING NO.',2.6)
     txt(300,282.7,d.code,6.1,'DIN',spacing=.21)
-    cell(366,272,19,'INDEX','01',4)
+    cell(366,272,19,'INDEX','02' if d.cnc or d.full_size else '01',4)
     txt(387,275,'STATUS',2.42)
     for i,s in enumerate(d.issue.split('   /   ')):
         txt(387,279.9+i*4.6,s,3.0,'DIN',maxw=22)

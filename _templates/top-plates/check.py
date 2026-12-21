@@ -128,18 +128,33 @@ def printed_view(d,page):
     for s in [d.code,'AUSSEN','INSIDE','OPENING SCHEDULE','3RD ANGLE','INTENDED USE','SECTION']:
         require(s in text, f'Missing label {s}')
     require('(cid:' not in text and '\x00' not in text, 'Missing glyph')
+    if d.full_size:
+        # Measure the actual-size inset separately from the principal views.
+        box(273-w/2,35-h/2,w,h)
+        for x,y,b,flat in holes(d):
+            height=flat if flat else b
+            box(273+x-b/2,35-y-height+b/2,b,height)
+        require(any(close([edge[k]*25.4/72 for k in ('x0','top','width','height')],
+                          (223,57,100,0)) for edge in page.lines),'100 mm bar')
     if d.cnc:
         require(text.count('+0.05/0')>=2, 'CNC USB tolerances')
 
 
 def stock(d):
-    with pdfplumber.open(ROOT/d.model) as doc:
-        boxes=shapes(doc.pages[0])
-        require(any(close(b,(66,68.5,78,27)) for b in boxes),'Stock template outline')
-        for x,y,diameter,h in holes(d):
-            # The drill template draws some arcs and chords separately.
-            require(any(close((bx+bw/2,by+bh,bh),(105+x,82-y+diameter/2,h or diameter))
-                        for bx,by,bw,bh in boxes),'Template centre or flat')
+    # The supplied panel is uncut. Measure the original seats and envelope
+    # in box coordinates. Its 1.524 model thickness is nominally 1.5 mm.
+    data=(ROOT/d.model).read_bytes()
+    pts={tri[i:i+3] for tri in struct.iter_unpack('<12x9f2x',data[84:]) for i in (0,3,6)}
+    spans=[max(v)-min(v) for v in zip(*pts)]
+    require(close(spans,(78,27,1.524)), 'Supplied panel size')
+    for x,y,b,_ in holes(d):
+        if abs(x)<34:
+            continue
+        for z,r in ((1.4,b/2),(2.924,5.715/2)):
+            count=sum(abs(w-z)<.001 and abs(math.hypot(u-x,v-y)-r)<.004 for u,v,w in pts)
+            require(count>=30, f'Supplied seat at {x}, {y}')
+    for f,expected in zip(d.stations,[(-22.8,16.3,15.25),(0,6.6,0),(22.8,15.8,15)]):
+        require(close((f.x,f.bore,f.height),expected),'Stock drilling dimensions')
 
 
 if __name__=='__main__':

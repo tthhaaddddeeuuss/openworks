@@ -61,6 +61,10 @@ class Plate:
         return self.number == '103'
 
     @property
+    def full_size(self):
+        return self.stock or self.tracker
+
+    @property
     def marked(self):
         return not (self.tracker or self.stock)
 
@@ -98,15 +102,15 @@ PLATES = [
     Plate('102', 'LoRa  /  N bulkhead', 'REV D   /   CNC', LORA+'_CNC.step',
           (N, SW, Station('CAZN E10T', 22.8, 15.85, 15.05, note='USB-C')), MAINS, MOUNT,
           ('Apply +0.05 / 0 to both USB-C sizes after anodising. Other dimensions follow ISO 2768-m.',
-           MARKS, 'Use the STEP with its original Rev D CNC drawing. Laser marking after anodising is acceptable.'),
+           MARKS, 'Supply this sheet with the Rev D CNC STEP. Laser marking after anodising is acceptable.'),
           'Machined top plate'),
     Plate('103', 'LoRa  /  Stock panel', 'STOCK   /   DRILL',
-          'assets/files/lora/hammond1455J_drilling_template_1to1.pdf',
+          'assets/mockups/models/hammond1455J_end_panel.stl',
           (N, Station('Grayhill 56SD', 0, 6.6, note='Power switch'),
            Station('CAZN E10T', 22.8, 15.8, 15, note='USB-C')), MAINS,
           ('Orient the two flats towards the same long edge.', 'Retain the four existing screw seats. Fit the switch',
            'through the centre bore without a rear recess.'),
-          ('Use the separate 1:1 drill template at actual size. Verify its 100 mm bar and all four alignment holes.',
+          ('Print at 100%. Check the 100 mm bar. Align the four screw holes using only the 1:1 outside outline.',
            'The stock panel is nominally 1.50 thick. The enclosure model shows 1.524. Check the supplied part.',
            'Only openings 1, 2 and 3 are new. Keep the original outline and countersinks. Test the D flats by hand.'),
           'Stock plate modification'),
