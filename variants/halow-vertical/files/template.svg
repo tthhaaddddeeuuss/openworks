@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<rect width="210" height="297" fill="white"/>
+<g fill="#182939" font-family="Helvetica,Arial,sans-serif" font-size="3.3">
+<text x="16" y="13" font-size="5" font-weight="bold">OPENWORKS   /   HaLow vertical   •   A</text>
+<text x="16" y="20">Print A4 at 100%   ·   Check both scales   ·   All parts viewed from the component side</text>
+<text x="16" y="28" font-weight="bold">01   FRAME  /  1.6</text>
+<g transform="translate(16 258.0) scale(1 -1)" fill="none" stroke="#132c40" stroke-width=".15">
+<rect x="0.0" y="0.0" width="74.0" height="228.0" rx="1.5"/>
+<rect x="5.0" y="13.0" width="58" height="91" rx="2.5"/>
+<circle cx="15.0" cy="7.0" r="1.45"/><path d="M14.0,7.0h2 M15.0,6.0v2"/>
+<circle cx="15.0" cy="110.0" r="1.45"/><path d="M14.0,110.0h2 M15.0,109.0v2"/>
+<circle cx="53.0" cy="7.0" r="1.45"/><path d="M52.0,7.0h2 M53.0,6.0v2"/>
+<circle cx="53.0" cy="110.0" r="1.45"/><path d="M52.0,110.0h2 M53.0,109.0v2"/>
+<circle cx="9.5" cy="124.5" r="1.45"/><path d="M8.5,124.5h2 M9.5,123.5v2"/>
+<circle cx="9.5" cy="182.5" r="1.45"/><path d="M8.5,182.5h2 M9.5,181.5v2"/>
+<circle cx="58.5" cy="124.5" r="1.45"/><path d="M57.5,124.5h2 M58.5,123.5v2"/>
+<circle cx="58.5" cy="182.5" r="1.45"/><path d="M57.5,182.5h2 M58.5,181.5v2"/>
+<circle cx="60" cy="112" r="1.6"/><path d="M59,112h2 M60,111v2"/>
+<circle cx="67" cy="112" r="1.6"/><path d="M66,112h2 M67,111v2"/>
+<circle cx="8" cy="219" r="1.6"/><path d="M7,219h2 M8,218v2"/>
+<circle cx="15" cy="219" r="1.6"/><path d="M14,219h2 M15,218v2"/>
+<circle cx="51" cy="219" r="1.6"/><path d="M50,219h2 M51,218v2"/>
+<circle cx="58" cy="219" r="1.6"/><path d="M57,219h2 M58,218v2"/>
+</g>
+<text x="117" y="28" font-weight="bold">02   TRAY  /  2.0</text>
+<g transform="translate(117 145) scale(1 -1)" fill="none" stroke="#132c40" stroke-width=".15">
+<rect x="0.0" y="0.0" width="56" height="115" rx="1.5"/>
+<circle cx="9.0" cy="6.0" r="1.45"/><path d="M8.0,6.0h2 M9.0,5.0v2"/>
+<circle cx="9.0" cy="6.0" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
+<circle cx="9.0" cy="109.0" r="1.45"/><path d="M8.0,109.0h2 M9.0,108.0v2"/>
+<circle cx="9.0" cy="109.0" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
+<circle cx="47.0" cy="6.0" r="1.45"/><path d="M46.0,6.0h2 M47.0,5.0v2"/>
+<circle cx="47.0" cy="6.0" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
+<circle cx="47.0" cy="109.0" r="1.45"/><path d="M46.0,109.0h2 M47.0,108.0v2"/>
+<circle cx="47.0" cy="109.0" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
+<circle cx="3.5" cy="18.5" r="1.45"/><path d="M2.5,18.5h2 M3.5,17.5v2"/>
+<circle cx="3.5" cy="18.5" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
+<circle cx="3.5" cy="76.5" r="1.45"/><path d="M2.5,76.5h2 M3.5,75.5v2"/>
+<circle cx="3.5" cy="76.5" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
+<circle cx="52.5" cy="18.5" r="1.45"/><path d="M51.5,18.5h2 M52.5,17.5v2"/>
+<circle cx="52.5" cy="18.5" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
+<circle cx="52.5" cy="76.5" r="1.45"/><path d="M51.5,76.5h2 M52.5,75.5v2"/>
+<circle cx="52.5" cy="76.5" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
+</g>
+<text x="108" y="168" font-weight="bold">03   GAUGE  /  1.6</text>
+<g transform="translate(108 190) scale(1 -1)" fill="none" stroke="#132c40" stroke-width=".15">
+<rect x="0.0" y="0.0" width="74.0" height="20" rx="1.5"/>
+<circle cx="15.0" cy="10" r="1.45"/><path d="M14.0,10h2 M15.0,9v2"/>
+<circle cx="53.0" cy="10" r="1.45"/><path d="M52.0,10h2 M53.0,9v2"/>
+</g>
+<text x="117" y="209" font-weight="bold">04   GAUGE FOOT  /  2.0</text>
+<g transform="translate(117 231) scale(1 -1)" fill="none" stroke="#132c40" stroke-width=".15">
+<rect x="0.0" y="0.0" width="56" height="20" rx="1.5"/>
+<circle cx="9" cy="10" r="1.45"/><path d="M8,10h2 M9,9v2"/>
+<circle cx="9" cy="10" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
+<circle cx="47" cy="10" r="1.45"/><path d="M46,10h2 M47,9v2"/>
+<circle cx="47" cy="10" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
+</g>
+<path stroke="#15293c" stroke-width=".2" d="M16 273v4m0 -2h50m0 -2v4 M97 30h4m-2 0v50m-2 0h4"/>
+<text x="32" y="272">50 mm</text><text x="0" y="0" transform="translate(103 47)rotate(90)">50 mm</text>
+<text x="108" y="241">Dashed circles mark back countersinks.</text>
+<text x="108" y="247">Ø2.9 through, then Ø5.2 × 90° from rear.</text>
+<text x="108" y="255">Frame has six larger Ø3.2 tie holes.</text>
+<text x="108" y="265">The top edge faces the antenna.</text>
+<text x="108" y="271">Check both PCB patterns before cutting.</text>
+<text x="16" y="287">Fit template only   /   Use the DXFs for machining   /   Dimensions in mm</text></g></svg>

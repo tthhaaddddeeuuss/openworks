@@ -1,0 +1,29 @@
+Rev A   |   DXF and STL readback   |   mesh / analytic volume
+frame        74 x 228 x 1.6   14 bores   2352 facets    18395.31 /  18394.14 mm³
+tray         56 x 115 x 2    8 bores   1708 facets    12710.50 /  12709.52 mm³
+gauge        74 x 20 x 1.6    2 bores    404 facets     2343.84 /   2343.77 mm³
+gauge-foot   56 x 20 x 2    2 bores    532 facets     2194.66 /   2194.48 mm³
+Mounts    gauge and bridges aligned, both UPS orientations clear the frame
+
+Conditional checks, subject to the hardware limits in README
+Groove roots minus frame, total               0.39   >= 0.30 mm
+Far rail engagement, frame against one wall   0.89   >= 0.80 mm
+Groove minus stock (measured groove >= 1.9)   0.20   >= 0.20 mm
+Body length minus frame, total                1.30   >= 1.00 mm
+Right rib to 8 mm side plug, full float       1.10   >= 1.00 mm
+Left rib to opposite 2 mm projections         1.20   >= 1.00 mm
+Tray back to rear wall, flush heads           0.60   >= 0.50 mm
+Pi assembly to front, including RF plug       0.94   >= 0.80 mm
+UPS to front, including free pogos            1.14   >= 0.80 mm
+Cell/holder to tray                           0.60   >= 0.50 mm
+Holder to posts each side (centred)           0.25   >= 0.20 mm
+Cell pack to window edge, nominal             7.00   >= 2.00 mm
+Ø5.2 seat edge to tray edge                   0.90   >= 0.80 mm
+Web under rear countersinks                   0.75   >= 0.70 mm
+PCB end gap after 14 mm UPS plug              5.40   >= 4.00 mm
+Top space after 20 mm from Pi edge            1.50   >= 1.00 mm
+Bottom space after 14 mm from UPS edge        1.50   >= 1.00 mm
+Rejected flat stack on upper frame (nominal): 44.70 mm > 40.02 mm clear depth
+Rejected stock K length: 170 mm of bare PCBs > 160 mm body
+
+PASS for file geometry and stated assumptions only. Physical fit and power are open.
