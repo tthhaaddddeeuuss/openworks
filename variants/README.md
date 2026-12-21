@@ -10,3 +10,4 @@ Jekyll leaves this folder out (see `exclude` in `_config.yml`), so nothing here 
 | [lora-bottom-cazn-hex](lora-bottom-cazn-hex/) | [LoRa](../docs/builds/lora.md) | The main build's CAZN USB-C sunk in a hex well in the bottom plate, under a slotted cap that ends 0.5 mm below the face |
 | [lora-top-n-flange](lora-top-n-flange/) | [LoRa](../docs/builds/lora.md) | An IMS N jack on a 17.5 mm 4-hole flange (198.62.2218.095) in place of the single-nut N bulkhead, held by four M3 bolts |
 | [lora-top-tnc-flange](lora-top-tnc-flange/) | [LoRa](../docs/builds/lora.md) | A fit study: two IMS TNC flange cable jacks (K-2601) either side of the switch and knob, in place of the N and the USB-C |
+| [lora-top-sma-flange](lora-top-sma-flange/) | [LoRa](../docs/builds/lora.md) | Two IMS SMA flange cable jacks (K-2145) either side of the switch and knob, in place of the N and the USB-C, on a gasket with four M2.5 bolts each |
