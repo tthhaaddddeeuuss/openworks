@@ -36,8 +36,9 @@ For the LoRa aluminium top, send the CNC STEP **and** drawing together. The USB-
 | --- | --- | ---: | --- | --- |
 | Variant · [LoRa N flange](../variants/lora-top-n-flange/README.md) | Optional 1 mm TPU gasket | 1 | [STL](../variants/lora-top-n-flange/files/N-flange_gasket_TPU_1mm.stl) | — |
 | Variant · [LoRa SMA flanges](../variants/lora-top-sma-flange/README.md) | 1 mm TPU gasket | 2 | [STL](../variants/lora-top-sma-flange/files/SMA-flange_gasket_TPU_1mm.stl) | — |
+| Variant · [LoRa CAZN](../variants/lora-bottom-cazn-hex/README.md#the-cap) | Slotted USB-C cap · resin | 1 | [Fit STL](../variants/lora-bottom-cazn-hex/files/CAZN_slotted_cap_5-8-27_UNS.stl) | — |
 | Variant · [HaLow vertical](../variants/halow-vertical/README.md) | 1455N slot gauge | 1 | [Fit STL](../variants/halow-vertical/files/gauge.stl) | [DXF](../variants/halow-vertical/files/gauge.dxf) |
 
-**Pending CNC file** · The [CAZN slotted cap](../variants/lora-bottom-cazn-hex/README.md#the-cap) still needs a shop drawing or STEP. Its display mesh omits the functional thread.
+**Pending CNC file** · The [CAZN slotted cap](../variants/lora-bottom-cazn-hex/README.md#the-cap) has a threaded fit STL. A shop drawing or STEP is still pending.
 
 This inventory excludes purchased hardware, assembly mockups and duplicate display meshes.
