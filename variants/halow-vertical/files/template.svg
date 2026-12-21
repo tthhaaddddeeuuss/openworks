@@ -1,66 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
 <rect width="210" height="297" fill="white"/>
-<g fill="#182939" font-family="Helvetica,Arial,sans-serif" font-size="3.3">
-<text x="16" y="13" font-size="5" font-weight="bold">OPENWORKS   /   HaLow vertical   •   A</text>
-<text x="16" y="20">Print A4 at 100%   ·   Check both scales   ·   All parts viewed from the component side</text>
-<text x="16" y="28" font-weight="bold">01   FRAME  /  1.6</text>
-<g transform="translate(16 258.0) scale(1 -1)" fill="none" stroke="#132c40" stroke-width=".15">
-<rect x="0.0" y="0.0" width="74.0" height="228.0" rx="1.5"/>
-<rect x="5.0" y="13.0" width="58" height="91" rx="2.5"/>
-<circle cx="15.0" cy="7.0" r="1.45"/><path d="M14.0,7.0h2 M15.0,6.0v2"/>
-<circle cx="15.0" cy="110.0" r="1.45"/><path d="M14.0,110.0h2 M15.0,109.0v2"/>
-<circle cx="53.0" cy="7.0" r="1.45"/><path d="M52.0,7.0h2 M53.0,6.0v2"/>
-<circle cx="53.0" cy="110.0" r="1.45"/><path d="M52.0,110.0h2 M53.0,109.0v2"/>
-<circle cx="9.5" cy="124.5" r="1.45"/><path d="M8.5,124.5h2 M9.5,123.5v2"/>
-<circle cx="9.5" cy="182.5" r="1.45"/><path d="M8.5,182.5h2 M9.5,181.5v2"/>
-<circle cx="58.5" cy="124.5" r="1.45"/><path d="M57.5,124.5h2 M58.5,123.5v2"/>
-<circle cx="58.5" cy="182.5" r="1.45"/><path d="M57.5,182.5h2 M58.5,181.5v2"/>
-<circle cx="60" cy="112" r="1.6"/><path d="M59,112h2 M60,111v2"/>
-<circle cx="67" cy="112" r="1.6"/><path d="M66,112h2 M67,111v2"/>
-<circle cx="8" cy="219" r="1.6"/><path d="M7,219h2 M8,218v2"/>
-<circle cx="15" cy="219" r="1.6"/><path d="M14,219h2 M15,218v2"/>
-<circle cx="51" cy="219" r="1.6"/><path d="M50,219h2 M51,218v2"/>
-<circle cx="58" cy="219" r="1.6"/><path d="M57,219h2 M58,218v2"/>
+<g fill="#1d1d1f" font-family="Helvetica,Arial,sans-serif" font-size="3.3">
+<text x="15" y="14" font-size="5" font-weight="bold">HaLow sled for the Hammond 1455N2201BK</text>
+<text x="15" y="21">Rev B   ·   A4 at 100%   ·   Component side up   ·   Check both 50 mm scales before use</text>
+<g transform="translate(15 250.0) scale(1 -1)" fill="none" stroke="#1d1d1f" stroke-width=".15">
+<rect width="98.9" height="218.0" rx="1.5"/>
+<rect x="19.0" y="112.0" width="56" height="85" rx="3" stroke="#77757c" stroke-dasharray="2 1"/>
+<rect x="19.0" y="14.0" width="56" height="85" rx="3" stroke="#77757c" stroke-dasharray="2 1"/>
+<circle cx="22.5" cy="115.5" r="1.45" stroke="#1d1d1f"/><path d="M21.5,115.5h2 M22.5,114.5v2"/>
+<circle cx="22.5" cy="173.5" r="1.45" stroke="#1d1d1f"/><path d="M21.5,173.5h2 M22.5,172.5v2"/>
+<circle cx="71.5" cy="115.5" r="1.45" stroke="#1d1d1f"/><path d="M70.5,115.5h2 M71.5,114.5v2"/>
+<circle cx="71.5" cy="173.5" r="1.45" stroke="#1d1d1f"/><path d="M70.5,173.5h2 M71.5,172.5v2"/>
+<circle cx="22.5" cy="17.5" r="1.45" stroke="#1d1d1f"/><path d="M21.5,17.5h2 M22.5,16.5v2"/>
+<circle cx="22.5" cy="75.5" r="1.45" stroke="#1d1d1f"/><path d="M21.5,75.5h2 M22.5,74.5v2"/>
+<circle cx="71.5" cy="17.5" r="1.45" stroke="#1d1d1f"/><path d="M70.5,17.5h2 M71.5,16.5v2"/>
+<circle cx="71.5" cy="75.5" r="1.45" stroke="#1d1d1f"/><path d="M70.5,75.5h2 M71.5,74.5v2"/>
+<circle cx="71.5" cy="95.5" r="1.45" stroke="#d65d00"/><path d="M70.5,95.5h2 M71.5,94.5v2"/>
+<circle cx="71.5" cy="37.5" r="1.45" stroke="#d65d00"/><path d="M70.5,37.5h2 M71.5,36.5v2"/>
+<circle cx="22.5" cy="95.5" r="1.45" stroke="#d65d00"/><path d="M21.5,95.5h2 M22.5,94.5v2"/>
+<circle cx="22.5" cy="37.5" r="1.45" stroke="#d65d00"/><path d="M21.5,37.5h2 M22.5,36.5v2"/>
+<circle cx="80" cy="105" r="1.6" stroke="#1d1d1f"/><path d="M79,105h2 M80,104v2"/>
+<circle cx="80" cy="169" r="1.6" stroke="#1d1d1f"/><path d="M79,169h2 M80,168v2"/>
+<circle cx="89" cy="105" r="1.6" stroke="#1d1d1f"/><path d="M88,105h2 M89,104v2"/>
+<circle cx="89" cy="169" r="1.6" stroke="#1d1d1f"/><path d="M88,169h2 M89,168v2"/>
+<circle cx="7" cy="136" r="1.6" stroke="#1d1d1f"/><path d="M6,136h2 M7,135v2"/>
+<circle cx="7" cy="190" r="1.6" stroke="#1d1d1f"/><path d="M6,190h2 M7,189v2"/>
+<circle cx="14" cy="136" r="1.6" stroke="#1d1d1f"/><path d="M13,136h2 M14,135v2"/>
+<circle cx="14" cy="190" r="1.6" stroke="#1d1d1f"/><path d="M13,190h2 M14,189v2"/>
 </g>
-<text x="117" y="28" font-weight="bold">02   TRAY  /  2.0</text>
-<g transform="translate(117 145) scale(1 -1)" fill="none" stroke="#132c40" stroke-width=".15">
-<rect x="0.0" y="0.0" width="56" height="115" rx="1.5"/>
-<circle cx="9.0" cy="6.0" r="1.45"/><path d="M8.0,6.0h2 M9.0,5.0v2"/>
-<circle cx="9.0" cy="6.0" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
-<circle cx="9.0" cy="109.0" r="1.45"/><path d="M8.0,109.0h2 M9.0,108.0v2"/>
-<circle cx="9.0" cy="109.0" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
-<circle cx="47.0" cy="6.0" r="1.45"/><path d="M46.0,6.0h2 M47.0,5.0v2"/>
-<circle cx="47.0" cy="6.0" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
-<circle cx="47.0" cy="109.0" r="1.45"/><path d="M46.0,109.0h2 M47.0,108.0v2"/>
-<circle cx="47.0" cy="109.0" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
-<circle cx="3.5" cy="18.5" r="1.45"/><path d="M2.5,18.5h2 M3.5,17.5v2"/>
-<circle cx="3.5" cy="18.5" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
-<circle cx="3.5" cy="76.5" r="1.45"/><path d="M2.5,76.5h2 M3.5,75.5v2"/>
-<circle cx="3.5" cy="76.5" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
-<circle cx="52.5" cy="18.5" r="1.45"/><path d="M51.5,18.5h2 M52.5,17.5v2"/>
-<circle cx="52.5" cy="18.5" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
-<circle cx="52.5" cy="76.5" r="1.45"/><path d="M51.5,76.5h2 M52.5,75.5v2"/>
-<circle cx="52.5" cy="76.5" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
+<g transform="translate(15 283) scale(1 -1)" fill="none" stroke="#1d1d1f" stroke-width=".15">
+<rect width="98.9" height="20" rx="1.5"/>
+<circle cx="22.5" cy="10" r="1.45" stroke="#1d1d1f"/><path d="M21.5,10h2 M22.5,9v2"/>
+<circle cx="71.5" cy="10" r="1.45" stroke="#1d1d1f"/><path d="M70.5,10h2 M71.5,9v2"/>
 </g>
-<text x="108" y="168" font-weight="bold">03   GAUGE  /  1.6</text>
-<g transform="translate(108 190) scale(1 -1)" fill="none" stroke="#132c40" stroke-width=".15">
-<rect x="0.0" y="0.0" width="74.0" height="20" rx="1.5"/>
-<circle cx="15.0" cy="10" r="1.45"/><path d="M14.0,10h2 M15.0,9v2"/>
-<circle cx="53.0" cy="10" r="1.45"/><path d="M52.0,10h2 M53.0,9v2"/>
-</g>
-<text x="117" y="209" font-weight="bold">04   GAUGE FOOT  /  2.0</text>
-<g transform="translate(117 231) scale(1 -1)" fill="none" stroke="#132c40" stroke-width=".15">
-<rect x="0.0" y="0.0" width="56" height="20" rx="1.5"/>
-<circle cx="9" cy="10" r="1.45"/><path d="M8,10h2 M9,9v2"/>
-<circle cx="9" cy="10" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
-<circle cx="47" cy="10" r="1.45"/><path d="M46,10h2 M47,9v2"/>
-<circle cx="47" cy="10" r="2.6" stroke="#b35121" stroke-dasharray=".6 .5"/>
-</g>
-<path stroke="#15293c" stroke-width=".2" d="M16 273v4m0 -2h50m0 -2v4 M97 30h4m-2 0v50m-2 0h4"/>
-<text x="32" y="272">50 mm</text><text x="0" y="0" transform="translate(103 47)rotate(90)">50 mm</text>
-<text x="108" y="241">Dashed circles mark back countersinks.</text>
-<text x="108" y="247">Ø2.9 through, then Ø5.2 × 90° from rear.</text>
-<text x="108" y="255">Frame has six larger Ø3.2 tie holes.</text>
-<text x="108" y="265">The top edge faces the antenna.</text>
-<text x="108" y="271">Check both PCB patterns before cutting.</text>
-<text x="16" y="287">Fit template only   /   Use the DXFs for machining   /   Dimensions in mm</text></g></svg>
+<text x="15" y="30" font-weight="700">Antenna end</text>
+<text x="15" y="260" font-weight="700">Slot gauge   ·   98.9 × 20 × 1.6</text>
+<text x="52" y="95" font-weight="700">Pi 4 Model B</text>
+<text x="49" y="196" font-weight="700">UPS HAT (D)</text>
+<text x="126" y="39" font-weight="700">One flat sled</text>
+<text x="126" y="49.0" font-weight="400">98.9 × 218 × 1.6 mm</text>
+<text x="126" y="54.4" font-weight="400">Bare G10 or unclad FR-4</text>
+<text x="126" y="59.8" font-weight="400"></text>
+<text x="126" y="65.2" font-weight="400">Dashed lines show the PCBs.</text>
+<text x="126" y="70.6" font-weight="400">Only cut the solid outline</text>
+<text x="126" y="76.0" font-weight="400">and the 20 circles.</text>
+<text x="126" y="81.4" font-weight="400"></text>
+<text x="126" y="86.80000000000001" font-weight="400">12 × Ø2.9 for M2.5 hardware</text>
+<text x="126" y="92.2" font-weight="400">Use the four Pi holes and one</text>
+<text x="126" y="97.6" font-weight="400">set of four UPS holes. Orange</text>
+<text x="126" y="103.0" font-weight="400">marks the rotated UPS set.</text>
+<text x="126" y="108.4" font-weight="400"></text>
+<text x="126" y="113.80000000000001" font-weight="400">8 × Ø3.2 for cable ties</text>
+<text x="126" y="119.2" font-weight="400">No countersinks.</text>
+<text x="126" y="124.60000000000001" font-weight="400"></text>
+<text x="126" y="130.0" font-weight="400">Place the actual boards on this</text>
+<text x="126" y="135.4" font-weight="400">sheet before cutting. The Pi USB</text>
+<text x="126" y="140.8" font-weight="400">and Ethernet face the top.</text>
+<path stroke="#1d1d1f" stroke-width=".2" d="M128 174v4m0 -2h50m0 -2v4 M128 193h4m-2 0v50m-2 0h4"/>
+<text x="145" y="173" font-weight="400">50 mm</text>
+<text x="133" y="219" font-weight="400">50 mm</text>
+<text x="126" y="269" font-weight="700">For a trial fit only.</text>
+<text x="126" y="275" font-weight="400">Use the DXFs for machining.</text>
+</g></svg>

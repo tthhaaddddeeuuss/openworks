@@ -53,38 +53,15 @@ def cap(loops,z):
         for a,b in edges(loop):
             assert used[a,b]==(i==0) and used[b,a]==(i!=0), (a,b,used[a,b],used[b,a])
 
-def save_mesh(part,corners,sink,path):
-    def rounded(rect):
-        pts=[v for x,y,a in corners(rect) for v in arc(x,y,rect[4],a,a+90,8)]
-        if rect!=part.window:
-            return pts
-        result=[]
-        for a,b in edges(pts):
-            count=math.ceil(math.dist(a,b)/5)
-            for i in range(count):
-                result.append(tuple(c+(d-c)*i/count for c,d in zip(a,b)))
-        return result
-    def loops(back):
-        result=[rounded(part.outline())]
-        if part.window:
-            result.append(rounded(part.window))
-        for x,y,d in part.cuts():
-            r=(sink if back and part.sink else d)/2
-            result.append(list(arc(x,y,r,0,360,32))[:-1])
-        return result
-    bottom,top=loops(True),loops(False)
-    faces=[tri[::-1] for tri in cap(bottom,0.)]+list(cap(top,part.t))
-    for k,(lo,hi) in enumerate(zip(bottom,top)):
-        levels=[(0.,lo)]
-        if lo!=hi:
-            levels.append(((sink-part.cuts()[k-1][2])/2,hi))
-        levels.append((part.t,hi))
-        for (z0,lower),(z1,upper) in zip(levels,levels[1:]):
-            for (a,b),(c,d) in zip(edges(lower),edges(upper)):
-                a,b,c,d=(*a,z0),(*b,z0),(*c,z1),(*d,z1)
-                for tri in ((a,b,d),(a,d,c)):
-                    faces.append(tri[::-1] if k else tri)
-
+def save_mesh(part,corners,path):
+    pts=[v for x,y,a in corners(part.outline()) for v in arc(x,y,part.outline()[4],a,a+90,8)]
+    loops=[pts]+[list(arc(x,y,d/2,0,360,32))[:-1] for x,y,d in part.cuts()]
+    faces=[tri[::-1] for tri in cap(loops,0.)]+list(cap(loops,part.t))
+    for k,loop in enumerate(loops):
+        for p,q in edges(loop):
+            a,b,c,d=(*p,0.),(*q,0.),(*p,part.t),(*q,part.t)
+            for tri in ((a,b,d),(a,d,c)):
+                faces.append(tri[::-1] if k else tri)
     def fmt(v):
         return ' '.join(f'{x:.8g}' for x in v)
     with path.open('w') as f:

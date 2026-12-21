@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="0" y="0" width="1400" height="860" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="26" y="39" font-size="21" fill="#1d1d1f" font-weight="600" text-anchor="start">Wiring the Waveshare UPS to the Pi and the Pi to the radio</text>
+<text x="26" y="66" font-size="14" fill="#55535a" font-weight="400" text-anchor="start">Use complete USB cables. The UPS supplies the Pi through one lead. The other carries the radio data. Leave the UPS pogo pins disconnected.</text>
+<rect x="26" y="105" width="266" height="394" rx="10" fill="#f3f3f5" stroke="#b9bcc1" stroke-width="1"/>
+<text x="41" y="135" font-size="17" fill="#1d1d1f" font-weight="600" text-anchor="start">Waveshare UPS HAT (D)</text>
+<text x="41" y="158" font-size="14" fill="#55535a" font-weight="400" text-anchor="start">Two 21700 cells</text>
+<rect x="517" y="105" width="303" height="394" rx="10" fill="#e9f2eb" stroke="#48865b" stroke-width="1"/>
+<text x="532" y="135" font-size="17" fill="#1d1d1f" font-weight="600" text-anchor="start">Raspberry Pi 4 Model B</text>
+<text x="532" y="158" font-size="14" fill="#55535a" font-weight="400" text-anchor="start">Upper board position</text>
+<rect x="1078" y="105" width="296" height="394" rx="10" fill="#f0eff7" stroke="#796ca7" stroke-width="1"/>
+<text x="1093" y="135" font-size="17" fill="#1d1d1f" font-weight="600" text-anchor="start">WM1302 HAT + GW16167</text>
+<text x="1093" y="158" font-size="14" fill="#55535a" font-weight="400" text-anchor="start">HAT on the Pi header</text>
+<text x="404" y="180" font-size="15" fill="#1d1d1f" font-weight="600" text-anchor="middle">USB-A to USB-C</text>
+<text x="404" y="201" font-size="14" fill="#55535a" font-weight="400" text-anchor="middle">Pi power</text>
+<text x="40" y="225" font-size="15" fill="#1d1d1f" font-weight="600" text-anchor="start">USB-A 5 V OUT</text>
+<text x="531" y="225" font-size="15" fill="#1d1d1f" font-weight="600" text-anchor="start">USB-C power</text>
+<path d="M292 255H517" stroke="#ef3025" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<circle cx="292" cy="255" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<circle cx="517" cy="255" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<text x="280" y="260" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="end">VBUS</text>
+<text x="529" y="260" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="start">5 V</text>
+<path d="M292 297H517" stroke="#303034" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<circle cx="292" cy="297" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<circle cx="517" cy="297" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<text x="280" y="302" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="end">GND</text>
+<text x="529" y="302" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="start">GND</text>
+<text x="951" y="180" font-size="15" fill="#1d1d1f" font-weight="600" text-anchor="middle">USB-A to USB-C</text>
+<text x="951" y="201" font-size="14" fill="#55535a" font-weight="400" text-anchor="middle">USB 2.0 data cable</text>
+<text x="806" y="225" font-size="15" fill="#1d1d1f" font-weight="600" text-anchor="end">USB-A</text>
+<text x="1092" y="225" font-size="15" fill="#1d1d1f" font-weight="600" text-anchor="start">USB-C on the HAT</text>
+<path d="M820 255H1078" stroke="#ef3025" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<circle cx="820" cy="255" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<circle cx="1078" cy="255" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<text x="808" y="260" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="end">VBUS</text>
+<text x="1090" y="260" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="start">VBUS</text>
+<path d="M820 297H1078" stroke="#cec9bd" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<circle cx="820" cy="297" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<circle cx="1078" cy="297" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<text x="808" y="302" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="end">D−</text>
+<text x="1090" y="302" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="start">D−</text>
+<path d="M820 339H1078" stroke="#139d45" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<circle cx="820" cy="339" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<circle cx="1078" cy="339" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<text x="808" y="344" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="end">D+</text>
+<text x="1090" y="344" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="start">D+</text>
+<path d="M820 381H1078" stroke="#303034" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<circle cx="820" cy="381" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<circle cx="1078" cy="381" r="4.5" fill="#1d1d1f" stroke="none" stroke-width="1"/>
+<text x="808" y="386" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="end">GND</text>
+<text x="1090" y="386" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="start">GND</text>
+<text x="40" y="352" font-size="15" fill="#1d1d1f" font-weight="600" text-anchor="start">USB-C charging input</text>
+<text x="40" y="375" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="start">Connect the 5 V charger here.</text>
+<text x="40" y="422" font-size="15" fill="#1d1d1f" font-weight="600" text-anchor="start">Pogo pins</text>
+<text x="40" y="445" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="start">Insulate each free tip. No I²C</text>
+<text x="40" y="466" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="start">telemetry over the power lead.</text>
+<path d="M820 446H1078" stroke="#414345" stroke-width="14" stroke-linejoin="round" fill="none"/>
+<path d="M828 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M840 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M852 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M864 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M876 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M888 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M900 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M912 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M924 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M936 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M948 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M960 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M972 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M984 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M996 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M1008 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M1020 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M1032 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M1044 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M1056 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M1068 442v8" stroke="#d9b45a" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<path d="M1141 242V410" stroke="#c4bed4" stroke-width="1" stroke-linejoin="round" fill="none"/>
+<text x="806" y="451" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="end">40-pin header</text>
+<text x="1092" y="451" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="start">40-pin socket</text>
+<text x="949" y="477" font-size="13" fill="#55535a" font-weight="400" text-anchor="middle">Directly mated</text>
+<text x="1156" y="316" font-size="15" fill="#1d1d1f" font-weight="600" text-anchor="start">MMCX on the radio</text>
+<text x="1156" y="340" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="start">Coax to the top SMA bulkhead</text>
+<text x="1156" y="361" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="start">and the 868 MHz antenna.</text>
+<text x="26" y="548" font-size="17" fill="#1d1d1f" font-weight="600" text-anchor="start">Notes</text>
+<text x="32" y="581" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="start">•  Test under load.</text>
+<text x="44" y="602" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="start">The UPS is rated up to 2.5 A. Check the Pi during boot, radio traffic and charging.</text>
+<text x="32" y="640" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="start">•  Keep the data cable.</text>
+<text x="44" y="661" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="start">The 40-pin header alone does not carry the GW16167 USB link.</text>
+<text x="32" y="699" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="start">•  Use one power source for the Pi.</text>
+<text x="44" y="720" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="start">The USB-C socket on the UPS is for charging. Leave the pogo tips clear.</text>
+<text x="32" y="758" font-size="14" fill="#1d1d1f" font-weight="600" text-anchor="start">•  Measure plugs while seated.</text>
+<text x="44" y="779" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="start">Check both cable turns with the sled inside the case before cutting the end plates.</text>
+<text x="721" y="548" font-size="17" fill="#1d1d1f" font-weight="600" text-anchor="start">Parts for the three connections</text>
+<text x="746" y="581" font-size="14" fill="#55535a" font-weight="600" text-anchor="start">Part</text>
+<text x="980" y="581" font-size="14" fill="#55535a" font-weight="600" text-anchor="start">Qty</text>
+<text x="1030" y="581" font-size="14" fill="#55535a" font-weight="600" text-anchor="start">Note</text>
+<path d="M721 591H1374" stroke="#e3e2e6" stroke-width="1" stroke-linejoin="round" fill="none"/>
+<text x="722" y="613" font-size="14" fill="#c05400" font-weight="600" text-anchor="start">1</text>
+<text x="746" y="613" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">USB-A to USB-C power lead</text>
+<text x="980" y="613" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">1</text>
+<text x="1030" y="613" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">Check the current rating and voltage drop</text>
+<path d="M721 623H1374" stroke="#e3e2e6" stroke-width="1" stroke-linejoin="round" fill="none"/>
+<text x="722" y="645" font-size="14" fill="#c05400" font-weight="600" text-anchor="start">2</text>
+<text x="746" y="645" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">USB-A to USB-C data lead</text>
+<text x="980" y="645" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">1</text>
+<text x="1030" y="645" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">Use a full USB 2.0 cable</text>
+<path d="M721 655H1374" stroke="#e3e2e6" stroke-width="1" stroke-linejoin="round" fill="none"/>
+<text x="722" y="677" font-size="14" fill="#c05400" font-weight="600" text-anchor="start">3</text>
+<text x="746" y="677" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">Right-angle MMCX to SMA</text>
+<text x="980" y="677" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">1</text>
+<text x="1030" y="677" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">150 mm nominal, standard SMA female</text>
+<path d="M721 687H1374" stroke="#e3e2e6" stroke-width="1" stroke-linejoin="round" fill="none"/>
+<text x="722" y="709" font-size="14" fill="#c05400" font-weight="600" text-anchor="start">4</text>
+<text x="746" y="709" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">868 MHz antenna</text>
+<text x="980" y="709" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">1</text>
+<text x="1030" y="709" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">Fit before powering the radio</text>
+<path d="M721 719H1374" stroke="#e3e2e6" stroke-width="1" stroke-linejoin="round" fill="none"/>
+<text x="722" y="741" font-size="14" fill="#c05400" font-weight="600" text-anchor="start">5</text>
+<text x="746" y="741" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">Slim cable ties</text>
+<text x="980" y="741" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">4</text>
+<text x="1030" y="741" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">Use only where clear of the board edges</text>
+<path d="M721 751H1374" stroke="#e3e2e6" stroke-width="1" stroke-linejoin="round" fill="none"/>
+<text x="722" y="773" font-size="14" fill="#c05400" font-weight="600" text-anchor="start">6</text>
+<text x="746" y="773" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">Insulating covers</text>
+<text x="980" y="773" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">1 set</text>
+<text x="1030" y="773" font-size="13" fill="#1d1d1f" font-weight="400" text-anchor="start">Check the free tip height after fitting</text>
+<path d="M721 783H1374" stroke="#e3e2e6" stroke-width="1" stroke-linejoin="round" fill="none"/>
+<text x="26" y="839" font-size="12" fill="#77757c" font-weight="400" text-anchor="start">Functional connections only. Wire colours show USB functions. The connector internals, USB-C configuration contacts and cable shields are omitted.</text>
+</g></svg>

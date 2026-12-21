@@ -1,95 +1,129 @@
-# HaLow vertical sled · Hammond 1455K
+# HaLow variant · One sled in a 220 mm Hammond box
 
-The [HaLow build](../../docs/builds/halow.md) keeps its Pi 4, Seeed WM1302 HAT, Delock adapter and Gateworks GW16167 together at the antenna end. The Waveshare UPS HAT (D) sits below them, with both 21700 cells low in the radio. Slide the whole assembly out through the bottom for service.
+A variant of the [HaLow build](../../docs/builds/halow.md). The Pi 4 and its radio sit at the antenna end. The Waveshare UPS HAT (D) and its two 21700 cells sit at the bottom. **All eight mounting screws go through the same flat sled.** Pull it out of the battery end to service the whole radio.
 
-**Rev A is a mechanical prototype.** It uses a custom **230 mm** length of the 78 × 43 mm K profile. The two PCBs alone need 170 mm. The [stock 1455K1601BK](https://www.hammfg.com/part/1455K1601BK) is 160 mm long. Confirm the extrusion and try the gauge before ordering a production cut. Neither the hardware nor USB power has been bench-tested.
+**Status — Rev B, prototype.** The cutting files and the fit calculations have been checked. The case, populated boards and leads still need a physical trial. The USB power arrangement needs a load test. This folder stays off the site.
 
-![Dimensioned arrangement of the frame, recessed battery tray, Pi and UPS, with a side view](images/layout.svg)
+![The Pi and the Waveshare on one sled with separate USB power and data cables](images/01-sled.png)
 
-## Start with the gauge
+## Pictures
 
-1. Print the [A4 template](files/template.svg) at actual size. Both scale lines must measure 50 mm. Lay the unpowered boards over their patterns and confirm which end has the 23.5 mm hole setback. The top of the drawing faces the antenna.
-2. Make the gauge and foot from the same material as the sled. Fasten the foot underneath with two 5 mm spacers and two of the bridge screws and nuts below. Its left edge sits 6 mm in from the left rail. The pair represents a cross-section at the tray supports.
-3. Slide it through a sample K extrusion. Check both ends, screw bosses, burrs, side play, grounding hazards and the complete insertion path. Measure from the inner rear wall to the **back face of the frame**. Target 8.0 mm including play, within 7.8–8.2 mm. This is a design target. The Hammond drawing does not guarantee that datum for the slot you pick.
-4. If the measured distance is `S`, choose a drop spacer of `S − 3.0 mm` to hold the tray front 3 mm from the rear wall. Recheck the Pi height separately. If no groove works, specify the guide position with the custom extrusion or revise the supports before cutting. Never force the sled past a rib.
+| | |
+| --- | --- |
+| [On the sled](images/01-sled.png) | Both boards installed, with power, radio data and antenna leads |
+| [Inside the box](images/05-inside.png) | A cutaway showing how the sled runs in the side grooves |
+| [Parts](images/02-parts.png) | The two sets of supports and what mounts on each |
+| [Section](images/03-section.svg) | Across the battery holder, with close-ups of the two tight spots |
+| [Wiring](images/04-wiring.svg) | Charging, Pi power, USB data, 40-pin header and antenna connection |
+
+## Which 220 mm box?
+
+Use the black [Hammond 1455N2201BK](https://www.hammfg.com/part/1455N2201BK) with metal end plates. The extrusion is **220 × 103 × 53 mm**. The bezels measure about 106 × 56 mm across. Hammond allows a 219 × 99 mm board. Our sled is 218 × 98.9 mm.
+
+The [1455 series table](https://www.hammfg.com/electronics/small-case/extruded/1455) shows two 220 mm bodies at the narrowest stock width of 103 mm. The L is only 30.5 mm deep outside. The UPS alone needs up to 37 mm above the sled. The N gives 49.70 ± 0.56 mm **inside**. The Q is wider at 125 mm.
+
+The [earlier K design](https://github.com/tthhaaddddeeuuss/openworks/tree/84514d6ffbd2e2575752d8a2af8d3c7ab39704e5/variants/halow-vertical) kept the width down to 78 mm. It needed a special length and a recessed floor to clear the cells. The N adds 25 mm in width and takes one plain sheet. No separate tray, drop spacers or countersinks are needed.
+
+![Open Hammond extrusion with both boards on the same pair of rails](images/05-inside.png)
 
 ## Files to make
 
-Use bare, insulating G10 or unclad FR-4. The DXFs are 1 unit per mm with closed outlines and true arcs. The STLs include the countersinks and face rear-down for a fit print. A printed fit sample needs its own checks for stiffness, heat and creep before field use.
+| Part | Qty | Material and size in mm | Cutting file | Fit print |
+| --- | ---: | --- | --- | --- |
+| Sled | 1 | Unclad FR-4 or G10, 98.9 × 218 × 1.6 | [DXF](files/sled.dxf) | [STL](files/sled.stl) |
+| Trial piece | 1 | Same sheet, 98.9 × 20 × 1.6 | [DXF](files/gauge.dxf) | [STL](files/gauge.stl) |
 
-| Part | Quantity and stock | CNC profile | Fit print |
+Print the [A4 drilling template](files/template.svg) at actual size. Both scale lines must measure 50 mm. Lay the unpowered boards on the paper before machining. DXF units are mm. Cut the single closed profile, drill the circles and deburr both faces. Use the STLs rear face down for a fit test. The sheet stock is the intended structural part.
+
+### Where to drill
+
+Look at the component side with the antenna up. The origin is the lower left of the sled. X runs right and Y toward the antenna. All dimensions below are in mm.
+
+| Holes | X | Y | Through |
 | --- | --- | --- | --- |
-| Frame | 1 × 74 × 228 × 1.6 mm | [DXF](files/frame.dxf) | [STL](files/frame.stl) |
-| Battery tray | 1 × 56 × 115 × 2 mm | [DXF](files/tray.dxf) | [STL](files/tray.stl) |
-| Slot gauge | 1 × 74 × 20 × 1.6 mm | [DXF](files/gauge.dxf) | [STL](files/gauge.stl) |
-| Gauge foot | 1 × 56 × 20 × 2 mm | [DXF](files/gauge-foot.dxf) | [STL](files/gauge-foot.stl) |
+| Pi 4 | 22.5 and 71.5 | 115.5 and 173.5 | Ø2.9 |
+| UPS, normal | 22.5 and 71.5 | 17.5 and 75.5 | Ø2.9 |
+| UPS, turned half a turn | 22.5 and 71.5 | 37.5 and 95.5 | Ø2.9 |
+| Power and data ties | 80 and 89 | 105 and 169 | Ø3.2 |
+| Coax ties | 7 and 14 | 136 and 190 | Ø3.2 |
 
-**Second operation for the tray and gauge foot only.** Countersink every Ø2.9 hole **from the back** to Ø5.2 × 90°. The DXFs show only the through cuts. The heads must sit flush or slightly below flush. Check the actual screw head before machining. Leave the frame and slot gauge flat. Deburr both faces and keep the guide edges straight.
+Use **one set of four UPS holes**. The other four let you turn the board to suit the USB output and switch. Both orientations keep the cells against the sled. The UPS occupies Y 14–99 and the Pi Y 112–197, leaving 13 mm between boards. Both span X 19–75. This leaves more space for the USB plugs on the right.
 
-Viewed from the component side, X increases right and Y toward the antenna. The frame origin is its lower left. Each DXF uses its own lower left.
+## Parts for one radio
 
-| Feature | Frame coordinates in mm |
-| --- | --- |
-| Tray | Lower left (6, 1). The four supports sit at X 15 and 53, Y 7 and 110 |
-| Through window | Lower left (5, 13), 58 × 91, R2.5. The holder passes through the frame |
-| UPS | PCB lower left (6, 16). Holes at X 9.5 and 58.5, Y 19.5 and 77.5 on the **tray** |
-| Pi | PCB lower left (6, 121). Holes at X 9.5 and 58.5, Y 124.5 and 182.5 on the **frame** |
-| Tie pairs | Ø3.2 at X 60/67 on Y 112 and X 8/15 and 51/58 on Y 219. Keep ties clear of plugs |
+![Numbered exploded view of the HaLow sled](images/02-parts.png)
 
-## Hardware for one node
+| # | Part | Qty | Note |
+| --- | --- | ---: | --- |
+| 1 | Flat sled | 1 | Replaces the UPS acrylic base |
+| 2 | M2.5 × 25 mm female–female posts | 4 | Round, Ø4.5 mm maximum. Eight low pan-head M2.5 × 6 screws, four each side |
+| 3 | Matched flat-top 21700 cells | 2 | Use the original clips on the UPS |
+| 4 | Waveshare UPS HAT (D), 25567 | 1 | Cover all exposed pogo tips individually |
+| 5 | 5 mm insulating through spacers | 4 | Four low pan-head M2.5 × 12 screws through the sled, spacers and Pi into the HAT posts |
+| 6 | Raspberry Pi 4 Model B | 1 | USB and Ethernet face the top plate |
+| 7 | Seeed WM1302 Pi HAT | 1 | Retain the four 11 mm female–female posts and upper screws |
+| 8 | Gateworks GW16167 and Delock adapter | 1 set | Keep the main build's mounting hardware |
 
-Keep the radio parts and matching cells from the main build. The tray replaces the UPS acrylic base. Remove the Pi-to-UPS mounting posts. All fasteners below are M2.5. Check thread lengths, hole clearance and the supplier's installed dimensions before tightening.
+Also use the N enclosure, both USB leads and coax shown below, slim ties and insulating end stops. Check the screw lengths on your own posts. With 1.6 mm boards the ×12 screws engage about 3.8 mm into the 11 mm posts. Check both ends of each post for bottoming.
 
-| Qty | Hardware | Where it goes |
-| ---: | --- | --- |
-| 4 each | 5 mm through spacers, 90° flat-head × 12 screws, nuts | Tray rear through spacers to frame front. Reuse two sets after the gauge test |
-| 4 each | 24 mm female–female posts, 90° flat-head × 6 screws, low pan-head × 5 screws | Tray rear to post, then UPS to post. Use round posts no larger than Ø4.5 along the cell holder |
-| 4 each | 4 mm insulating through spacers, low pan-head × 10 screws | Frame rear through spacer and Pi into the HAT posts |
-| 4 each | Seeed 11 mm female–female posts and matching upper screws | Between Pi and WM1302. Check both screws engage without bottoming |
-| 1 each | Short low-profile USB-A to USB-C power lead and separate USB data lead | Size using the plug limits below. Verify current rating with the selected cable |
-| As fitted | Thin insulating covers, slim ties, end stops and shims | Cover unused pogo pins, restrain leads and limit sliding without loading the PCBs |
+## Does it fit?
 
-## Assembly and wiring
+![Section through the holder, with clearances to the insulated tips and the mounting posts](images/03-section.svg)
 
-1. With the UPS switched **off** and cells removed, dry-fit the four battery posts to the tray. Check the holder and two inert cell gauges between posts. Join the empty tray to the frame with the four 5 mm spacers. The tray sits behind the opening. The long posts rise through it.
-2. Install the microSD and mount the Pi on the 4 mm spacers, Ethernet and USB-A toward the top, power USB-C on the right. Fit the radio, adapter and WM1302 as in the main build. Keep the 40-pin header seated. Use the right-angle MMCX pigtail to the top SMA and give the coax enough slack for removal.
-3. Fit the UPS cells-side down over the window, with the electronics facing you. Leave its pogo tips unloaded and individually insulated, including during insertion. If its output needs to face the other way, rotate **the tray and UPS together** 180° in plane about (34, 58.5). The bridge pattern is symmetric. Recheck the port side, lead length and switch access.
-4. Run **UPS 5 V USB-A OUT → Pi USB-C power**. Keep **Pi USB-A → WM1302 USB-C data** connected separately. **UPS USB-C is the charging input**. The USB power lead provides no pogo I²C telemetry. Do not feed the Pi from a second supply.
-5. Dry-slide the populated sled with dummy cells and both leads attached. Check for rub marks and pinched cables over the whole stroke. Fit insulating stops against the frame ends to take up the measured axial gap, nominally 1 mm each end. Secure them to the caps away from the leads. Remove the sled before any enclosure machining.
-6. For cell service, switch off, disconnect charging and withdraw the sled. Remove the four upper UPS screws and lift the board to access its holders. Follow the [Waveshare instructions](https://www.waveshare.com/wiki/UPS_HAT_%28D%29) for matched cells, polarity and startup. Fit the antenna before radio operation.
+Start with the trial piece. Slide it through both ends of the extrusion. Use the **lowest matching pair of slots** that leaves the back of the sheet **4.5 to 9 mm from the inside rear wall**, including play. Measure this distance on the actual extrusion. A 7 mm position is shown in the section. Fit two posts to the trial piece and check the holder between them before making the long part.
 
-This revision leaves the end plates to the builder. Transfer the actual SMA, charging, switch and any Ethernet positions after fitting the leads. Allow for the bezel, internal nuts and service loops. Until access is provided, operate the switch and charge on the bench with the sled withdrawn. Test the Pi access point with both caps fitted. The aluminium may require an RF window or a different client link.
-
-## Fit limits and open tests
-
-The [Hammond section](https://www.hammfg.com/files/parts/pdf/1455K1601.pdf) gives a 75 ± 0.51 mm span and 40.02 ± 0.38 mm internal depth. A flat installation would put the UPS front at 44.7 mm. Dropping its floor behind the window puts that front at 38.1 mm, with the Pi assembly at 38.3 mm. These are design envelopes, including hardware. Measure them with the actual plugs, insulators and coax installed.
-
-| Measure before closing | Rev A acceptance assumptions | Calculated margin |
+| Check | Conditions used for Rev B | Calculated gap |
 | --- | --- | ---: |
-| Slide | Frame width 74 ± 0.1, length 228 ± 0.2, body length 230 ± 0.5. Guide lips 2.5 deep, slots at least 1.9 high | 0.39 total width clearance, 0.89 minimum lip engagement |
-| Tray | All sheet and spacer thicknesses ±0.1. Rear heads flush. Check flatness under load | 0.60 rear clearance |
-| Pi | At most 24.7 from PCB underside to highest point of fitted assembly | 0.94 front clearance |
-| UPS | At most 11.1 from cell-side PCB face to highest point including free pins and covers | 1.14 front clearance |
-| Cell holder | Centred width up to 44, projection up to 23.3 from PCB. Check posts and cell wrappers individually | 0.25 per side to posts, 0.60 to floor |
-| Side plugs | Allow 0.3 lateral placement error. Complete projections from PCB edge ≤8 right and ≤2 left, including socket and bend | 1.10 to right rib, 1.20 to left |
-| End plugs | ≤20 past Pi top edge, ≤14 past either UPS end. Budget 0.5 to each frame end and 0.6 relative placement | 1.50 to frame ends, 5.40 between boards |
+| Slide | 100 ± 0.51 groove span, 2.5 lips, sled 98.9 ± 0.1 wide | 0.49 total width clearance, 0.79 minimum engagement on the far lip |
+| Thickness and length | Slots at least 1.9 high, stock 1.6 ± 0.1, sled 218 ± 0.2, body 220 ± 0.5 | 0.20 in slot, 1.30 total end clearance |
+| Rear screws and ties | At most 2.5 proud of the rear | 2.00 to wall |
+| UPS | 25 ± 0.1 posts and at most 12 from the cell-side PCB face to the tallest insulated tip, plug or component | 1.34 to front wall |
+| Pi and radio | 5 ± 0.1 spacers and at most 28.5 from the Pi underside through the fitted MMCX | 4.84 to front wall |
+| Cells | Holder projects at most 23.8 below the UPS | 1.10 to sled |
+| Posts | Centred 44 wide holder between Ø4.5 posts on 49 centres | **0.25 per side**, before positional error |
+| Side plugs | Complete projection from PCB edge including bend up to 18 right and 13 left, with ±0.5 placement | 2.80 right, 3.00 left |
+| End plugs | Up to 18 beyond Pi top and 11 below UPS, with ±0.5 placement | 2.30 top, 2.50 bottom |
 
-All figures in mm. The plug limits are **space available**, not claims about a particular cable. Use a short right-angle lead and check its bend radius and strain relief. A larger plug may need a custom side opening or a different profile. Check screw channels separately, especially under the tray. The constant-section calculation excludes end fittings, manufacturing bow, shock, wire motion and local protrusions. Do not machine the case from the illustration.
+All figures in mm. The [checks](checks.txt) use limits for purchased parts. Measure the actual holder, free pins, plugs and cable bends. Reject any rub on the cell wrappers or clips. The straight extrusion has the same section through insertion. Test the corner channels, end nuts, stops, bow and cable motion separately.
 
-**Power is conditional.** [Waveshare](https://www.waveshare.com/ups-hat-d.htm) lists a 5 V USB output and up to 2.5 A for the D board. That does not establish a continuous 2.5 A at this plug. The [Pi 4 brief](https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008344-DS-7-raspberry-pi-4-product-brief.pdf) specifies 3 A and allows a good 2.5 A supply with downstream USB loads below 500 mA total. Verify the USB load and available current. Check voltage at the Pi during boot, sustained radio traffic, charge transitions and low battery. Stop on undervoltage, resets, excessive heating or any contact with metal. Verify cell retention, cable pull, cooling and Wi-Fi with the enclosure closed before carrying it.
+## Wiring
+
+![Charging the UPS, powering the Pi, carrying data to the WM1302 HAT and connecting the antenna](images/04-wiring.svg)
+
+- **Power** runs from the UPS USB-A 5 V output to the Pi USB-C input. The USB-C socket on the UPS takes the charger. Keep the pogo pins unloaded and insulated. There is no I²C monitoring through this lead.
+- **Radio data** runs from a Pi USB-A port to the WM1302 USB-C socket. Keep the 40-pin header seated. Use a data cable here.
+- **Antenna** runs from the GW16167 MMCX through the right-angle pigtail to the top SMA bulkhead. Allow slack for removing the top plate.
+
+[Waveshare](https://www.waveshare.com/ups-hat-d.htm) lists a 5 V USB output and up to 2.5 A for the UPS HAT (D). Verify the available current through the actual socket and lead. [Raspberry Pi](https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008344-DS-7-raspberry-pi-4-product-brief.pdf#page=3) recommends 3 A and allows a good 2.5 A supply with less than 500 mA total downstream USB load. Test boot, radio traffic, low battery and charging transitions. Check voltage at the Pi and stop on undervoltage, overheating or resets. Never connect a second Pi supply.
+
+## How it goes together
+
+1. Switch the UPS off, disconnect charging and remove the cells. Fit the small gauge first. Confirm the USB exit side and fit the appropriate four posts to the full sled.
+2. Fit the microSD and mount the Pi. Assemble the adapter, radio, 40-pin HAT and standoffs as in the [main build](../../docs/builds/halow.md). Fit both USB leads and the coax.
+3. Dry-fit the UPS with inert cell gauges, holders down. Check the four upper screws, pogo covers and cable turns. Slide the whole assembly through with both end plates off. Tie the leads without pulling on the sockets.
+4. Fit insulating stops to the end plates against the sled edges, nominally 1 mm each end. Trim to the measured gap. Transfer SMA, charge, switch and any Ethernet positions from the actual assembly. Remove all electronics before machining. No end-panel drilling pattern is supplied.
+5. For cell service, disconnect power, free the antenna lead at the panel and withdraw the sled. Undo the four upper UPS screws and lift the board. Follow the [Waveshare instructions](https://www.waveshare.com/wiki/UPS_HAT_%28D%29) for polarity and startup. Fit the antenna before radio operation.
+6. Bench-test first, with switch access. Before carrying the closed radio, check retention, temperature and Pi Wi-Fi reception through the aluminium case. A separate RF window or client connection may be needed.
 
 ## Sources and rebuild
 
-The [Pi drawing](https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008341-DS-1-raspberry-pi-4-datasheet.pdf#page=8) and [Waveshare drawing](https://www.waveshare.com/img/devkit/accBoard/UPS-HAT-D/UPS-HAT-D-details-size.jpg) give 85 × 56 outlines with 58 × 49 mounting pitch. [Seeed](https://www.seeedstudio.com/WM1302-Pi-Hat-p-4897.html) gives a 65 × 56 HAT and 11 mm posts. The custom body length, rail position, offsets, battery posts and populated envelopes are design choices for this variant.
+The [Hammond drawing](https://www.hammfg.com/files/parts/pdf/1455N2201BK.pdf) controls the extrusion. The [Pi drawing](https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008341-DS-1-raspberry-pi-4-datasheet.pdf#page=8) and [UPS drawing](https://www.waveshare.com/img/devkit/accBoard/UPS-HAT-D/UPS-HAT-D-details-size.jpg) give 85 × 56 outlines with 58 × 49 mounting pitch. [Seeed](https://wiki.seeedstudio.com/WM1302_Pi_HAT/) specifies the HAT and 11 mm posts. The other heights and cable paths are design allowances or illustrations.
 
-Run from this directory with Python 3.9+ and the standard library.
+From this directory, Python 3.9+ rebuilds the parts and checks without third-party packages.
 
 ```sh
 python3 source/build.py
-python3 source/overview.py
 python3 source/verify.py
+python3 source/diagrams.py
 ```
 
-[build.py](source/build.py) and [mesh.py](source/mesh.py) generate the parts and paper template. [verify.py](source/verify.py) independently reads the DXFs and STLs and checks the Rev A dimensions, holes, closed mesh, orientation, volume and fit arithmetic. See the [saved results](checks.txt). [overview.py](source/overview.py) produces the drawing. Open [assembly.scad](source/assembly.scad) with the adjacent files folder intact for an optional OpenSCAD view. Adjust `exploded` or `case_walls` in preview. The plates use the actual meshes. The components and walls are illustrations. Revisit the fixed drawing, assembly and test dimensions if you change the design.
+[build.py](source/build.py) produces the sheet profiles, STL meshes, template and [scene dimensions](models/dims.json). [verify.py](source/verify.py) independently reads the DXFs and STLs and checks the bores, closed surfaces, volume and fit arithmetic. [assembly.scad](source/assembly.scad) is an optional OpenSCAD preview with an exploded view and a half-turn option.
 
-This folder stays outside the published site.
+The [3D views](source/scene.mjs) use the actual sled STL and the same Three.js library as the LoRa variants. The enclosure and purchased parts are simplified. In a full checkout, use Node 24 and Sharp 0.35 to rebuild the three annotated views and test the reference envelopes.
+
+```sh
+node source/check-scene.mjs
+node source/render.mjs
+```
+
+Only the sled and gauge are parts to make. This is a fit study, with no physical or electrical sign-off.
