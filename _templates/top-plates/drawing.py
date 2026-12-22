@@ -142,6 +142,17 @@ def frame():
         seg(W/2,y-3*dy,W/2,y+dy*6.4,.5)
 
 
+def notes(columns,purpose,process,mounting):
+    for (x,w),(title,body) in zip(columns, [
+            ('VERWENDUNG   /   INTENDED USE',purpose),
+            ('FERTIGUNG   /   PROCESS',process),
+            ('MONTAGE   /   ASSEMBLY',mounting)]):
+        label(x,17,title,'left',w)
+        seg(x,20.7,x+w-2,20.7,.18)
+        for k,s in enumerate(body):
+            txt(x,25+k*4.85,s,3.52,'Narrow',maxw=w-1)
+
+
 def header(d):
     process = (('6061-T6 aluminium, 3.00 thick. Bead blast and', 'black anodise. Break sharp edges 0.20 maximum.',
                 'Inspect the USB-C opening after finishing.') if d.cnc else
@@ -151,14 +162,7 @@ def header(d):
         process=('Modify the supplied aluminium panel. Align the', 'template on the outside, drill pilots, open the holes',
                  'and file both flats. Deburr both faces.')
     columns = [(16,66),(86,66),(156,66)] if d.full_size else [(16,74),(96,74),(176,77)]
-    for (x,w),(title,body) in zip(columns, [
-            ('VERWENDUNG   /   INTENDED USE',d.purpose),
-            ('FERTIGUNG   /   PROCESS',process),
-            ('MONTAGE   /   ASSEMBLY',d.mounting)]):
-        label(x,17,title,'left',w)
-        seg(x,20.7,x+w-2,20.7,.18)
-        for k,s in enumerate(body):
-            txt(x,25+k*4.85,s,3.52,'Narrow',maxw=w-1)
+    notes(columns,d.purpose,process,d.mounting)
     # All sheets use third-angle projection.
     label(16,54.5,'OBEN   /   TOP','left',27)
     label(16,166,'UNTEN   /   BOTTOM','left',28)
@@ -314,7 +318,7 @@ def full_size(d):
         txt(x+k,60.8,s,2.95,'DIN','mid')
 
 
-def iso(d):
+def iso(d, extra=None):
     # Isometric projection of the two faces, with the back contours clipped
     # to the front openings. No hidden edges are drawn in this view.
     def xy(x,y,z=0):
@@ -323,6 +327,8 @@ def iso(d):
         return [xy(u,v,z) for u,v in points]
     t=d.size[2]
     p=outline(d)
+    if extra:
+        extra(xy,proj,cut_side=True)
     line(proj(p,t),.30,close=True,fill=1)
     for i in (12,62):
         line([xy(*p[i]),xy(*p[i],t)],.3)
@@ -341,6 +347,8 @@ def iso(d):
                 line([xy(*pt),xy(*pt,z)],.18)
         c.restoreState()
         line(mouth,.25,close=True)
+    if extra:
+        extra(xy,proj,cut_side=False)
     for x,y in screws():
         cut(x,y,2.8575 if d.stock else 3,back=1.75 if d.stock else 1.85,cs=True)
     for f in d.stations:
@@ -540,7 +548,9 @@ def schedule(d):
         txt(21.3,271.3+i*5.65,s,3.54,'Narrow',maxw=199)
 
 
-def identity(d):
+def identity(d, *, enclosure='HAMMOND  1455J1201BK', scale='2:1', material=None,
+             finish=None, kind='DECKPLATTE', date=DATE, revision=MODEL_REV,
+             instruction=None):
     seg(224,222,224,288,.44)
     for y in (234,248,272):
         seg(224,y,411,y,.35)
@@ -551,13 +561,17 @@ def identity(d):
     def cell(x,y,w,title,value,size=3.55):
         txt(x+2.6,y+2.65,title,2.38,'Narrow',maxw=w-4)
         txt(x+2.6,y+8.1,value,size,'DIN',maxw=w-4)
-    cell(224,222,73,'GEHÄUSE   /   ENCLOSURE','HAMMOND  1455J1201BK',3.9)
+    cell(224,222,73,'GEHÄUSE   /   ENCLOSURE',enclosure,3.9)
     cell(297,222,46,'EINHEIT   /   UNITS','mm')
-    cell(343,222,22,'SCALE','2:1')
+    cell(343,222,22,'SCALE',scale)
     cell(365,222,23,'FORMAT','A3')
     cell(388,222,23,'SHEET','1 / 1')
-    cell(224,234,73,'WERKSTOFF   /   MATERIAL','6061-T6' if d.cnc else ('OPEN   /   PROTOTYPE' if d.tracker else ('ALUMINIUM' if d.stock else 'ASA   /   PETG')))
-    cell(297,234,46,'OBERFLÄCHE   /   FINISH','BLACK ANODISED' if d.cnc else ('TO CONFIRM' if d.tracker else ('AS SUPPLIED' if d.stock else 'BLACK')))
+    if material is None:
+        material='6061-T6' if d.cnc else ('OPEN   /   PROTOTYPE' if d.tracker else ('ALUMINIUM' if d.stock else 'ASA   /   PETG'))
+    if finish is None:
+        finish='BLACK ANODISED' if d.cnc else ('TO CONFIRM' if d.tracker else ('AS SUPPLIED' if d.stock else 'BLACK'))
+    cell(224,234,73,'WERKSTOFF   /   MATERIAL',material)
+    cell(297,234,46,'OBERFLÄCHE   /   FINISH',finish)
     cell(343,234,22,'QTY','1')
     txt(367.5,236.7,'PROJECTION',2.38)
     txt(367.5,242.6,'3RD ANGLE',3.1,'DIN')
@@ -571,12 +585,12 @@ def identity(d):
     notice='ACTUAL SIZE ONLY IN THE 1:1 OUTLINE' if d.full_size else 'REFERENCE DRAWING     /     DO NOT SCALE'
     if d.cnc:
         notice='USE WITH REV D CNC STEP     /     DO NOT SCALE'
-    txt(228,267.4,notice,2.9,'Narrow',spacing=.08)
+    txt(228,267.4,instruction or notice,2.9,'Narrow',spacing=.08)
     txt(300,251.1,'BENENNUNG   /   PART NAME',2.45)
     txt(300,258.2,d.title,6,'DIN',maxw=106)
-    txt(300,266.4,'DECKPLATTE   /   '+d.detail.upper(),3.6,'DIN',spacing=.15)
-    cell(224,272,40,'AUSGABE   /   DATE',DATE,3.62)
-    cell(264,272,33,'SOURCE   /   GIT',MODEL_REV,3.45)
+    txt(300,266.4,kind+'   /   '+d.detail.upper(),3.6,'DIN',spacing=.15)
+    cell(224,272,40,'AUSGABE   /   DATE',date,3.62)
+    cell(264,272,33,'SOURCE   /   GIT',revision,3.45)
     txt(300,274.8,'ZEICHNUNGSNUMMER   /   DRAWING NO.',2.6)
     txt(300,282.7,d.code,6.1,'DIN',spacing=.21)
     cell(366,272,19,'INDEX','02' if d.cnc or d.full_size else '01',4)
@@ -612,16 +626,17 @@ def draw(d,canvas_):
     c.showPage()
 
 
-def document(target,plates):
+def document(target,plates,*,render=draw,group='1455J top plates',
+             subject='Top plate interfaces and sections for the Hammond 1455J1201BK enclosure'):
     pdf=canvas.Canvas(str(target),pagesize=(W*mm,H*mm),invariant=1,pageCompression=1)
-    pdf.setTitle('OpenWorks  |  '+('1455J top plates' if len(plates)>1 else plates[0].code+'  /  '+plates[0].title))
+    pdf.setTitle('OpenWorks  |  '+(group if len(plates)>1 else plates[0].code+'  /  '+plates[0].title))
     pdf.setCreator('OpenWorks  /  Plate drawings')
-    pdf.setSubject('Top plate interfaces and sections for the Hammond 1455J1201BK enclosure')
+    pdf.setSubject(subject)
     pdf.setAuthor('OpenWorks')
     for d in plates:
         pdf.bookmarkPage(d.code)
         pdf.addOutlineEntry(d.code+'   '+d.title+'   '+d.issue,d.code)
-        draw(d,pdf)
+        render(d,pdf)
     pdf.save()
 
 

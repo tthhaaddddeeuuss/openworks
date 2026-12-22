@@ -18,19 +18,25 @@ The three LoRa USB-C cutouts differ. Send the STEP with the **CNC** spec for mac
 
 ## Bottom plate
 
-| Build | Part | Print |
-| --- | --- | --- |
-| **Main · LoRa and Tracker** | Blank plastic plate for BLE | [STL](files/lora/hammond1455J_endplate_D_blank.stl) |
-| Variant · [LoRa CAZN](../variants/lora-bottom-cazn-hex/README.md) | USB-C in a hex recess | [STL](../variants/lora-bottom-cazn-hex/files/hammond1455J_endplate_bottom_CAZN-hex.stl) |
-| Variant · [LoRa Amphenol](../variants/lora-bottom-usbc/README.md) | Flush MUSBR-M5C1 USB-C | [STL](../variants/lora-bottom-usbc/files/hammond1455J_endplate_bottom_MUSBR-M5C1.stl) |
-| Archived · [LoRa locking USB-C](../variants/lora-bottom-usbc/README.md#options-explored-and-set-aside) | MUSBR-M1CB · button heads | [Study STL](../variants/lora-bottom-usbc/explored/locking-MUSBR-M1CB/hammond1455J_endplate_bottom_MUSBR-M1CB_button-heads.stl) |
+[All four A3 sheets](drawings/bottom-plates/OW-1455J-bottom-plates.pdf) · [Drawing template](../_templates/top-plates/README.md#bottom-plates-and-sleds)
+
+| Build | Part | Specs | Files |
+| --- | --- | --- | --- |
+| **Main · LoRa and Tracker** | Blank plastic plate for BLE | [PDF](drawings/bottom-plates/OW-1455J-301.pdf) | [STL](files/lora/hammond1455J_endplate_D_blank.stl) |
+| Variant · [LoRa CAZN](../variants/lora-bottom-cazn-hex/README.md) | USB-C in a hex recess | [PDF](drawings/bottom-plates/OW-1455J-311.pdf) | [STL](../variants/lora-bottom-cazn-hex/files/hammond1455J_endplate_bottom_CAZN-hex.stl) |
+| Variant · [LoRa Amphenol](../variants/lora-bottom-usbc/README.md) | Flush MUSBR-M5C1 USB-C | [PDF](drawings/bottom-plates/OW-1455J-312.pdf) | [STL](../variants/lora-bottom-usbc/files/hammond1455J_endplate_bottom_MUSBR-M5C1.stl) |
+| Archived · [LoRa locking USB-C](../variants/lora-bottom-usbc/README.md#options-explored-and-set-aside) | MUSBR-M1CB · button heads | [PDF](drawings/bottom-plates/OW-1455J-313.pdf) | [Study STL](../variants/lora-bottom-usbc/explored/locking-MUSBR-M1CB/hammond1455J_endplate_bottom_MUSBR-M1CB_button-heads.stl) |
 
 ## Sled
 
-| Build | Part | Print | CNC | Template |
-| --- | --- | --- | --- | --- |
-| **Main · LoRa and Tracker** | 1455J · RAK19007 and LiPo | [STL](files/lora/hammond1455J_carrier_sled_RAK19007.stl) | — | — |
-| Variant · [HaLow vertical](../variants/halow-vertical/README.md) | 1455N · Pi 4 and UPS | [Fit STL](../variants/halow-vertical/files/sled.stl) | [DXF](../variants/halow-vertical/files/sled.dxf) | [1:1 A4](../variants/halow-vertical/files/template.svg) |
+[Both A3 sheets](drawings/sleds/OW-sleds.pdf) · [Drawing template](../_templates/top-plates/README.md#bottom-plates-and-sleds)
+
+| Build | Part | Specs | Files |
+| --- | --- | --- | --- |
+| **Main · LoRa and Tracker** | 1455J · RAK19007 and LiPo | [PDF](drawings/sleds/OW-1455J-401.pdf) | [STL](files/lora/hammond1455J_carrier_sled_RAK19007.stl) |
+| Variant · [HaLow vertical](../variants/halow-vertical/README.md) | 1455N · Pi 4 and UPS | [PDF](drawings/sleds/OW-1455N-411.pdf) | [Fit STL](../variants/halow-vertical/files/sled.stl) · [DXF](../variants/halow-vertical/files/sled.dxf) · [1:1 A4](../variants/halow-vertical/files/template.svg) |
+
+Use the HaLow **DXF** for the structural sled. The STL is for fit checks. Print the **1:1 A4** template at 100% and check both 50 mm bars.
 
 ## Others
 
