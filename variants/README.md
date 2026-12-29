@@ -12,4 +12,5 @@ Jekyll leaves this folder out (see `exclude` in `_config.yml`), so nothing here 
 | [lora-top-tnc-flange](lora-top-tnc-flange/) | [LoRa](../docs/builds/lora.md) | A fit study: two IMS TNC flange cable jacks (K-2601) either side of the switch and knob, in place of the N and the USB-C |
 | [lora-top-sma-flange](lora-top-sma-flange/) | [LoRa](../docs/builds/lora.md) | Two IMS SMA flange cable jacks (K-2145) either side of the switch and knob, in place of the N and the USB-C, on a gasket with four M2.5 bolts each |
 | [tracker-top-n-sma-flange](tracker-top-n-sma-flange/) | [Tracker](../docs/builds/tracker.md) | QAXIAL N-SMA46-01 for LoRa and Telegärtner 100024791 for GNSS with the rotary 22.5 mm from each jack · Hammond 1455J fit study |
+| [tracker-top-sma-flange](tracker-top-sma-flange/) | [Tracker](../docs/builds/tracker.md) | Rev C with the Amphenol SV Microwave M55339/28-30002 GNSS flange mounted from behind. The N bulkhead and USB-C stay in place · fit study |
 | [halow-vertical](halow-vertical/) | [HaLow](../docs/builds/halow.md) | One flat sled in a stock Hammond 1455N2201BK, with the Pi 4 and its radio above the Waveshare UPS HAT (D) |

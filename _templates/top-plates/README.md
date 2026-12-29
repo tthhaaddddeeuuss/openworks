@@ -1,12 +1,12 @@
 # OpenWorks drawing template
 
-Use the [LoRa print sheet](../../assets/drawings/top-plates/OW-1455J-101.pdf) as a worked example. The [eight-sheet set](../../assets/drawings/top-plates/OW-1455J-top-plates.pdf) has one bookmark per part. The [fabrication inventory](../../assets/README.md#top-plate) links each sheet to its model and any shop documents.
+Use the [LoRa print sheet](../../assets/drawings/top-plates/OW-1455J-101.pdf) as a worked example. The [nine-sheet set](../../assets/drawings/top-plates/OW-1455J-top-plates.pdf) has one bookmark per part. The [fabrication inventory](../../assets/README.md#top-plate) links each sheet to its model and any shop documents.
 
 ## Reading the top plate sheets
 
 The principal view looks at the outside face. X increases to the right, Y increases towards the upper long edge and the origin is at the centre of the plate. The rear view reverses X. In section A-A the outer face is up. Dimensions are in mm. The three circled numbers refer to the opening schedule.
 
-The border is zoned for review. The title block shows the drawing number, issue date, drawing index, source commit and design status. These A3 sheets use third-angle projection and a nominal scale of 2:1. Detail views carry their own scale. Sheets 103 and 201 include a 1:1 outside outline. Print at actual size and verify the 100 mm bar before using that outline. All other views are for reference.
+The border is zoned for review. The title block shows the drawing number, issue date, drawing index, source commit and design status. These A3 sheets use third-angle projection and a nominal scale of 2:1. Detail views carry their own scale. Sheets 103, 201 and 211 include a 1:1 outside outline. Print at actual size and verify the 100 mm bar before using that outline. All other views are for reference.
 
 ### Source map
 
@@ -22,6 +22,7 @@ The first seven sheets use [source revision 85992f7](https://github.com/tthhaadd
 | 112 | [Twin SMA](../../variants/lora-top-sma-flange/README.md) | Check plug passage through the Ø4.20 bores |
 | 113 | [Twin TNC](../../variants/lora-top-tnc-flange/README.md) | Fit study. Verify the assumed flange pitch and O-ring squeeze |
 | [114](../../assets/drawings/top-plates/OW-1455J-114.pdf) | [Tracker N and SMA flanges](../../variants/tracker-top-n-sma-flange/README.md) · [source 9a5a28b](https://github.com/tthhaaddddeeuuss/openworks/tree/9a5a28b4887d29261861d263b3b9d3b4e5b0576b/variants/tracker-top-n-sma-flange) | Index 02 uses the QAXIAL N-SMA46-01 cutout. Check the 22.50 spacings and the rotary at X +4.85. |
+| [211](../../assets/drawings/top-plates/OW-1455J-211.pdf) | [Tracker rear SMA flange](../../variants/tracker-top-sma-flange/README.md) · [source 5876b59](https://github.com/tthhaaddddeeuuss/openworks/tree/5876b59667c68f19fb2d389d10db1f443f307547/variants/tracker-top-sma-flange) | Check the Ø6.60 opening and four Ø2.70 holes on an 8.64 square. Use the 1:1 outline to check the flange. |
 
 The [LoRa build guide](../../docs/builds/lora.md) describes the enclosure, switch and socket. For machining Rev D send the STEP and sheet 102 together. Prototype dimensions are nominal. The drawings do not establish physical fit, a seal rating or machining tolerances for the other plates.
 

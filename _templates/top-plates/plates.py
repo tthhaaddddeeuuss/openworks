@@ -56,7 +56,7 @@ class Plate:
 
     @property
     def tracker(self):
-        return self.number == '201'
+        return self.number in ('201', '211')
 
     @property
     def stock(self):
@@ -166,5 +166,18 @@ PLATES = [
           ('Use M2.5 × 10 with round washers at N and M2.5 × 8 at SMA. Centre the screws before tightening.',
            MARKS.replace('on R11.30','about switch on R11.30'),
            'Set N nut flats parallel to the long edges. Check the 0.40 gap at the wall and the knob travel.'),
-          'Printed top plate', date='2026-12-29', revision='9a5a28b')
+          'Printed top plate', date='2026-12-29', revision='9a5a28b'),
+    Plate('211', 'Tracker  /  SMA flange', 'FIT STUDY   /   PRINT',
+          'variants/tracker-top-sma-flange/files/hammond1455J_tracker_top_SMA-flange.step',
+          (Station('N bulkhead', -24, 16.3, 15.25, note='LoRa antenna'),
+           Station('CAZN E10T', 0, 16, 15.15, note='USB-C'),
+           Station('M55339/28-30002', 26.5, 6.6, square=8.64, bolt=2.7, note='GNSS antenna')),
+          ('Tracker Rev C with an Amphenol SMA flange', 'for GNSS. The N bulkhead, USB-C socket and',
+           'all three centres stay in their Rev C positions.'),
+          ('Fit the SMA flange from behind with the', 'longer end out. Insert four M2.5 × 8 screws',
+           'from outside. Face the nut flats inwards.'),
+          ('Use low button heads, Ø4.70 maximum and 1.30 high maximum. Fit the nuts against the flange.',
+           'Check the lower outer nut against the screw channel. Nominal gap 0.45 with the flat towards the jack.',
+           'Fit the case screws first. Check GNSS thread engagement, head clearance and USB-C cap travel.'),
+          'Tracker top plate', date='2026-12-29', revision='5876b59')
 ]

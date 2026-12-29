@@ -308,6 +308,10 @@ def full_size(d):
     for f in d.stations:
         pts=bore(f.x,0,f.bore/2,f.flat if f.height else None)
         line([(x+u,y-v) for u,v in pts],.2,close=True)
+        for u,v in bolts(f):
+            circle(x+u,y-v,f.bolt/2,.16)
+            seg(x+u-.85,y-v,x+u+.85,y-v,.12)
+            seg(x+u,y-v-.85,x+u,y-v+.85,.12)
     for u,v in screws():
         circle(x+u,y-v,1.75 if d.stock else 1.85,.16)
     for u,v in screws()+[(f.x,0) for f in d.stations]:
@@ -400,7 +404,7 @@ def dimensions(d):
             bore_note+=' × %.2f DP'%f.recess[1]
         a=(.72 if i!=2 else -.72) if f.height else (.3 if f.square else .62)
         u=x+(6 if f.square else (13.5 if a>0 else -13.5))
-        if d.number=='114':
+        if d.number=='114' or (d.number=='211' and f.square):
             a,u=.24,x+9
         lead((x+r*a,Y-r*sqrt(1-a*a)),(u,81.3),u-3 if a>0 else u+3,
              bore_note,'right' if a>0 else 'left',3.35)
@@ -412,7 +416,7 @@ def dimensions(d):
             dim(Y-2*f.flat,Y+f.bore,base,x+side*offset,x,s,True,clear=True)
         elif f.square:
             dx=f.square
-            if d.number=='114':
+            if d.number in ('114','211'):
                 # Leave the space next to the case screw seats clear.
                 dim(x-dx,x+dx,147.2,Y+dx,Y+dx,f'{f.square:.2f} SQ')
                 continue
@@ -503,7 +507,24 @@ def countersink():
 
 def feature(d):
     x,y=357,185
-    if d.tracker:
+    if d.number=='211':
+        # Detail the new round SMA opening and four fixing holes.
+        f=d.stations[2]
+        x,y=351,190
+        label(357,166,'3   /   SMA FLANGE   3:1')
+        r=f.square*1.5
+        circle(x,y,f.bore*1.5,.36)
+        axis(x-12,y,x+12,y)
+        axis(x,y-12,x,y+12)
+        for u,v in bolts(f):
+            a,b=x+3*(u-f.x),y-3*v
+            circle(a,b,1.5*f.bolt,.34)
+            axis(a-6,b,a+6,b)
+            axis(a,b-6,a,b+6)
+        dim(x-r,x+r,213,y+r,y+r,'%.2f'%f.square)
+        dim(y-r,y+r,x+24,x+r,x+r,'%.2f'%f.square,True)
+        lead((x-r-3,y-r-2.7),(x-22,y-18),x-25,'4× Ø%.2f'%f.bolt,'right',3.3)
+    elif d.tracker:
         label(x,166,'3   /   SMA FLAT   5:1')
         cx=x-6
         line([(cx+u,y+6-v) for u,v in bore(0,0,16.25,13.75)],.39,close=True)
@@ -604,7 +625,7 @@ def identity(d, *, enclosure='HAMMOND  1455J1201BK', scale='2:1', material=None,
     cell(264,272,33,'SOURCE   /   GIT',revision,3.45)
     txt(300,274.8,'ZEICHNUNGSNUMMER   /   DRAWING NO.',2.6)
     txt(300,282.7,d.code,6.1,'DIN',spacing=.21)
-    cell(366,272,19,'INDEX','02' if d.cnc or d.full_size or d.code=='OW-1455J-114' else '01',4)
+    cell(366,272,19,'INDEX','02' if d.cnc or d.code in ('OW-1455J-103','OW-1455J-201','OW-1455J-114') else '01',4)
     txt(387,275,'STATUS',2.42)
     for i,s in enumerate(d.issue.split('   /   ')):
         txt(387,279.9+i*4.6,s,3.0,'DIN',maxw=22)

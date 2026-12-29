@@ -19,6 +19,7 @@ Match the male plug on your [antenna]({% link docs/hardware/antennas.md %}) to t
 {% capture repo %}{{ site.gh_edit_repository }}/blob/{{ site.gh_edit_branch }}{% endcapture %}
 {% assign n = repo | append: '/variants/lora-top-n-flange' %}
 {% assign mixed = repo | append: '/variants/tracker-top-n-sma-flange' %}
+{% assign rear = repo | append: '/variants/tracker-top-sma-flange' %}
 {% assign sma = repo | append: '/variants/lora-top-sma-flange' %}
 {% assign tnc = repo | append: '/variants/lora-top-tnc-flange' %}
 
@@ -26,7 +27,7 @@ Match the male plug on your [antenna]({% link docs/hardware/antennas.md %}) to t
 
 [N female](#n-female) · [SMA female](#sma-female) · [TNC female](#tnc-female)
 
-**Main builds** are in bold. Variant links open the build notes on GitHub. Left and right are as seen from outside. Both Tracker plates have an N jack for LoRa and an SMA jack for GNSS.
+**Main builds** are in bold. Variant links open the build notes on GitHub. Left and right are as seen from outside. All three Tracker plates have an N jack for LoRa and an SMA jack for GNSS.
 
 See **Specs** for drawings and **Files** for STL and STEP models. Links marked **Adapter** cover the connector itself.
 
@@ -36,8 +37,11 @@ See **Specs** for drawings and **Files** for STL and STEP models. Links marked *
 [mixed-pdf]: {% link assets/drawings/top-plates/OW-1455J-114.pdf %}
 [mixed-stl]: {{ mixed }}/files/hammond1455J_endplate_top_N-PWR-SMA.stl
 [mixed-step]: {{ mixed }}/files/hammond1455J_endplate_top_N-PWR-SMA.step
+[rear-pdf]: {% link assets/drawings/top-plates/OW-1455J-211.pdf %}
+[rear-stl]: {{ rear }}/files/hammond1455J_tracker_top_SMA-flange.stl
+[rear-step]: {{ rear }}/files/hammond1455J_tracker_top_SMA-flange.step
 
-[All eight A3 drawings]({% link assets/drawings/top-plates/OW-1455J-top-plates.pdf %}) · [Fabrication inventory]({{ repo }}/assets/README.md#top-plate)
+[All nine A3 drawings]({% link assets/drawings/top-plates/OW-1455J-top-plates.pdf %}) · [Fabrication inventory]({{ repo }}/assets/README.md#top-plate)
 
 The jack models below are fit references. Print only the plates and gaskets.
 
@@ -47,6 +51,7 @@ The jack models below are fit references. Print only the plates and gaskets.
 | --- | --- | --- | --- | --- |
 | **Main · [LoRa]({% link docs/builds/lora.md %})** | Rev D · [Bulkhead]({% link docs/builds/lora.md %}#assembly) for the 868 MHz blade | HELTEC-IPEX-TYPEN-F-1M-3212<br>Currently fitted | [Print]({% link assets/drawings/top-plates/OW-1455J-101.pdf %}) · [CNC]({% link assets/drawings/top-plates/OW-1455J-102.pdf %}) · [Stock]({% link assets/drawings/top-plates/OW-1455J-103.pdf %}) | [STL]({% link assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB.stl %}) · [STEP]({% link assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.step %}) |
 | **Main · [Tracker]({% link docs/builds/tracker.md %})** | Rev C · [Left bulkhead]({% link docs/builds/tracker.md %}#top-plate) for LoRa | [Unspecified]({% link docs/builds/tracker.md %}#bill-of-materials)<br>100 mm lead | [PDF][tracker-pdf] | [STL][tracker-stl] · [STEP][tracker-step] |
+| Variant · [Tracker rear SMA flange]({{ rear }}/README.md) | Left · same LoRa bulkhead as Rev C | [Unspecified]({% link docs/builds/tracker.md %}#bill-of-materials)<br>100 mm lead | [PDF][rear-pdf] | [STL][rear-stl] · [STEP][rear-step] |
 | Variant · [LoRa N flange]({{ n }}/README.md) | Four-bolt flange to stop the jack turning · concept | [IMS 198.62.2218.095](https://www.imscs.com/en/eCatalog/product/198-62-2218-095) jack | [PDF]({% link assets/drawings/top-plates/OW-1455J-111.pdf %}) | [STL]({{ n }}/files/hammond1455J_endplate_top_LORA-PWR-USB_N-flange.stl) |
 | Variant · [LoRa N flange]({{ n }}/README.md) | N to SMA option · requires a new plate | [Amphenol RF 242163](https://www.amphenolrf.com/part/242163) | [Adapter drawing](https://www.amphenolrf.com/assets/file/4065787427) | [Adapter STEP](https://www.amphenolrf.com/assets/file/4067546371?returnUrl=%2Fpart%2F242163) (sign-in) |
 | Variant · [LoRa N flange]({{ n }}/README.md) | N to SMA · rear mount, requires a new plate | [Telegärtner 100024200](https://www.telegaertner.com/en/product/online-catalogue-coax/inter-series-adaptors/n-to-sma/n-to-sma-f-f-panel-100024200) | [Adapter drawing](https://www.telegaertner.com/fileadmin/pdms_files/J01027b0008kp.pdf) · [Rear cutout](https://www.telegaertner.com/fileadmin/pdms_files/Z0053RP.pdf) | [Adapter STEP](https://www.telegaertner.com/fileadmin/pdms_files/J01027B0008.STEP) |
@@ -101,9 +106,12 @@ The [I-PEX pigtail]({% link docs/builds/lora.md %}#bill-of-materials) plugs into
 | **Main · [Tracker]({% link docs/builds/tracker.md %})** | Rev C · [Right bulkhead]({% link docs/builds/tracker.md %}#assembly) for active GNSS | [Amphenol RF 336313-12-0150](https://www.amphenolrf.com/part/336313-12-0150)<br>150 mm assembly | [PDF][tracker-pdf] | [STL][tracker-stl] · [STEP][tracker-step] |
 | Variant · [LoRa SMA flanges]({{ sma }}/README.md) | One flange on each side of the switch · concept | IMS 3924.42.2418.01 jack<br>[K-2145 assembly](https://www.imscs.com/en/eCatalog/product/K-2145) | [PDF]({% link assets/drawings/top-plates/OW-1455J-112.pdf %}) | [STL]({{ sma }}/files/hammond1455J_endplate_top_SMA-PWR-SMA.stl) |
 | Variant · [Tracker N and SMA flanges]({{ mixed }}/README.md) | Right · GNSS SMA flange · default | [Telegärtner 100024791](https://www.telegaertner.com/en/product/online-catalogue-coax/sma/sma-panel-adaptor/sma-panel-adaptor-f-f-100024791) | [Plate PDF][mixed-pdf] · [Adapter drawing](https://www.telegaertner.com/fileadmin/pdms_files/J01154A0011KP.pdf) · [Cutout](https://www.telegaertner.com/fileadmin/pdms_files/Z0029RP.pdf) | [Plate STL][mixed-stl] · [Plate STEP][mixed-step] · [Adapter STEP](https://www.telegaertner.com/fileadmin/pdms_files/J01154A0011.STEP) |
+| Variant · [Tracker rear SMA flange]({{ rear }}/README.md) | Right · rear-mounted GNSS SMA flange · default | [Amphenol SV Microwave M55339/28-30002](https://www.svmicrowave.com/sma-female-flange-mount-adapter-4-hole) | [Plate PDF][rear-pdf] · [Adapter drawing](https://www.svmicrowave.com/Attachment/DownloadFile?downloadId=8038&productId=2899) | [Plate STL][rear-stl] · [Plate STEP][rear-step] · [Adapter STEP](https://www.svmicrowave.com/Attachment/DownloadFile?downloadId=8039&productId=2899) |
 | Variant · [LoRa SMA flanges]({{ sma }}/README.md) | SMA to SMA option · larger centre hole | [Amphenol SV Microwave M55339/28-30002](https://www.svmicrowave.com/sma-female-flange-mount-adapter-4-hole) | [Adapter drawing](https://www.svmicrowave.com/Attachment/DownloadFile?downloadId=8038&productId=2899) | [Adapter STEP](https://www.svmicrowave.com/Attachment/DownloadFile?downloadId=8039&productId=2899) |
 
-**SMA to SMA options.** Both four-hole adapters have female sockets on both sides. Use an SMA male to U.FL pigtail inside the case. The rear SMA thread needs a larger opening than the 4.2 mm hole in the IMS plate (112) and gasket. The right side of [plate 114][mixed-pdf] uses Telegärtner’s 6.5 mm opening and 8.6 mm square bolt pattern. Amphenol specifies an 8.64 mm square pattern. Check the centre hole and rear plug clearance against the chosen adapter before printing.
+**SMA to SMA options.** Both four-hole adapters have female sockets on both sides. Use an SMA male to U.FL pigtail inside the case. The rear SMA thread needs a larger opening than the 4.2 mm hole in the IMS plate (112) and gasket. The right side of [plate 114][mixed-pdf] uses Telegärtner’s 6.5 mm opening and 8.6 mm square bolt pattern. Check the centre hole and rear plug clearance against the chosen adapter before printing.
+
+**Tracker rear SMA flange.** [Plate 211][rear-pdf] keeps the Rev C N bulkhead and USB-C socket. Fit the Amphenol M55339/28-30002 from behind, with the longer end through the Ø6.6 mm opening. The four Ø2.7 mm holes are on an 8.64 mm square. Use [low screw heads]({{ rear }}/README.md#assembly) no higher than 1.3 mm under the GNSS antenna.
 
 **Tracker Rev C rear bulkhead.** The Amphenol jack takes a Ø6.5 mm opening, 6 mm to the flat. Check the [drawing (PDF)](https://www.amphenolrf.com/assets/file/4065789678) against your jack. Run a 150 mm, 50 Ω DC-continuous lead to **J8 on the RAK12501**. The receiver powers the active Taoglas TS.16.0111 through the same coax that carries the GNSS signal back.
 

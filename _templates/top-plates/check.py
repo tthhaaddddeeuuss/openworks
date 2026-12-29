@@ -6,7 +6,7 @@ import math
 import re
 import struct
 import pdfplumber
-from plates import PLATES, OUT, ROOT, TRACKER
+from plates import PLATES, OUT, ROOT
 
 
 def close(got, expected, tolerance=.006):
@@ -167,7 +167,7 @@ if __name__=='__main__':
             elif d.cnc or d.tracker:
                 step(d)
                 if d.tracker:
-                    mesh(d,TRACKER+'.stl')
+                    mesh(d,d.model.replace('.step','.stl'))
             else:
                 mesh(d,d.model)
                 if d.number=='114':
