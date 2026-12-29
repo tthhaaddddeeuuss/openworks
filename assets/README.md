@@ -4,7 +4,7 @@
 
 ## Top plate
 
-[All nine A3 sheets](drawings/top-plates/OW-1455J-top-plates.pdf) · [Drawing template](../_templates/top-plates/README.md)
+[Top plates and RF connectors · one-page A3 guide](drawings/top-plates/OW-1455J-connectors.pdf) · [All nine A3 sheets](drawings/top-plates/OW-1455J-top-plates.pdf) · [Drawing template](../_templates/top-plates/README.md)
 
 | Build | Part | Specs | Files |
 | --- | --- | --- | --- |

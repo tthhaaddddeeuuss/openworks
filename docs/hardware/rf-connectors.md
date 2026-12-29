@@ -46,7 +46,9 @@ See **Specs** for drawings and **Files** for STL and STEP models. Links marked *
 [rear-stl]: {{ rear }}/files/hammond1455J_tracker_top_SMA-flange.stl
 [rear-step]: {{ rear }}/files/hammond1455J_tracker_top_SMA-flange.step
 
-[All nine A3 drawings]({% link assets/drawings/top-plates/OW-1455J-top-plates.pdf %}) · [Fabrication inventory]({{ repo }}/assets/README.md#top-plate)
+[Top plates and RF connectors · one-page A3 guide]({% link assets/drawings/top-plates/OW-1455J-connectors.pdf %}) · [All nine A3 drawings]({% link assets/drawings/top-plates/OW-1455J-top-plates.pdf %}) · [Fabrication inventory]({{ repo }}/assets/README.md#top-plate)
+
+The guide shows each outside face with openings A, B and C from left to right. Check marks identify the preferred RF parts. The alternatives table lists nominal fits for existing holes. Verify the actual hardware before assembly.
 
 The jack models below are fit references. Print only the plates and gaskets.
 

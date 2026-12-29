@@ -3,7 +3,6 @@ from math import cos, sin, pi, sqrt, hypot, asin
 import os
 from datetime import datetime, timezone
 from pathlib import Path
-import reportlab
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
@@ -14,13 +13,16 @@ W, H = 420, 297
 THIN, MID, EDGE = .16, .25, .42
 X, Y, Z = 124.5, 114, 324
 FONTS = Path(os.getenv('OW_FONTS', '/System/Library/Fonts/Supplemental'))
-for key, name, fallback in [('DIN', 'DIN Alternate Bold', 'VeraBd'),
-                            ('Narrow', 'Arial Narrow', 'Vera'),
-                            ('Text', 'Arial', 'Vera')]:
+for key, name, family in [('DIN', 'DIN Alternate Bold', 'DINAlternate-Bold'),
+                          ('Narrow', 'Arial Narrow', 'ArialNarrow'),
+                          ('Text', 'Arial', 'ArialMT')]:
     fontfile = FONTS / (name+'.ttf')
     if not fontfile.exists():
-        fontfile = Path(reportlab.__file__).parent / 'fonts' / (fallback + '.ttf')
-    pdfmetrics.registerFont(TTFont(key, str(fontfile)))
+        from sheet_fonts import sheet_font
+        # The companion sets contain the widest symbol coverage in each face.
+        ref = 'sleds/OW-sleds.pdf' if key=='Text' else 'bottom-plates/OW-1455J-bottom-plates.pdf'
+        fontfile = sheet_font(OUT.parent/ref, family)
+    pdfmetrics.registerFont(TTFont(key, fontfile))
 
 
 def path(pts, close=False):
@@ -62,6 +64,9 @@ def circle(x,y,r,pen=EDGE,dash=(),fill=None):
 
 
 def txt(x,y,s,h=3.45,font='Narrow',a='left',ang=0,maxw=None,spacing=0):
+    missing = {ch for ch in s if not pdfmetrics.getFont(font).face.charToGlyph.get(ord(ch))}
+    if missing:
+        raise ValueError(f'{font} lacks {missing}. Set OW_FONTS to the original TTF directory.')
     width=pdfmetrics.stringWidth(s,font,h) + max(0,len(s)-1)*spacing
     scale=min(1,maxw/width) if maxw and width else 1
     if scale < .83:
@@ -582,7 +587,7 @@ def schedule(d):
 
 def identity(d, *, enclosure='HAMMOND  1455J1201BK', scale='2:1', material=None,
              finish=None, kind='DECKPLATTE', date=DATE, revision=MODEL_REV,
-             instruction=None):
+             instruction=None, fields=None):
     seg(224,222,224,288,.44)
     for y in (234,248,272):
         seg(224,y,411,y,.35)
@@ -602,16 +607,20 @@ def identity(d, *, enclosure='HAMMOND  1455J1201BK', scale='2:1', material=None,
         material='6061-T6' if d.cnc else ('OPEN   /   PROTOTYPE' if d.tracker else ('ALUMINIUM' if d.stock else 'ASA   /   PETG'))
     if finish is None:
         finish='BLACK ANODISED' if d.cnc else ('TO CONFIRM' if d.tracker else ('AS SUPPLIED' if d.stock else 'BLACK'))
-    cell(224,234,73,'WERKSTOFF   /   MATERIAL',material)
-    cell(297,234,46,'OBERFLÄCHE   /   FINISH',finish)
-    cell(343,234,22,'QTY','1')
-    txt(367.5,236.7,'PROJECTION',2.38)
-    txt(367.5,242.6,'3RD ANGLE',3.1,'DIN',maxw=15.8 if d.code=='OW-1455J-114' else None)
-    circle(388.5,241,3.65,.28)
-    circle(388.5,241,1.95,.28)
-    line([(395,239),(404,237.35),(404,244.65),(395,243)],.28,close=True)
-    axis(383.4,241,406,241)
-    axis(388.5,236.4,388.5,245.6)
+    if fields:
+        for x,w,(title,value) in zip((224,297,343,365),(73,46,22,46),fields):
+            cell(x,234,w,title,value)
+    else:
+        cell(224,234,73,'WERKSTOFF   /   MATERIAL',material)
+        cell(297,234,46,'OBERFLÄCHE   /   FINISH',finish)
+        cell(343,234,22,'QTY','1')
+        txt(367.5,236.7,'PROJECTION',2.38)
+        txt(367.5,242.6,'3RD ANGLE',3.1,'DIN',maxw=15.8 if d.code=='OW-1455J-114' else None)
+        circle(388.5,241,3.65,.28)
+        circle(388.5,241,1.95,.28)
+        line([(395,239),(404,237.35),(404,244.65),(395,243)],.28,close=True)
+        axis(383.4,241,406,241)
+        axis(388.5,236.4,388.5,245.6)
     txt(228,253,'openworks',8.4,'DIN',spacing=-.17)
     txt(228,261.4,'FUNKTECHNIK    /    RADIO SYSTEMS',2.95,'DIN',spacing=.19)
     notice='ACTUAL SIZE ONLY IN THE 1:1 OUTLINE' if d.full_size else 'REFERENCE DRAWING     /     DO NOT SCALE'

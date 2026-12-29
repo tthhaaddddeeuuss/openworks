@@ -104,6 +104,8 @@ def shapes(page):
 def printed_view(d,page):
     # PDF geometry is in points. Convert to mm on paper and independently
     # compare the two 2:1 faces, four edge views and screw patterns.
+    fonts={c['fontname'].split('+')[-1] for c in page.chars}
+    require(fonts=={'DINAlternate-Bold','ArialNarrow','ArialMT'}, f'{d.code} drawing fonts')
     boxes=shapes(page)
     def box(*args):
         require(any(close(b,args,.012) for b in boxes),f'{d.code} PDF profile {args}')
@@ -158,7 +160,37 @@ def stock(d):
         require(close((f.x,f.bore,f.height),expected),'Stock drilling dimensions')
 
 
+def connector_guide():
+    from connectors import D, LORA, TRACKER, NAME, TOP, ROW, SCALE, target
+    mesh(D['SV'],D['SV'].model)
+    with pdfplumber.open(OUT/NAME) as doc:
+        require(len(doc.pages)==1,'Single connector sheet')
+        page=doc.pages[0]
+        require(close([page.width*25.4/72,page.height*25.4/72],[420,297]),'Connector sheet A3')
+        fonts={c['fontname'].split('+')[-1] for c in page.chars}
+        require(fonts=={'DINAlternate-Bold','ArialNarrow'},'Connector sheet fonts')
+        boxes=shapes(page)
+        links={a['uri'] for a in page.hyperlinks}
+        for cx,rows in [(43,LORA),(244,TRACKER)]:
+            for i,(key,*_) in enumerate(rows):
+                d=D[key]
+                cy=TOP+i*ROW+11.8
+                require(target(key) in links,'Connector link '+key)
+                w,h,_=d.size
+                for x,y,b,height in [(0,0,w,h),*holes(d)]:
+                    height=height or b
+                    box=(cx+SCALE*(x-b/2),cy+SCALE*(-y+b/2-height),SCALE*b,SCALE*height)
+                    if b==w:
+                        box=(cx-SCALE*w/2,cy-SCALE*h/2,SCALE*w,SCALE*h)
+                    require(any(close(v,box,.012) for v in boxes),f'{key} profile at {x},{y}')
+        ticks=sum(close([v['width']*25.4/72,v['height']*25.4/72],[3.3,2.7])
+                  for v in page.curves)
+        require(ticks==19,'18 preferred RF positions and one legend mark')
+        print(NAME,'checked')
+
+
 if __name__=='__main__':
+    connector_guide()
     with pdfplumber.open(OUT/'OW-1455J-top-plates.pdf') as book:
         require(len(book.pages)==len(PLATES),'Sheet count')
         for d,combined in zip(PLATES,book.pages):

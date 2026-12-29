@@ -2,6 +2,14 @@
 
 Use the [LoRa print sheet](../../assets/drawings/top-plates/OW-1455J-101.pdf) as a worked example. The [nine-sheet set](../../assets/drawings/top-plates/OW-1455J-top-plates.pdf) has one bookmark per part. The [fabrication inventory](../../assets/README.md#top-plate) links each sheet to its model and any shop documents.
 
+## One-page connector guide
+
+[Sheet 100](../../assets/drawings/top-plates/OW-1455J-connectors.pdf) shows the LoRa and Tracker plates from outside at 3:4. A, B and C correspond to openings 1, 2 and 3. Select a plate to open its drawing or alternate STL. Select a checked RF part to open the corresponding [connector table](../../docs/hardware/rf-connectors.md).
+
+[connectors.py](connectors.py) reuses the nine faces in [plates.py](plates.py). The twin Amphenol STL uses the Ø6.60 and 8.64 square pattern from 114 on the centres from 112. The separate [archived 114 index 02](https://github.com/tthhaaddddeeuuss/openworks/blob/c1be6a59aa96f6113f64fb9c5e5581c8378b6d16/variants/tracker-top-n-sma-flange/README.md) retains the QAXIAL and Telegärtner holes. Keep that row pinned to its original files.
+
+Check marks follow the build notes for each plate. The SMA alternatives compare nominal barrel and screw clearances with the panel, bezel and extrusion. A 2.5 mm screw centred on an 8.60 square is about 0.028 mm off centre in each Ø2.70 hole on an 8.64 square. Allow for printing tolerances. Check seals, thread engagement, DC continuity for GNSS and cable routing on real parts.
+
 ## Reading the top plate sheets
 
 The principal view looks at the outside face. X increases to the right, Y increases towards the upper long edge and the origin is at the centre of the plate. The rear view reverses X. In section A-A the outer face is up. Dimensions are in mm. The three circled numbers refer to the opening schedule.
@@ -51,14 +59,15 @@ The sleds use 1:1 principal views. Read each coordinate table from the named fac
 Run from the repository root with Python 3.10 or later. These drawings were rendered with ReportLab 4.4.9 and checked with pdfplumber 0.11.9.
 
 ```sh
-python3 -m pip install reportlab==4.4.9 pdfplumber==0.11.9
+python3 -m pip install reportlab==4.4.9 pdfplumber==0.11.9 fonttools==4.61.1
 python3 _templates/top-plates/drawing.py
+python3 _templates/top-plates/connectors.py
 python3 _templates/top-plates/check.py
 python3 _templates/top-plates/parts.py
 python3 _templates/top-plates/check_parts.py
 ```
 
-The renderer looks for DIN Alternate Bold, Arial Narrow and Arial in the macOS supplemental fonts directory. Set `OW_FONTS` to a directory with the corresponding TTF files on another system. The fallback uses ReportLab's Vera fonts. Review the labels after a font change.
+The renderer looks for DIN Alternate Bold, Arial Narrow and Arial in the macOS supplemental fonts directory. Set `OW_FONTS` to a directory with the corresponding TTF files on another system. Without local TTF files, [sheet_fonts.py](sheet_fonts.py) reuses the print subsets embedded in the bottom plate and sled sets in memory. Rendering stops if a required character is missing. Supply the original fonts for additional characters.
 
 - [plates.py](plates.py) holds each part's opening geometry, manufacturing route, revision and notes.
 - [drawing.py](drawing.py) generates the six orthographic views, isometric, section, details, title block and table as vectors. It writes one PDF per drawing and a combined set under `assets/drawings/top-plates/`.
