@@ -21,7 +21,7 @@ The first seven sheets use [source revision 85992f7](https://github.com/tthhaadd
 | 111 | [N flange](../../variants/lora-top-n-flange/README.md) | Confirm flange pattern and nut clearance |
 | 112 | [Twin SMA](../../variants/lora-top-sma-flange/README.md) | Check plug passage through the Ø4.20 bores |
 | 113 | [Twin TNC](../../variants/lora-top-tnc-flange/README.md) | Fit study. Verify the assumed flange pitch and O-ring squeeze |
-| [114](../../assets/drawings/top-plates/OW-1455J-114.pdf) | [N and SMA flanges](../../variants/lora-top-n-sma-flange/README.md) · [source fe18695](https://github.com/tthhaaddddeeuuss/openworks/tree/fe1869521156a6c6477a3bb38366af819ff73d0d/variants/lora-top-n-sma-flange) | Check the front-mounted N jack’s Ø12.50 opening and the 22.00 spacings. The rotary is at X +4.50. |
+| [114](../../assets/drawings/top-plates/OW-1455J-114.pdf) | [Tracker N and SMA flanges](../../variants/tracker-top-n-sma-flange/README.md) · [source 9a5a28b](https://github.com/tthhaaddddeeuuss/openworks/tree/9a5a28b4887d29261861d263b3b9d3b4e5b0576b/variants/tracker-top-n-sma-flange) | Index 02 uses the QAXIAL N-SMA46-01 cutout. Check the 22.50 spacings and the rotary at X +4.85. |
 
 The [LoRa build guide](../../docs/builds/lora.md) describes the enclosure, switch and socket. For machining Rev D send the STEP and sheet 102 together. Prototype dimensions are nominal. The drawings do not establish physical fit, a seal rating or machining tolerances for the other plates.
 

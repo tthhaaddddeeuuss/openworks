@@ -13,9 +13,9 @@
 | Variant · [LoRa N flange](../variants/lora-top-n-flange/README.md) | Flanged N, switch, USB-C | [PDF](drawings/top-plates/OW-1455J-111.pdf) | [STL](../variants/lora-top-n-flange/files/hammond1455J_endplate_top_LORA-PWR-USB_N-flange.stl) |
 | Variant · [LoRa SMA flanges](../variants/lora-top-sma-flange/README.md) | Twin SMA and switch | [PDF](drawings/top-plates/OW-1455J-112.pdf) | [STL](../variants/lora-top-sma-flange/files/hammond1455J_endplate_top_SMA-PWR-SMA.stl) |
 | Variant · [LoRa TNC flanges](../variants/lora-top-tnc-flange/README.md) | Twin TNC and switch · fit study | [PDF](drawings/top-plates/OW-1455J-113.pdf) | [STL](../variants/lora-top-tnc-flange/files/hammond1455J_endplate_top_TNC-PWR-TNC.stl) |
-| Variant · [LoRa N and SMA flanges](../variants/lora-top-n-sma-flange/README.md) | Telegärtner N, rotary, SMA · fit study | [PDF](drawings/top-plates/OW-1455J-114.pdf) | [STL](../variants/lora-top-n-sma-flange/files/hammond1455J_endplate_top_N-PWR-SMA.stl) · [STEP](../variants/lora-top-n-sma-flange/files/hammond1455J_endplate_top_N-PWR-SMA.step) |
+| Variant · [Tracker N and SMA flanges](../variants/tracker-top-n-sma-flange/README.md) | LoRa N, rotary, GNSS SMA · fit study | [PDF](drawings/top-plates/OW-1455J-114.pdf) | [STL](../variants/tracker-top-n-sma-flange/files/hammond1455J_endplate_top_N-PWR-SMA.stl) · [STEP](../variants/tracker-top-n-sma-flange/files/hammond1455J_endplate_top_N-PWR-SMA.step) |
 
-The three LoRa USB-C cutouts differ. Send the STEP with the **CNC** spec for machining. The **Stock** and **Tracker** specs include 1:1 outlines.
+The three LoRa USB-C cutouts differ. Send the STEP with the **CNC** spec for machining. The **Stock** and **Tracker Rev C** specs include 1:1 outlines.
 
 ## Bottom plate
 

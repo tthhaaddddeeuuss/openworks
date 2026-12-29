@@ -173,7 +173,8 @@ if __name__=='__main__':
                 if d.number=='114':
                     step(replace(d,model=d.model.replace('.stl','.step')))
                     a,b,c=d.stations
-                    require(close((b.x-a.x,c.x-b.x),(22,22)), 'Rotary spacing')
+                    require(close((a.x,b.x,c.x),(-17.65,4.85,27.35)), 'Tracker flange positions')
+                    require(close((b.x-a.x,c.x-b.x),(22.5,22.5)), 'Rotary spacing')
             with pdfplumber.open(d.path) as pdf:
                 require(len(pdf.pages)==1,'Single sheet')
                 printed_view(d,pdf.pages[0])
