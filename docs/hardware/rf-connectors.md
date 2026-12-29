@@ -18,6 +18,7 @@ Match the male plug on your [antenna]({% link docs/hardware/antennas.md %}) to t
 
 {% capture repo %}{{ site.gh_edit_repository }}/blob/{{ site.gh_edit_branch }}{% endcapture %}
 {% assign n = repo | append: '/variants/lora-top-n-flange' %}
+{% assign mixed = repo | append: '/variants/lora-top-n-sma-flange' %}
 {% assign sma = repo | append: '/variants/lora-top-sma-flange' %}
 {% assign tnc = repo | append: '/variants/lora-top-tnc-flange' %}
 
@@ -25,15 +26,18 @@ Match the male plug on your [antenna]({% link docs/hardware/antennas.md %}) to t
 
 [N female](#n-female) · [SMA female](#sma-female) · [TNC female](#tnc-female)
 
-**Main builds** are in bold. Variant links open the build notes on GitHub. Left and right are as seen from outside. Tracker has one N jack and one SMA jack on the same plate.
+**Main builds** are in bold. Variant links open the build notes on GitHub. Left and right are as seen from outside. Tracker and the LoRa N and SMA variant each have one jack of each type.
 
 See **Specs** for drawings and **Files** for STL and STEP models. Links marked **Adapter** cover the connector itself.
 
 [tracker-pdf]: {% link assets/drawings/top-plates/OW-1455J-201.pdf %}
 [tracker-stl]: {% link assets/files/tracker/hammond1455J_tracker_top.stl %}
 [tracker-step]: {% link assets/files/tracker/hammond1455J_tracker_top.step %}
+[mixed-pdf]: {% link assets/drawings/top-plates/OW-1455J-114.pdf %}
+[mixed-stl]: {{ mixed }}/files/hammond1455J_endplate_top_N-PWR-SMA.stl
+[mixed-step]: {{ mixed }}/files/hammond1455J_endplate_top_N-PWR-SMA.step
 
-[All seven A3 drawings]({% link assets/drawings/top-plates/OW-1455J-top-plates.pdf %}) · [Fabrication inventory]({{ repo }}/assets/README.md#top-plate)
+[All eight A3 drawings]({% link assets/drawings/top-plates/OW-1455J-top-plates.pdf %}) · [Fabrication inventory]({{ repo }}/assets/README.md#top-plate)
 
 The jack models below are fit references. Print only the plates and gaskets.
 
@@ -45,12 +49,14 @@ The jack models below are fit references. Print only the plates and gaskets.
 | **Main · [Tracker]({% link docs/builds/tracker.md %})** | Rev C · [Left bulkhead]({% link docs/builds/tracker.md %}#top-plate) for LoRa | [Unspecified]({% link docs/builds/tracker.md %}#bill-of-materials)<br>100 mm lead | [PDF][tracker-pdf] | [STL][tracker-stl] · [STEP][tracker-step] |
 | Variant · [LoRa N flange]({{ n }}/README.md) | Four-bolt flange to stop the jack turning · concept | [IMS 198.62.2218.095](https://www.imscs.com/en/eCatalog/product/198-62-2218-095) jack | [PDF]({% link assets/drawings/top-plates/OW-1455J-111.pdf %}) | [STL]({{ n }}/files/hammond1455J_endplate_top_LORA-PWR-USB_N-flange.stl) |
 | Variant · [LoRa N flange]({{ n }}/README.md) | N to SMA option · requires a new plate | [Amphenol RF 242163](https://www.amphenolrf.com/part/242163) | [Adapter drawing](https://www.amphenolrf.com/assets/file/4065787427) | [Adapter STEP](https://www.amphenolrf.com/assets/file/4067546371?returnUrl=%2Fpart%2F242163) (sign-in) |
-| Variant · [LoRa N flange]({{ n }}/README.md) | N to SMA option · requires a new plate | [Telegärtner 100024200](https://www.telegaertner.com/en/product/online-catalogue-coax/inter-series-adaptors/n-to-sma/n-to-sma-f-f-panel-100024200) | [Adapter drawing](https://www.telegaertner.com/fileadmin/pdms_files/J01027b0008kp.pdf) · [Cutout](https://www.telegaertner.com/fileadmin/pdms_files/Z0053RP.pdf) | [Adapter STEP](https://www.telegaertner.com/fileadmin/pdms_files/J01027B0008.STEP) |
+| Variant · [LoRa N and SMA flanges]({{ mixed }}/README.md) | Left · front N flange to SMA · default | [Telegärtner 100024200](https://www.telegaertner.com/en/product/online-catalogue-coax/inter-series-adaptors/n-to-sma/n-to-sma-f-f-panel-100024200) | [Plate PDF][mixed-pdf] · [Adapter drawing](https://www.telegaertner.com/fileadmin/pdms_files/J01027b0008kp.pdf) · [Rear cutout](https://www.telegaertner.com/fileadmin/pdms_files/Z0053RP.pdf) | [Plate STL][mixed-stl] · [Plate STEP][mixed-step] · [Adapter STEP](https://www.telegaertner.com/fileadmin/pdms_files/J01027B0008.STEP) |
 | Variant · [LoRa N flange]({{ n }}/README.md) | N to SMA · gasket on the N side | [Centric RF C3643](https://www.centricrf.com/adapters/n-adapters/n-to-sma-flange-adapters/c3643-sma-to-n-f-f-flange-gasket-n-side-11ghz-vswr-1-3-brass-ip67/) | [Adapter drawing](https://www.centricrf.com/content/pdf/C3643.pdf) | — |
 | Variant · [LoRa N flange]({{ n }}/README.md) | N to SMA · O-ring on the SMA side | [Centric RF C3641](https://www.centricrf.com/adapters/n-adapters/n-to-sma-flange-adapters/c3641-sma-to-n-f-f-flange-oring-sma-side-11ghz-vswr-1-3-brass-ip67/) | [Adapter drawing](https://www.centricrf.com/content/pdf/C3641rev1.pdf) | — |
 | Variant · [LoRa N flange]({{ n }}/README.md) | N to SMA · stainless steel, O-ring on the SMA side | [Centric RF C3659](https://www.centricrf.com/adapters/n-adapters/n-to-sma-flange-adapters/c3659-sma-to-n-f-f-flange-adapter-18ghz-vswr-1-15-s-steel-ip68/) | [Adapter drawing](https://www.centricrf.com/content/pdf/C3659rev1.pdf) | — |
 
-**N to SMA options.** All five adapters take the N male antenna outside and an SMA male to U.FL pigtail inside. Each needs a revised plate. The IMS plate (111) has a 4.3 mm centre hole and a 12.7 mm square bolt pattern. Amphenol specifies a 16.1 mm hole on an 18.24 mm pattern, and Telegärtner specifies an 18 mm hole on an 18.2 mm pattern. Check clearance for the 25.4 mm square flanges and the case screws.
+**N and SMA flanges.** [Plate 114][mixed-pdf] pairs the two Telegärtner adapters. Both flanges mount on the outside of the 3 mm plate, 22 mm either side of the rotary. The N jack’s rear shoulder passes through a 12.5 mm hole, with four screws on an 18.25 mm square. Its seal faces out. See the [assembly notes]({{ mixed }}/README.md#assembly) for the washers and nut orientation.
+
+**N to SMA options.** All five adapters take the N male antenna outside and an SMA male to U.FL pigtail inside. The [LoRa N flange]({{ n }}/README.md) plate (111) needs a new cutout for any of them. The IMS jack uses a 4.3 mm centre hole on a 12.7 mm square pattern. Amphenol specifies 16.1 mm on an 18.24 mm pattern. Telegärtner’s Z053 cutout (18 mm on an 18.2 mm pattern) is for mounting from behind. Use the plate drawing for the front mount on 114.
 
 **Can the Centric RF adapters share a plate?** All three have four holes on a 0.72″ (18.29 mm) square. The flange holes are Ø0.125″ (3.18 mm) on C3643 and C3641 and Ø0.13″ (3.30 mm) on C3659. The drawings give no common centre cutout. The C3643 gasket seats against the panel from inside the box, while the other two seal from outside. Verify the centre opening and seal contact before treating them as interchangeable.
 
@@ -70,10 +76,10 @@ The [I-PEX pigtail]({% link docs/builds/lora.md %}#bill-of-materials) plugs into
 | --- | --- | --- | --- | --- |
 | **Main · [Tracker]({% link docs/builds/tracker.md %})** | Rev C · [Right bulkhead]({% link docs/builds/tracker.md %}#assembly) for active GNSS | [Amphenol RF 336313-12-0150](https://www.amphenolrf.com/part/336313-12-0150)<br>150 mm assembly | [PDF][tracker-pdf] | [STL][tracker-stl] · [STEP][tracker-step] |
 | Variant · [LoRa SMA flanges]({{ sma }}/README.md) | One flange on each side of the switch · concept | IMS 3924.42.2418.01 jack<br>[K-2145 assembly](https://www.imscs.com/en/eCatalog/product/K-2145) | [PDF]({% link assets/drawings/top-plates/OW-1455J-112.pdf %}) | [STL]({{ sma }}/files/hammond1455J_endplate_top_SMA-PWR-SMA.stl) |
-| Variant · [LoRa SMA flanges]({{ sma }}/README.md) | SMA to SMA option · larger centre hole | [Telegärtner 100024791](https://www.telegaertner.com/en/product/online-catalogue-coax/sma/sma-panel-adaptor/sma-panel-adaptor-f-f-100024791) | [Adapter drawing](https://www.telegaertner.com/fileadmin/pdms_files/J01154A0011KP.pdf) · [Cutout](https://www.telegaertner.com/fileadmin/pdms_files/Z0029RP.pdf) | [Adapter STEP](https://www.telegaertner.com/fileadmin/pdms_files/J01154A0011.STEP) |
+| Variant · [LoRa N and SMA flanges]({{ mixed }}/README.md) | Right · front SMA flange to SMA · default | [Telegärtner 100024791](https://www.telegaertner.com/en/product/online-catalogue-coax/sma/sma-panel-adaptor/sma-panel-adaptor-f-f-100024791) | [Plate PDF][mixed-pdf] · [Adapter drawing](https://www.telegaertner.com/fileadmin/pdms_files/J01154A0011KP.pdf) · [Cutout](https://www.telegaertner.com/fileadmin/pdms_files/Z0029RP.pdf) | [Plate STL][mixed-stl] · [Plate STEP][mixed-step] · [Adapter STEP](https://www.telegaertner.com/fileadmin/pdms_files/J01154A0011.STEP) |
 | Variant · [LoRa SMA flanges]({{ sma }}/README.md) | SMA to SMA option · larger centre hole | [Amphenol SV Microwave M55339/28-30002](https://www.svmicrowave.com/sma-female-flange-mount-adapter-4-hole) | [Adapter drawing](https://www.svmicrowave.com/Attachment/DownloadFile?downloadId=8038&productId=2899) | [Adapter STEP](https://www.svmicrowave.com/Attachment/DownloadFile?downloadId=8039&productId=2899) |
 
-**SMA to SMA options.** Both four-hole adapters have female sockets on both sides. Use an SMA male to U.FL pigtail inside the case. The rear SMA thread needs a larger opening than the 4.2 mm hole in the IMS plate (112) and gasket. Telegärtner specifies a 6.5 mm opening and 8.6 mm square bolt pattern. Amphenol specifies an 8.64 mm square pattern. Check the centre hole and rear plug clearance against the chosen adapter before printing.
+**SMA to SMA options.** Both four-hole adapters have female sockets on both sides. Use an SMA male to U.FL pigtail inside the case. The rear SMA thread needs a larger opening than the 4.2 mm hole in the IMS plate (112) and gasket. The right side of [plate 114][mixed-pdf] uses Telegärtner’s 6.5 mm opening and 8.6 mm square bolt pattern. Amphenol specifies an 8.64 mm square pattern. Check the centre hole and rear plug clearance against the chosen adapter before printing.
 
 **Tracker rear bulkhead.** The Amphenol jack takes a Ø6.5 mm opening, 6 mm to the flat. Check the [drawing (PDF)](https://www.amphenolrf.com/assets/file/4065789678) against your jack. Run a 150 mm, 50 Ω DC-continuous lead to **J8 on the RAK12501**. The receiver powers the active Taoglas TS.16.0111 through the same coax that carries the GNSS signal back.
 

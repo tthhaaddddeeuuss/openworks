@@ -1,6 +1,6 @@
 # OpenWorks drawing template
 
-Use the [LoRa print sheet](../../assets/drawings/top-plates/OW-1455J-101.pdf) as a worked example. The [seven-sheet set](../../assets/drawings/top-plates/OW-1455J-top-plates.pdf) has one bookmark per part. The [fabrication inventory](../../assets/README.md#top-plate) links each sheet to its model and any shop documents.
+Use the [LoRa print sheet](../../assets/drawings/top-plates/OW-1455J-101.pdf) as a worked example. The [eight-sheet set](../../assets/drawings/top-plates/OW-1455J-top-plates.pdf) has one bookmark per part. The [fabrication inventory](../../assets/README.md#top-plate) links each sheet to its model and any shop documents.
 
 ## Reading the top plate sheets
 
@@ -10,7 +10,7 @@ The border is zoned for review. The title block shows the drawing number, issue 
 
 ### Source map
 
-The sheets use [source revision 85992f7](https://github.com/tthhaaddddeeuuss/openworks/tree/85992f7f28b157eb04c3e0f2afb847d9fad24247). Index 02 consolidates the machining notes on 102 and the full-size outlines on 103 and 201. The three main LoRa plates have distinct USB-C cutouts. H runs from the lower tangent to the flat.
+The first seven sheets use [source revision 85992f7](https://github.com/tthhaaddddeeuuss/openworks/tree/85992f7f28b157eb04c3e0f2afb847d9fad24247). Index 02 consolidates the machining notes on 102 and the full-size outlines on 103 and 201. The three main LoRa plates have distinct USB-C cutouts. H runs from the lower tangent to the flat.
 
 | Drawing | Part and source | Interface to check |
 | --- | --- | --- |
@@ -21,6 +21,7 @@ The sheets use [source revision 85992f7](https://github.com/tthhaaddddeeuuss/ope
 | 111 | [N flange](../../variants/lora-top-n-flange/README.md) | Confirm flange pattern and nut clearance |
 | 112 | [Twin SMA](../../variants/lora-top-sma-flange/README.md) | Check plug passage through the Ø4.20 bores |
 | 113 | [Twin TNC](../../variants/lora-top-tnc-flange/README.md) | Fit study. Verify the assumed flange pitch and O-ring squeeze |
+| [114](../../assets/drawings/top-plates/OW-1455J-114.pdf) | [N and SMA flanges](../../variants/lora-top-n-sma-flange/README.md) · [source fe18695](https://github.com/tthhaaddddeeuuss/openworks/tree/fe1869521156a6c6477a3bb38366af819ff73d0d/variants/lora-top-n-sma-flange) | Check the front-mounted N jack’s Ø12.50 opening and the 22.00 spacings. The rotary is at X +4.50. |
 
 The [LoRa build guide](../../docs/builds/lora.md) describes the enclosure, switch and socket. For machining Rev D send the STEP and sheet 102 together. Prototype dimensions are nominal. The drawings do not establish physical fit, a seal rating or machining tolerances for the other plates.
 

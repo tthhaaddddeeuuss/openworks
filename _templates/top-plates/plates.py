@@ -43,6 +43,8 @@ class Plate:
     mounting: tuple
     checks: tuple
     detail: str
+    date: str = DATE
+    revision: str = MODEL_REV
 
     @property
     def code(self):
@@ -151,5 +153,17 @@ PLATES = [
            'M3 × 10 screws per jack from outside.'),
           ('Verify the assumed 12.70 square pitch and ring compression on real jacks before making the plate.',
            MARKS, 'Check all eight nuts against the screw channels. The model leaves only 0.47 at the closest point.'),
-          'Clearance study')
+          'Clearance study'),
+    Plate('114', 'LoRa  /  N + SMA flanges', 'FIT STUDY   /   PRINT', VARIANT.format('n-sma','N-PWR-SMA'),
+          (Station('100024200', -17.5, 12.5, square=18.25, bolt=2.9, note='N flange'),
+           Station('Grayhill 56SD', 4.5, 6.6, recess=(14.5,1), note='Power switch'),
+           Station('100024791', 26.5, 6.5, square=8.6, bolt=2.7, note='SMA flange')),
+          ('Two Telegärtner jacks on the LoRa top plate.', 'The rotary sits midway between the jacks,',
+           '4.50 right of the enclosure centre.'),
+          ('Fit both flanges from outside on M2.5 × 8', 'screws. Use flat-sided washers at the N jack.',
+           'Fit the SMA adapter with its short end out.'),
+          ('The N rear boss passes through Ø12.50. The N seal faces out. This custom opening differs from Z053.',
+           MARKS.replace('on R11.30','about switch on R11.30'),
+           'Set the N nut flats parallel to the long edges. Check the 0.375 gap at the wall and the knob travel.'),
+          'Printed top plate', date='2026-12-29', revision='fe18695')
 ]

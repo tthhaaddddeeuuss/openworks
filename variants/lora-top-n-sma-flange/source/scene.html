@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- LoRa variant, top plate with a Telegärtner N and SMA flanges: the 3D views. Serve the repository root
+     (python3 -m http.server 8771) and open /variants/lora-top-n-sma-flange/source/scene.html?view=out | in | parts.
+     render.cjs saves them to ../images. The antenna is left out. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Top end plate: N and SMA flanges</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;font:15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f}
+canvas{display:block;width:100%;height:100%}
+#ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.lb{position:absolute;width:262px;font-size:14px;line-height:1.3;box-sizing:border-box;padding:4px 8px;background:rgba(255,255,255,.94);border-radius:5px}
+.lb.L{text-align:right}
+.lb b{font-weight:600}
+.lb .n{display:inline-block;min-width:17px;height:17px;border-radius:9px;background:#ff7a1a;color:#fff;font-size:11.5px;font-weight:700;text-align:center;line-height:17px;margin-right:5px}
+#ttl{position:absolute;left:26px;top:18px;font-size:21px;font-weight:600}
+#sub{position:absolute;left:26px;top:48px;font-size:14px;color:#55535a;max-width:820px;background:rgba(255,255,255,.92);padding:2px 6px 4px 0;border-radius:4px;z-index:2}
+#ttl{background:rgba(255,255,255,.92);padding-right:6px;border-radius:4px;z-index:2}
+#ft{position:absolute;left:18px;bottom:10px;font-size:12px;color:#77757c;background:rgba(255,255,255,.92);padding:3px 8px;border-radius:4px}
+</style>
+<script type="importmap">{"imports":{"three":"../../../assets/mockups/lib/three-0.160.0/build/three.module.js","three/addons/":"../../../assets/mockups/lib/three-0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<svg id="ov"></svg>
+<div id="ttl"></div><div id="sub"></div>
+<div id="ft">Telegärtner STEP models and the main build’s switch and knob. Nominal fit in a Hammond 1455J1201BK. Trial print pending.</div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {fetchSTL,printMaterial,addLights,MATT} from '../../../assets/mockups/lib/stl.js';
+const q=new URLSearchParams(location.search),VIEW=q.get('view')||'out';
+const D=await (await fetch('../models/dims.json')).json();
+const {N,SW,SMA,T}=D;
+const cv=document.getElementById('cv'),W=innerWidth,H=innerHeight;
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(devicePixelRatio);renderer.setSize(W,H,false);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(22,W/H,1,3000);
+addLights(scene);
+const S=(c,o={})=>new THREE.MeshStandardMaterial({color:c,...MATT,...o});
+const M={plate:printMaterial(),box:S(0x26262a),bezel:S(0x121214),silver:S(0xd2d4d6,{metalness:.8,roughness:.28}),
+ gold:S(0xd8b860,{metalness:.6,roughness:.3}),steel:S(0xa4a9ae,{metalness:.8,roughness:.32}),screw:S(0x1c1c1f,{metalness:.55,roughness:.32}),
+ rubber:S(0x1a1a1c,{roughness:.9})};
+const grp=(...a)=>{const G=new THREE.Group();a.forEach(x=>G.add(x));return G};
+const mesh=(geo,mat)=>new THREE.Mesh(geo,mat);
+const names=['N','N_screws','N_nuts','N_washers','SMA','SMA_screws','SMA_nuts','corners'];
+const g={};(await Promise.all(names.map(n=>fetchSTL('../models/'+n+'.stl')))).forEach((x,i)=>g[names[i]]=x);
+const HM='../../../assets/mockups/models/';
+const [gExt,gBez,panel]=await Promise.all([fetchSTL(HM+'hammond1455J_extrusion_120mm.stl'),
+  fetchSTL(HM+'hammond1455J_bezel.stl'),fetchSTL('../files/hammond1455J_endplate_top_N-PWR-SMA.stl')]);
+const gl=new GLTFLoader(),glb=n=>gl.loadAsync(HM+n+'.glb').then(x=>x.scene);
+const [sw,knob]=await Promise.all(['grayhill_56SD','kilo_DDS50'].map(glb));
+
+// Front face at z = 0. Undo the STL's print orientation.
+const G={};
+G.box=grp(mesh(gExt,M.box),mesh(gBez,M.bezel));
+G.box.children[0].position.z=-60;G.box.position.z=-T-1.4;
+G.plate=mesh(panel.rotateX(Math.PI),M.plate);
+G.corners=mesh(g.corners,M.screw);
+knob.rotation.z=THREE.MathUtils.degToRad(108);
+G.panel=grp(sw,knob);G.panel.position.x=SW;
+// The STEP contains the raised annular seal in the same solid as the N body.
+const pos=g.N.getAttribute('position');
+for(let i=0;i<pos.count;i+=3){
+  let seal=true;
+  for(let j=i;j<i+3;j++){
+    const r=Math.hypot(pos.getX(j)-N,pos.getY(j));
+    if(r<8.999||r>11.001||pos.getZ(j)<1.999||pos.getZ(j)>2.501)seal=false;
+  }
+  const last=g.N.groups.at(-1),id=seal?1:0;
+  if(last&&last.materialIndex===id)last.count+=3;
+  else g.N.addGroup(i,3,id);
+}
+G.jacks=grp(mesh(g.N,[M.silver,M.rubber]),mesh(g.SMA,M.gold));
+G.screws=grp(mesh(g.N_screws,M.steel),mesh(g.SMA_screws,M.steel));
+G.washers=mesh(g.N_washers,M.silver);
+G.nuts=grp(mesh(g.N_nuts,M.steel),mesh(g.SMA_nuts,M.steel));
+for(const k of Object.values(G))scene.add(k);
+
+// The same three views as the LoRa N-flange study.
+const V={
+ out:{ttl:'Top end plate with N and SMA flange jacks',
+  sub:'Both jacks mount from outside. The rotary is 22 mm from each jack. The 3 mm plate keeps the Hammond bezel and the four corner screws.',
+  reg:[-39,39,-13.5,13.5,-6,20],dir:[.36,.34,.87],det:{c:[0,0],w:88,t:'The face, straight on'},
+  L:[['<b>Telegärtner 100024200</b><br>N jack on a 25.4 mm square flange',[N-7,1,13],'L'],
+     ['<b>Four M2.5 × 8 screws</b> with flat-sided washers to clear the seal',[N-9.125,9.125,5.3],'L'],
+     ['<b>Grayhill switch and Kilo knob</b>, 4.5 mm right of the plate centre',[SW+4,4,16],'R'],
+     ['<b>Telegärtner 100024791</b><br>SMA jack, short end out',[SMA,0,9.5],'R']]},
+ in:{ttl:'From inside',
+  sub:'The box and bezel are hidden. The N jack is on the right in this view. The nuts sit close to the extrusion, so their orientation matters.',
+  reg:[-39,39,-13.5,13.5,-15,0],dir:[-.30,.36,-.88],hideBox:true,
+  L:[['<b>SMA flange</b> on an 8.6 mm square. Turn one nut flat towards the barrel at each hole.',[SMA+4.3,4.3,-5],'L'],
+     ['<b>Ø6.5 mm opening</b> for the long SMA end',[SMA,0,-11.2],'L'],
+     ['<b>Rotary switch</b> seated in the 1 mm rear recess',[SW,0,-12],'L'],
+     ['<b>N flange</b> on an 18.25 mm square. Keep the nut flats parallel to the long edges.',[N-9.125,9.125,-5],'R'],
+     ['<b>Ø12.5 mm opening</b> for the rear shoulder of the N adapter',[N+5,1,-3.3],'R'],
+     ['<b>0.38 mm</b> between the N nuts and the inner wall of the box',[N-9.125,-11.625,-5],'R']]},
+ parts:{ttl:'What goes where',
+  sub:'Both flanges sit on the outer face. Only the N side takes the four washers. The rotary and case screws are left out.',
+  reg:[-39,39,-13.5,13.5,-42,78],dir:[-.33,.74,.58],explode:true,
+  L:[['<span class="n">1</span><b>N jack</b>, rear shoulder through the larger opening',[N-10,-9,21],'L'],
+     ['<span class="n">1</span><b>SMA jack</b>, long end through the smaller opening',[SMA+5,-4,20],'R'],
+     ['<span class="n">2</span><b>Four washers</b>, flats towards the N seal',[N-9.125,-9.125,43.8],'L'],
+     ['<span class="n">3</span><b>Eight M2.5 × 8 screws</b>, four through each flange',[SMA+4.3,4.3,74.1],'R'],
+     ['<b>Printed plate</b>, 3 mm thick',[-38.95,-5,-1.5],'L'],
+     ['<span class="n">4</span><b>Eight M2.5 nuts</b> inside',[SMA+4.3,4.3,-40],'R']]}}[VIEW];
+document.getElementById('ttl').textContent=V.ttl;document.getElementById('sub').textContent=V.sub;
+if(V.hideBox||V.explode){G.box.visible=false;G.corners.visible=false}
+if(V.explode){G.panel.visible=false;G.jacks.position.z=19;G.washers.position.z=41;G.screws.position.z=70;G.nuts.position.z=-35}
+scene.updateMatrixWorld(true);
+// ---------- frame the region between the label columns ----------
+const [x0,x1,y0,y1,z0,z1]=V.reg,dir=new THREE.Vector3(...V.dir).normalize();
+const pts=[];for(const x of[x0,x1])for(const y of[y0,y1])for(const z of[z0,z1])pts.push(new THREE.Vector3(x,y,z));
+const R={l:320,r:W-(V.det?350:320),t:110,b:H-50},tgt=new THREE.Vector3((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);let d=200;
+const put=()=>{cam.position.copy(dir).multiplyScalar(d).add(tgt);cam.lookAt(tgt);cam.updateMatrixWorld()};
+const ext=()=>{let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const p of pts){const s=p.clone().project(cam),x=(s.x+1)/2*W,y=(1-s.y)/2*H;a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);e=Math.max(e,y)}return{a,b,c,e}};
+const right=new THREE.Vector3(),up=new THREE.Vector3();
+for(let i=0;i<14;i++){put();const r=ext(),s=Math.max((r.b-r.a)/(R.r-R.l),(r.e-r.c)/(R.b-R.t));d*=s;put();const r2=ext();
+  const kk=2*d*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))/H;right.setFromMatrixColumn(cam.matrixWorld,0);up.setFromMatrixColumn(cam.matrixWorld,1);
+  tgt.addScaledVector(right,((r2.a+r2.b)/2-(R.l+R.r)/2)*kk).addScaledVector(up,-((r2.c+r2.e)/2-(R.t+R.b)/2)*kk)}
+put();renderer.render(scene,cam);
+const ov=document.getElementById('ov'),pr=p=>{const s=new THREE.Vector3(...p).project(cam);return[(s.x+1)/2*W,(1-s.y)/2*H]};
+// ---------- straight-on inset, lower right ----------
+if(V.det){const Dt=V.det,iw=290,ih=110,ix=W-iw-20,iy=H-ih-96,kz=iw/Dt.w,[cu,cv2]=Dt.c;
+  const oc=new THREE.OrthographicCamera(-iw/2/kz,iw/2/kz,ih/2/kz,-ih/2/kz,-500,500);oc.position.set(cu,cv2,100);oc.lookAt(cu,cv2,0);
+  renderer.autoClear=false;
+  renderer.setScissorTest(true);renderer.setScissor(ix,H-iy-ih,iw,ih);renderer.setViewport(ix,H-iy-ih,iw,ih);renderer.clear();renderer.render(scene,oc);renderer.setScissorTest(false);
+  ov.insertAdjacentHTML('beforeend',`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="none" stroke="#ff7a1a" stroke-width="1.6"/>`);
+  const t=document.createElement('div');t.className='lb';t.style.cssText=`left:${ix-8}px;top:${iy+ih+6}px;width:${iw+16}px;font-size:13px;color:#3a383f`;t.textContent=Dt.t;document.body.appendChild(t)}
+// ---------- labels in two columns, each beside its anchor's height, pushed apart where they would overlap ----------
+for(const side of['L','R']){
+  const items=V.L.filter(l=>l[2]===side).map(([html,p])=>{const [x,y]=pr(p);const el=document.createElement('div');el.className='lb '+side;el.innerHTML=html;document.body.appendChild(el);
+    return{el,x,y,h:el.offsetHeight,cy:y}}).sort((a,b)=>a.y-b.y);
+  const lo=118,hi=H-48;
+  for(let it=0;it<60;it++){for(let i=1;i<items.length;i++){const a=items[i-1],b=items[i],need=(a.h+b.h)/2+12,gap=b.cy-a.cy;if(gap<need){const m=(need-gap)/2;a.cy-=m;b.cy+=m}}
+    for(const t of items)t.cy=Math.min(hi-t.h/2,Math.max(lo+t.h/2,t.cy))}
+  for(const t of items){const lx=side==='L'?36:W-300,ly=t.cy;t.el.style.left=lx+'px';t.el.style.top=(ly-t.h/2)+'px';
+    const ex=side==='L'?lx+270:lx-8,ex2=side==='L'?ex+14:ex-14;
+    ov.insertAdjacentHTML('beforeend',`<polyline points="${ex},${ly} ${ex2},${ly} ${t.x},${t.y}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><polyline points="${ex},${ly} ${ex2},${ly} ${t.x},${t.y}" fill="none" stroke="#1d1d1f" stroke-width="1.1" stroke-linejoin="round"/><circle cx="${t.x}" cy="${t.y}" r="3" fill="#ff7a1a" stroke="#fff" stroke-width="1.2"/>`)}}
+window.READY=true;
+</script>
+</body>
+</html>

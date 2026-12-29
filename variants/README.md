@@ -9,6 +9,7 @@ Jekyll leaves this folder out (see `exclude` in `_config.yml`), so nothing here 
 | [lora-bottom-usbc](lora-bottom-usbc/) | [LoRa](../docs/builds/lora.md) | A rugged Amphenol USB-C (MUSBR-M5C1) in the middle of the bottom plate, in place of the top-plate USB-C |
 | [lora-bottom-cazn-hex](lora-bottom-cazn-hex/) | [LoRa](../docs/builds/lora.md) | The main build's CAZN USB-C sunk in a hex well in the bottom plate, under a slotted cap that ends 0.5 mm below the face |
 | [lora-top-n-flange](lora-top-n-flange/) | [LoRa](../docs/builds/lora.md) | An IMS N jack on a 17.5 mm 4-hole flange (198.62.2218.095) in place of the single-nut N bulkhead, held by four M3 bolts |
+| [lora-top-n-sma-flange](lora-top-n-sma-flange/) | [LoRa](../docs/builds/lora.md) | Telegärtner 100024200 N and 100024791 SMA flanges with the rotary 22 mm from each jack · Hammond 1455J fit study |
 | [lora-top-tnc-flange](lora-top-tnc-flange/) | [LoRa](../docs/builds/lora.md) | A fit study: two IMS TNC flange cable jacks (K-2601) either side of the switch and knob, in place of the N and the USB-C |
 | [lora-top-sma-flange](lora-top-sma-flange/) | [LoRa](../docs/builds/lora.md) | Two IMS SMA flange cable jacks (K-2145) either side of the switch and knob, in place of the N and the USB-C, on a gasket with four M2.5 bolts each |
 | [halow-vertical](halow-vertical/) | [HaLow](../docs/builds/halow.md) | One flat sled in a stock Hammond 1455N2201BK, with the Pi 4 and its radio above the Waveshare UPS HAT (D) |

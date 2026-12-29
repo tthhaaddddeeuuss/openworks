@@ -1,6 +1,7 @@
 """Read back the plotted views and compare key features with the 1455J sources.
 This checks this family of files only. It is not a general STEP parser.
 """
+from dataclasses import replace
 import math
 import re
 import struct
@@ -49,7 +50,7 @@ def mesh(d, source):
         if abs(x)>34:
             ring(x,y,3,0)
             ring(x,y,b/2,3)
-            ring(x,y,b/2,1.323 if d.tracker else 1.32)
+            ring(x,y,b/2,1.323 if d.tracker or d.number=='114' else 1.32)
         else:
             ring(x,y,b/2,0,h-b/2 if h else 0)
     for f in d.stations:
@@ -59,7 +60,7 @@ def mesh(d, source):
             ring(f.x,0,r/2,3)
     if d.marked:
         for r in (.6,1.2):
-            ring(-3.49189,10.74694,r,.6)
+            ring(d.stations[1].x-3.49189,10.74694,r,.6)
 
 
 def step(d):
@@ -169,6 +170,10 @@ if __name__=='__main__':
                     mesh(d,TRACKER+'.stl')
             else:
                 mesh(d,d.model)
+                if d.number=='114':
+                    step(replace(d,model=d.model.replace('.stl','.step')))
+                    a,b,c=d.stations
+                    require(close((b.x-a.x,c.x-b.x),(22,22)), 'Rotary spacing')
             with pdfplumber.open(d.path) as pdf:
                 require(len(pdf.pages)==1,'Single sheet')
                 printed_view(d,pdf.pages[0])

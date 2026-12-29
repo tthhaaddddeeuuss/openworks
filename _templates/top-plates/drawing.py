@@ -175,7 +175,8 @@ def header(d):
         label(404,16,'ISOMETRIE   /   1:1','right')
         full_size(d)
     else:
-        label(395,64,'ISOMETRIE   /   1:1','right')
+        x,y=(402,43) if d.number=='114' else (395,64)
+        label(x,y,'ISOMETRIE   /   1:1','right')
 
 
 def arc(x,y,r,a,b,n=48):
@@ -241,11 +242,11 @@ def face(d,inside):
             axis(p-f.bolt-1.6,q,p+f.bolt+1.6,q)
             axis(p,q-f.bolt-1.6,p,q+f.bolt+1.6)
     if d.marked:
-        u,v=uv(-3.49189,10.74694)
+        u,v=uv(d.stations[1].x-3.49189,10.74694)
         pen,dash=(.16,(1,.6)) if inside else (.30,())
         for r in (1.2,2.4):
             circle(u,v,r,pen,dash)
-        line([uv(x,y) for x,y in stroke()],pen,dash,True)
+        line([uv(d.stations[1].x+x,y) for x,y in stroke()],pen,dash,True)
 
 
 def edge_views(d):
@@ -287,6 +288,9 @@ def edge_views(d):
         if d.marked:
             for low,high in ([(9.547,11.947),(10.147,11.347),(9.498,11.996)] if side
                              else [(-4.692,-2.292),(-4.092,-2.892),(2.788,4.196)]):
+                if not side:
+                    low+=d.stations[1].x
+                    high+=d.stations[1].x
                 hidden((low,0),(low,.6))
                 hidden((low,.6),(high,.6))
                 hidden((high,0),(high,.6))
@@ -357,8 +361,8 @@ def iso(d, extra=None):
             cut(x,y,f.bolt/2)
     if d.marked:
         for r in (.6,1.2):
-            line(proj(bore(-3.49189,10.74694,r)),.18,close=True)
-        line(proj(stroke()),.18,close=True)
+            line(proj(bore(d.stations[1].x-3.49189,10.74694,r)),.18,close=True)
+        line(proj([(d.stations[1].x+x,y) for x,y in stroke()]),.18,close=True)
 
 
 def dimensions(d):
@@ -366,9 +370,10 @@ def dimensions(d):
     w,h,t=d.size
     dim(X-w,X+w,64,92.9,92.9,f'{w:.2f}')
     dim(X-70.02,X+70.02,72,93,93,'70.02')
+    mid=X+2*d.stations[1].x
     for f in (d.stations[0],d.stations[-1]):
         x=X+2*f.x
-        dim(min(X,x),max(X,x),80,96,96,f'{abs(f.x):.2f}')
+        dim(min(mid,x),max(mid,x),80,96,96,f'{abs(x-mid)/2:.2f}')
     dim(Y-h,Y+h,30,X-70,X-70,f'{h:.2f}',True)
     dim(Y-19.02,Y+19.02,38,X-70.02,X-70.02,'19.02',True)
 
@@ -395,6 +400,8 @@ def dimensions(d):
             bore_note+=' × %.2f DP'%f.recess[1]
         a=(.72 if i!=2 else -.72) if f.height else (.3 if f.square else .62)
         u=x+(6 if f.square else (13.5 if a>0 else -13.5))
+        if d.number=='114':
+            a,u=.24,x+9
         lead((x+r*a,Y-r*sqrt(1-a*a)),(u,81.3),u-3 if a>0 else u+3,
              bore_note,'right' if a>0 else 'left',3.35)
         if f.height:
@@ -405,6 +412,10 @@ def dimensions(d):
             dim(Y-2*f.flat,Y+f.bore,base,x+side*offset,x,s,True,clear=True)
         elif f.square:
             dx=f.square
+            if d.number=='114':
+                # Leave the space next to the case screw seats clear.
+                dim(x-dx,x+dx,147.2,Y+dx,Y+dx,f'{f.square:.2f} SQ')
+                continue
             dim(x-dx,x+dx,147.2,Y+dx,Y+dx,f'{f.square:.2f}')
             dim(Y-dx,Y+dx,x+(-1 if i==2 else 1)*(dx+7),x+(-1 if i==2 else 1)*dx,
                 x+(-1 if i==2 else 1)*dx,f'{f.square:.2f}',True,clear=True)
@@ -574,7 +585,7 @@ def identity(d, *, enclosure='HAMMOND  1455J1201BK', scale='2:1', material=None,
     cell(297,234,46,'OBERFLÄCHE   /   FINISH',finish)
     cell(343,234,22,'QTY','1')
     txt(367.5,236.7,'PROJECTION',2.38)
-    txt(367.5,242.6,'3RD ANGLE',3.1,'DIN')
+    txt(367.5,242.6,'3RD ANGLE',3.1,'DIN',maxw=15.8 if d.code=='OW-1455J-114' else None)
     circle(388.5,241,3.65,.28)
     circle(388.5,241,1.95,.28)
     line([(395,239),(404,237.35),(404,244.65),(395,243)],.28,close=True)
@@ -621,7 +632,7 @@ def draw(d,canvas_):
         countersink()
         feature(d)
     schedule(d)
-    identity(d)
+    identity(d,date=d.date,revision=d.revision)
     c.restoreState()
     c.showPage()
 
