@@ -27,7 +27,7 @@ Match the male plug on your [antenna]({% link docs/hardware/antennas.md %}) to t
 
 **Main builds** are in bold. Variant links open the build notes on GitHub. Left and right are as seen from outside. Tracker has one N jack and one SMA jack on the same plate.
 
-See **Specs** for the top plate drawings (PDF) and **Files** for the matching STL and STEP models.
+See **Specs** for drawings and **Files** for STL and STEP models. Links marked **Adapter** cover the connector itself.
 
 [tracker-pdf]: {% link assets/drawings/top-plates/OW-1455J-201.pdf %}
 [tracker-stl]: {% link assets/files/tracker/hammond1455J_tracker_top.stl %}
@@ -44,6 +44,10 @@ The jack models below are fit references. Print only the plates and gaskets.
 | **Main · [LoRa]({% link docs/builds/lora.md %})** | Rev D · [Bulkhead]({% link docs/builds/lora.md %}#assembly) for the 868 MHz blade | [Unspecified]({% link docs/builds/lora.md %}#bill-of-materials)<br>100–150 mm lead | [Print]({% link assets/drawings/top-plates/OW-1455J-101.pdf %}) · [CNC]({% link assets/drawings/top-plates/OW-1455J-102.pdf %}) · [Stock]({% link assets/drawings/top-plates/OW-1455J-103.pdf %}) | [STL]({% link assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB.stl %}) · [STEP]({% link assets/files/lora/hammond1455J_endplate_D_top_LORA-PWR-USB_CNC.step %}) |
 | **Main · [Tracker]({% link docs/builds/tracker.md %})** | Rev C · [Left bulkhead]({% link docs/builds/tracker.md %}#top-plate) for LoRa | [Unspecified]({% link docs/builds/tracker.md %}#bill-of-materials)<br>100 mm lead | [PDF][tracker-pdf] | [STL][tracker-stl] · [STEP][tracker-step] |
 | Variant · [LoRa N flange]({{ n }}/README.md) | Four-bolt flange to stop the jack turning · concept | [IMS 198.62.2218.095](https://www.imscs.com/en/eCatalog/product/198-62-2218-095) jack | [PDF]({% link assets/drawings/top-plates/OW-1455J-111.pdf %}) | [STL]({{ n }}/files/hammond1455J_endplate_top_LORA-PWR-USB_N-flange.stl) |
+| Variant · [LoRa N flange]({{ n }}/README.md) | N to SMA option · requires a new plate | [Amphenol RF 242163](https://www.amphenolrf.com/part/242163) | [Adapter drawing](https://www.amphenolrf.com/assets/file/4065787427) | [Adapter STEP](https://www.amphenolrf.com/assets/file/4067546371?returnUrl=%2Fpart%2F242163) (sign-in) |
+| Variant · [LoRa N flange]({{ n }}/README.md) | N to SMA option · requires a new plate | [Telegärtner 100024200](https://www.telegaertner.com/en/product/online-catalogue-coax/inter-series-adaptors/n-to-sma/n-to-sma-f-f-panel-100024200) | [Adapter drawing](https://www.telegaertner.com/fileadmin/pdms_files/J01027b0008kp.pdf) · [Cutout](https://www.telegaertner.com/fileadmin/pdms_files/Z0053RP.pdf) | [Adapter STEP](https://www.telegaertner.com/fileadmin/pdms_files/J01027B0008.STEP) |
+
+**N to SMA options.** Both adapters take the N male antenna outside and an SMA male to U.FL pigtail inside. The IMS plate (111) has a 4.3 mm centre hole and a 12.7 mm square bolt pattern. Amphenol specifies a 16.1 mm hole on an 18.24 mm pattern, and Telegärtner specifies an 18 mm hole on an 18.2 mm pattern. Check clearance for the 25.4 mm square flanges and the case screws before making a revised plate.
 
 For machining, send the Rev D STEP with the **CNC** drawing (102). The USB-C cutout differs on all three LoRa bulkhead plates. For the stock panel, print the **Stock** drawing (103) at 100%, check the 100 mm bar and use the 1:1 outline.
 
