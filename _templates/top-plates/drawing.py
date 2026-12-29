@@ -625,7 +625,8 @@ def identity(d, *, enclosure='HAMMOND  1455J1201BK', scale='2:1', material=None,
     cell(264,272,33,'SOURCE   /   GIT',revision,3.45)
     txt(300,274.8,'ZEICHNUNGSNUMMER   /   DRAWING NO.',2.6)
     txt(300,282.7,d.code,6.1,'DIN',spacing=.21)
-    cell(366,272,19,'INDEX','02' if d.cnc or d.code in ('OW-1455J-103','OW-1455J-201','OW-1455J-114') else '01',4)
+    cell(366,272,19,'INDEX','03' if d.code=='OW-1455J-114' else
+         '02' if d.cnc or d.code in ('OW-1455J-103','OW-1455J-201') else '01',4)
     txt(387,275,'STATUS',2.42)
     for i,s in enumerate(d.issue.split('   /   ')):
         txt(387,279.9+i*4.6,s,3.0,'DIN',maxw=22)
