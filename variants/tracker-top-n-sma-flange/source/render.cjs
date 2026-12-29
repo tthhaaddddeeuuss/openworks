@@ -1,10 +1,10 @@
 // Re-render the variant's pictures into ../images (or OUT=dir).
 // From the repository root:  python3 -m http.server 8771   then, in another shell:
-//   node variants/lora-top-n-sma-flange/source/render.cjs               all three pictures, at 2x
-//   ONLY=out DSF=1 node variants/lora-top-n-sma-flange/source/render.cjs
+//   node variants/tracker-top-n-sma-flange/source/render.cjs               all three pictures, at 2x
+//   ONLY=out DSF=1 node variants/tracker-top-n-sma-flange/source/render.cjs
 // Needs Playwright with Chromium (npm i playwright && npx playwright install chromium), or CHROME=/path/to/chrome.
 const {chromium}=require('playwright'),path=require('path');
-const BASE='http://localhost:8771/variants/lora-top-n-sma-flange/source/scene.html?view=';
+const BASE='http://localhost:8771/variants/tracker-top-n-sma-flange/source/scene.html?view=';
 const OUT=process.env.OUT||path.join(__dirname,'..','images'),DSF=+(process.env.DSF||2);
 const PAGES=[['out','01-outside'],['in','02-inside'],['parts','03-parts']];
 const only=(process.env.ONLY||'').split(',').filter(Boolean);

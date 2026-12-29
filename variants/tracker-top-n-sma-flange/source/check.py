@@ -1,11 +1,10 @@
-"""Check the exports against the two original STEP files and existing case models.
+"""Check the exports against the QAXIAL envelope, Telegärtner STEP and existing case models.
 Save tessellated reference parts in front-face coordinates for the three views.
 """
 import argparse
 import hashlib
 import json
 from pathlib import Path
-from math import atan2, degrees
 import cadquery as cq
 import numpy as np
 import trimesh as tm
@@ -13,7 +12,7 @@ from manifold3d import Manifold, Mesh
 from plate import HERE, STEM, T, N, SW, SMA, CORNERS, MOUNTS, CSK, bolts, cylinder
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('folder', type=Path, help='Directory with both original Telegärtner STEP files')
+parser.add_argument('folder', type=Path, help='Directory with the original Telegärtner J01154A0011.STEP')
 folder = parser.parse_args().folder
 out = HERE.parent / 'models'
 out.mkdir(exist_ok=True)
@@ -29,7 +28,7 @@ def step(src, digest=None):
 
 
 def save(name, solid):
-    # Display meshes only. Intersections with RF adapters use exact solids.
+    # Display meshes only. Intersections use solids.
     path = out / (name+'.stl')
     solid.exportStl(str(path), tolerance=.025, angularTolerance=.30, relative=False)
     return tm.load(path)
@@ -42,7 +41,8 @@ def manifold(t):
 
 
 def clear(a, b, label):
-    vol = a.intersect(b).Volume()
+    # Coincident bearing faces may produce a shell. Only solids have overlap volume.
+    vol = sum(piece.Volume() for piece in a.intersect(b).Solids())
     assert abs(vol) < 1e-5, (label, vol)
 
 
@@ -57,11 +57,32 @@ print('Volume STEP / STL (mm³)', round(panel.Volume(),3), round(stl.volume,3))
 vertices, facets = panel.tessellate(.008,.14)
 reference = manifold(tm.Trimesh([v.toTuple() for v in vertices], facets))
 assert (plate ^ reference).volume() > .999*panel.Volume()
-assert SW-N == SMA-SW == 22.0
+assert np.allclose([SW-N,SMA-SW],[22.5,22.5])
 
-# Both flanges bear directly on the outer face. The N-side seal faces out.
-n = step(folder/'J01027B0008.STEP', '217993e44519abc3ed545539ef1104a236236fa3adfe23e14d8258e0819dde72')
-n = n.translate((N,0,18.7))
+# QAXIAL N-SMA46-01, from the dimensioned drawing linked in the README.
+# 31 overall, 15.5 ahead of a 3.6 flange. The mounting face is Z=0.
+# The seal sits in the SMA-side face. Model the seated limit only. No
+# assumption about groove dimensions, seal squeeze or waterproofing.
+def n_adapter():
+    flange = (cq.Workplane('XY', origin=(N,0,0)).rect(25,25).extrude(3.6)
+              .edges('|Z').chamfer(2.6).val())
+    flange = flange.cut(*(cylinder(u,v,3.5,-1,5) for u,v in bolts(N,18.2)))
+    # Drawn profiles for the interfaces. Unspecified details are approximate.
+    # Assume a Ø12.4 to Ø8 taper over 5 mm. Only the panel bore is specified.
+    rear = cq.Solid.makeCone(4,6.2,5,(N,0,-5))
+    rear = rear.fuse(cylinder(N,0,6.35,-11.9,-4.5)).cut(cylinder(N,0,4.2,-12,-9.9))
+    stem = cylinder(N,0,16,3.6,9.5).fuse(cylinder(N,0,13.7,9,10.9),
+            cylinder(N,0,15.875,10.9,17.4),cylinder(N,0,13.9,17,19.1))
+    bore = cylinder(N,0,11,7,20)
+    socket = cylinder(N,0,3.2,7,15.8).cut(cylinder(N,0,1.8,9,16))
+    return flange.fuse(rear,stem.cut(bore),socket).clean()
+
+
+n = n_adapter()
+assert n.isValid() and len(n.Solids())==1
+assert np.allclose([n.BoundingBox().xlen,n.BoundingBox().ylen,n.BoundingBox().zlen],[25,25,31])
+# The N flange projects towards the knob. Use its full 25 mm width for fit.
+assert SW-N-12.5-9.43 > .5
 sma = step(folder/'J01154A0011.STEP', '8a1746ce8477113118ef142b8c5936b6218db057a3b05365d076a8b67fba138a')
 sma = sma.translate((SMA,0,9.5))  # short end out
 for name, part in [('N',n),('SMA',sma)]:
@@ -71,17 +92,15 @@ for name, part in [('N',n),('SMA',sma)]:
 
 
 def washer(x,y):
-    # Ø6 x 0.8, Ø2.7 bore. File the inner edge to a flat 1.7 from the axis.
-    blank = cylinder(x,y,6,2,2.8).cut(cylinder(x,y,2.7,1,3))
-    trim = cq.Solid.makeBox(4,8,2,(x-5.7,y-4,1.5))
-    return blank.cut(trim).rotate((x,y,0),(x,y,1),degrees(atan2(y,x-N)))
+    # Standard round Ø6 x 0.5 washer over each N flange hole.
+    return cylinder(x,y,6,3.6,4.1).cut(cylinder(x,y,2.7,3,5))
 
 
-def screw(x,y,z):
-    # M2.5 x 8 socket head, Ø4.5 x 2.5. No thread detail.
+def screw(x,y,z,length):
+    # M2.5 socket head, Ø4.5 x 2.5. No thread detail.
     cap = cylinder(x,y,4.5,z,z+2.5)
     socket = cq.Workplane('XY',origin=(x,y,z+1.2)).polygon(6,4/np.sqrt(3)).extrude(2).val()
-    return cylinder(x,y,2.5,z-8,z).fuse(cap.cut(socket))
+    return cylinder(x,y,2.5,z-length,z).fuse(cap.cut(socket))
 
 
 def nut(x,y,angle):
@@ -93,15 +112,15 @@ def nut(x,y,angle):
 mounts = {}
 for x, _, pitch, _ in MOUNTS:
     big = x == N
-    face = 2.8 if big else 1.6
+    face, length = (4.1,10) if big else (1.6,8)
     screws, nuts, washers = [], [], []
     for u,v in bolts(x,pitch):
-        screws.append(screw(u,v,face))
+        screws.append(screw(u,v,face,length))
         # Flats parallel to case at N, toward the threaded barrel at SMA.
         nuts.append(nut(u,v,0 if big else 15 if (u-x)*v>0 else 45))
         if big:
             washers.append(washer(u,v))
-    assert face-8 <= -T-2
+    assert face-length <= -T-2
     for kind, group in [('screws',screws),('nuts',nuts),('washers',washers)]:
         if not group:
             continue
