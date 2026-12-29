@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Tracker variant, top plate with a QAXIAL N and Telegärtner SMA flanges: the 3D views. Serve the repository root
+<!-- Tracker variant, top plate with IMS N and Amphenol SMA flanges: the 3D views. Serve the repository root
      (python3 -m http.server 8771) and open /variants/tracker-top-n-sma-flange/source/scene.html?view=out | in | parts.
      render.cjs saves them to ../images. The antenna is left out. -->
 <html lang="en">
@@ -25,7 +25,7 @@ canvas{display:block;width:100%;height:100%}
 <canvas id="cv"></canvas>
 <svg id="ov"></svg>
 <div id="ttl"></div><div id="sub"></div>
-<div id="ft">QAXIAL N envelope from the drawing, Telegärtner SMA from STEP. Hammond 1455J1201BK fit study. Trial print pending.</div>
+<div id="ft">IMS N jack from the LoRa flange model. Amphenol SMA from STEP. Hammond 1455J1201BK fit study. Trial print pending.</div>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -41,11 +41,17 @@ addLights(scene);
 const S=(c,o={})=>new THREE.MeshStandardMaterial({color:c,...MATT,...o});
 const M={plate:printMaterial(),box:S(0x26262a),bezel:S(0x121214),silver:S(0xd2d4d6,{metalness:.8,roughness:.28}),
  gold:S(0xd8b860,{metalness:.6,roughness:.3}),steel:S(0xa4a9ae,{metalness:.8,roughness:.32}),screw:S(0x1c1c1f,{metalness:.55,roughness:.32}),
- seal:S(0xc35b3a,{roughness:.84})};
+ ptfe:S(0xfaf6ee),rubber:S(0x323336,{roughness:.87})};
 const grp=(...a)=>{const G=new THREE.Group();a.forEach(x=>G.add(x));return G};
 const mesh=(geo,mat)=>new THREE.Mesh(geo,mat);
-const names=['N','N_screws','N_nuts','N_washers','SMA','SMA_screws','SMA_nuts','corners'];
+const names=['SMA','SMA_screws','SMA_nuts','corners'];
 const g={};(await Promise.all(names.map(n=>fetchSTL('../models/'+n+'.stl')))).forEach((x,i)=>g[names[i]]=x);
+const ims='../../lora-top-n-flange/models/';
+const ref=await (await fetch(ims+'dims.json')).json();
+const parts=['jack','ptfe','pin','screws','nuts','gasket','tag'];
+await Promise.all(parts.map(async key=>{
+  g['N_'+key]=(await fetchSTL(ims+'n_'+key+'.stl')).translate(N-ref.NX,0,-ref.OUTER);
+}));
 const HM='../../../assets/mockups/models/';
 const [gExt,gBez,panel]=await Promise.all([fetchSTL(HM+'hammond1455J_extrusion_120mm.stl'),
   fetchSTL(HM+'hammond1455J_bezel.stl'),fetchSTL('../files/hammond1455J_endplate_top_N-PWR-SMA.stl')]);
@@ -60,46 +66,43 @@ G.plate=mesh(panel.rotateX(Math.PI),M.plate);
 G.corners=mesh(g.corners,M.screw);
 knob.rotation.z=THREE.MathUtils.degToRad(108);
 G.panel=grp(sw,knob);G.panel.position.x=SW;
-// Show the SMA-side seal on the back of the N flange in the parts view.
-// Its section and groove are schematic. The fitted view uses the seated limit.
-G.jacks=grp(mesh(g.N,M.silver),mesh(g.SMA,M.gold));
-const seal=mesh(new THREE.TorusGeometry(8.7,.7,16,96),M.seal);
-seal.position.set(N,0,0);seal.visible=VIEW==='parts';G.jacks.add(seal);
+G.jacks=grp(mesh(g.N_jack,M.silver),mesh(g.N_ptfe,M.ptfe),mesh(g.N_pin,M.gold),mesh(g.SMA,M.silver));
 G.screws=grp(mesh(g.N_screws,M.steel),mesh(g.SMA_screws,M.steel));
-G.washers=mesh(g.N_washers,M.silver);
+G.gasket=mesh(g.N_gasket,M.rubber);
+G.tag=mesh(g.N_tag,M.silver);
 G.nuts=grp(mesh(g.N_nuts,M.steel),mesh(g.SMA_nuts,M.steel));
 for(const k of Object.values(G))scene.add(k);
 
-// The same three views as the LoRa N-flange study.
 const V={
  out:{ttl:'Tracker top plate with N and SMA flange jacks',
-  sub:'The N adapter carries LoRa and the SMA adapter carries GNSS. The rotary is 22.5 mm from each jack. Both flanges sit on the outside of the 3 mm plate.',
+  sub:'Both jacks mount from outside. The Grayhill rotary sits 23.75 mm from each antenna centre. The antennas are left out.',
   reg:[-39,39,-13.5,13.5,-6,20],dir:[.36,.34,.87],det:{c:[0,0],w:88,t:'The face, straight on'},
-  L:[['<b>QAXIAL N-SMA46-01</b><br>LoRa N jack on a 25 mm flange',[N-7,1,13],'L'],
-     ['<b>Four M2.5 × 10 screws</b> with round washers',[N-9.1,9.1,6.6],'L'],
-     ['<b>Grayhill switch and Kilo knob</b>, 4.85 mm right of centre',[SW+4,4,16],'R'],
-     ['<b>Telegärtner 100024791</b><br>GNSS SMA jack, short end out',[SMA,0,9.5],'R']]},
+  L:[['<b>IMS 198.62.2218.095</b><br>LoRa N jack on a 1 mm TPU gasket',[N-7,1,13],'L'],
+     ['<b>Four M3 × 10 screws</b> hold the 17.5 mm square flange',[N-6.35,6.35,4.65],'L'],
+     ['<b>Grayhill switch and Kilo knob</b>, 2.75 mm right of centre',[SW+4,4,16],'R'],
+     ['<b>Amphenol M55339/28-30002</b><br>GNSS SMA jack, short end out',[SMA,0,9.525],'R']]},
  in:{ttl:'From inside',
-  sub:'The bezel and box are hidden. The N adapter is on the right in this view. Both adapters have an SMA female connection inside.',
-  reg:[-39,39,-13.5,13.5,-15,0],dir:[-.30,.36,-.88],hideBox:true,
-  L:[['<b>SMA flange</b> on an 8.6 mm square. Turn a flat of each nut towards the barrel.',[SMA+4.3,4.3,-5],'L'],
-     ['<b>Ø6.5 mm opening</b> for the long SMA end',[SMA,0,-11.2],'L'],
+  sub:'The LoRa lead solders to the N jack. The GNSS lead screws onto the SMA adapter. The box and bezel are hidden.',
+  reg:[-39,39,-13.5,13.5,-15,0],dir:[-.21,.27,-.92],hideBox:true,
+  L:[['<b>M2.5 nuts</b> on an 8.64 mm square. Turn a flat towards the barrel.',[SMA+4.32,4.32,-5],'L'],
+     ['<b>SMA female</b> through a 6.6 mm hole for the GNSS lead to J8',[SMA,0,-8],'L'],
      ['<b>Rotary switch</b> seated in the 1 mm rear recess',[SW,0,-12],'L'],
-     ['<b>N flange</b> on an 18.2 mm square. Keep the nut flats parallel to the long edges.',[N-9.1,9.1,-5],'R'],
-     ['<b>Ø12.5 mm opening</b> for the rear shoulder of the N adapter',[N+4,1,-3.3],'R'],
-     ['<b>0.40 mm</b> between the N nuts and the inner wall of the box',[N-9.1,-11.6,-5],'R']]},
+     ['<b>M3 nuts</b> on a 12.7 mm square',[N-6.35,6.35,-5.4],'R'],
+     ['<b>Centre conductor</b> to the IMS solder pin',[N,0,-6.3],'R'],
+     ['<b>Braid</b> to the tag under the lower inner nut',[N+3.27,-3.27,-6.8],'R']]},
  parts:{ttl:'What goes where',
-  sub:'The QAXIAL O-ring faces the plate. The four washers go under the N screw heads. The rotary and case screws are left out.',
-  reg:[-39,39,-13.5,13.5,-42,78],dir:[-.33,.74,.58],explode:true,
-  L:[['<span class="n">1</span><b>N jack</b>, SMA end through the larger opening',[N-10,-9,22.6],'L'],
-     ['<span class="n">1</span><b>SMA jack</b>, long end through the smaller opening',[SMA+5,-4,20],'R'],
-     ['<span class="n">2</span><b>Four round washers</b> on the N side',[N-9.1,-9.1,45.1],'L'],
-     ['<span class="n">3</span><b>M2.5 screws</b>, 10 mm for N and 8 mm for SMA',[SMA+4.3,4.3,74.1],'R'],
+  sub:'The N jack takes a gasket and a solder tag. The SMA flange sits directly on the plate. The rotary and case screws are left out.',
+  reg:[-39,39,-13.5,13.5,-43,73],dir:[-.33,.74,.58],explode:true,
+  L:[['<span class="n">1</span><b>1 mm gasket</b> under the N flange',[N-8,0,16.5],'L'],
+     ['<span class="n">2</span><b>IMS N jack</b>, pin through the smaller opening',[N-7,-7,37],'L'],
+     ['<span class="n">2</span><b>Amphenol SMA jack</b>, long end through the larger opening',[SMA+5,-4,36.65],'R'],
+     ['<span class="n">3</span><b>M3 × 10</b> at N and <b>M2.5 × 8</b> at SMA',[SMA+4.32,4.32,70.15],'R'],
      ['<b>Printed plate</b>, 3 mm thick',[-38.95,-5,-1.5],'L'],
-     ['<span class="n">4</span><b>Eight M2.5 nuts</b> inside',[SMA+4.3,4.3,-40],'R']]}}[VIEW];
+     ['<span class="n">4</span><b>M3 solder tag</b> on the N side',[N+6.35,-6.35,-20],'L'],
+     ['<span class="n">5</span><b>Four nuts</b> per jack, inside',[SMA+4.32,4.32,-40],'R']]}}[VIEW];
 document.getElementById('ttl').textContent=V.ttl;document.getElementById('sub').textContent=V.sub;
 if(V.hideBox||V.explode){G.box.visible=false;G.corners.visible=false}
-if(V.explode){G.panel.visible=false;G.jacks.position.z=19;G.washers.position.z=41;G.screws.position.z=70;G.nuts.position.z=-35}
+if(V.explode){G.panel.visible=false;G.jacks.position.z=35;G.gasket.position.z=16;G.tag.position.z=-17;G.screws.position.z=66;G.nuts.position.z=-35}
 scene.updateMatrixWorld(true);
 // ---------- frame the region between the label columns ----------
 const [x0,x1,y0,y1,z0,z1]=V.reg,dir=new THREE.Vector3(...V.dir).normalize();

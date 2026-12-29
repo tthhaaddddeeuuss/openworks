@@ -14,6 +14,7 @@ The mating interface inside the front is approximate (IEC 169-15).
 Box coordinates: x across (seen from outside), y up, z out; plate inner face z 1.4, outer face 4.4.
 Writes, from this folder:
   ../files/hammond1455J_endplate_top_SMA-PWR-SMA.stl   the plate, outside face down, y mirrored like the other plates
+  ../files/hammond1455J_endplate_top_SMA-PWR-SMA_Amphenol.stl   for two front-mounted M55339/28-30002 adapters
   ../files/SMA-flange_gasket_TPU_1mm.stl               a 1 mm gasket for under each flange (print two)
   ../models/                                         the plate and the parts, for scene.html: the jack's parts in the jack's
                                                      own x, y (axis at 0, 0) and the box's z, placed at x +-22.8 by the scene;
@@ -73,10 +74,20 @@ assert orig.status().name == 'NoError', orig.status()
 p = orig
 for s in SIDES: p = p + cyl(8.6, 0, T, s * OLD_X, 0)                # fill the two D-holes
 p = p ^ rrect(77.9, 26.9, 4.0, -1, T + 1)                          # trim the fill to the plate outline
+# Alternative front mount, long SMA barrel through the plate, no IMS gasket.
+# Use the SV Microwave drilling dimensions from Tracker drawing 114.
+alt = p
+for s in SIDES:
+    alt = alt - cyl(3.30, -1, T + 1, s * NX)
+    for dx in (-4.32, 4.32):
+        for dy in (-4.32, 4.32):
+            alt = alt - cyl(1.35, -1, T + 1, s * NX + dx, dy, 48)
+assert tm(alt).is_volume and tm(alt).euler_number == -28
 for s in SIDES:
     p = p - cyl(HOLE_R, -1, T + 1, s * NX, 0)
     for x, y in PAIRS: p = p - cyl(THRU_R, -1, T + 1, s * NX + x, y, 48)
 os.makedirs(FILES, exist_ok=True); os.makedirs(MODELS, exist_ok=True)
+write(f'{FILES}/hammond1455J_endplate_top_SMA-PWR-SMA_Amphenol.stl', alt)
 write(f'{FILES}/hammond1455J_endplate_top_SMA-PWR-SMA.stl', p)
 g = chamfered(FLANGE, FL_CH, 0, GASK_T) - cyl(HOLE_R, -1, 2)
 for x, y in PAIRS: g = g - cyl(THRU_R, -1, 2, x, y, 48)

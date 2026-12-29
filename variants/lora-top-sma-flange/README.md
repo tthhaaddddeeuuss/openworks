@@ -22,6 +22,16 @@ The K-2145 is a ready-made cable assembly. Each one is:
 | [Inside](images/02-inside.png) | The box cut 6 mm from its end: the nuts and the jacks' rear barrels |
 | [Parts](images/03-parts.png) | The left jack pulled apart along its axis, in assembly order |
 
+## Twin Amphenol option
+
+For two removable leads, use two **[Amphenol SV Microwave M55339/28-30002](https://www.svmicrowave.com/sma-female-flange-mount-adapter-4-hole)** adapters in place of the IMS assemblies. Both mount from the front. The pictures, drawing 112 and IMS assembly instructions below show the original cable jacks.
+
+1. Print the [twin Amphenol plate](files/hammond1455J_endplate_top_SMA-PWR-SMA_Amphenol.stl). The centres stay at X ±22.8 mm. Each adapter needs a Ø6.60 mm opening and four Ø2.70 mm holes on an 8.64 mm square. The IMS plate and gaskets have Ø4.20 mm openings.
+2. Pass the longer barrel of each adapter through from outside. Seat both flanges directly on the 3 mm plate. Use four M2.5 × 8 socket heads per flange. Turn a flat of each 5 mm hex nut towards the barrel inside.
+3. Connect a separate SMA male to U.FL lead to each inner socket. See [wiring](#assembly) for the two board connections.
+
+The model leaves at least 2.78 mm between the nuts and the extrusion and 3.76 mm to the bezel. Check a trial print before assembly. See the [adapter drawing](https://www.svmicrowave.com/Attachment/DownloadFile?downloadId=8038&productId=2899) and [STEP](https://www.svmicrowave.com/Attachment/DownloadFile?downloadId=8039&productId=2899).
+
 ## Can it use the TNC plate?
 
 No. The two flanges differ, and so do the plates:
@@ -136,7 +146,7 @@ Print it like the other plates:
 
 | Path | What |
 |---|---|
-| `files/` | The plate and the gasket to print, STL in mm, outside face down |
+| `files/` | The IMS plate and gasket or the twin Amphenol plate, STL in mm, outside face down |
 | `models/` | The plate, the box's corner screws and a capped 6 mm slice of the box's end, in box coordinates; the jack's parts (body, insulator, contact, gasket, screws, nuts) in the jack's own x and y, placed at x ±22.8 by the 3D views; `dims.json` holds the key sizes |
 | `models/IMS_3924.42.2418.01_SMA_jack.stl` | The jack on its own, as drawn: axis on z, the flange's back face (the panel face) at z 0, the front at +9.35 mm |
 | `images/` | The pictures above, at 2× |

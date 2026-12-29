@@ -1,4 +1,4 @@
-"""Generate Tracker OW-1455J-114 index 02. Millimetres, front at Z=0, +Z out, X right."""
+"""Generate Tracker OW-1455J-114 index 03. Millimetres, front at Z=0, +Z out, X right."""
 from pathlib import Path
 from math import radians, tan
 import cadquery as cq
@@ -6,12 +6,12 @@ import cadquery as cq
 HERE = Path(__file__).resolve().parent
 STEM = HERE.parent / 'files' / 'hammond1455J_endplate_top_N-PWR-SMA'
 T = 3.0
-N, SW, SMA = -17.65, 4.85, 27.35
+N, SW, SMA = -21.0, 2.75, 26.5
 SIGNS = (-1, 1)
 CORNERS = [(i*35.01, j*9.51) for i in SIGNS for j in SIGNS]
-# Both flanges on the outside. Use QAXIAL N-SMA46-01's panel cutout,
-# not the Ø3.5 holes on the connector itself. The SMA uses Z029.
-MOUNTS = [(N, 12.5, 18.2, 3.6), (SMA, 6.5, 8.6, 2.7)]
+# IMS N jack with its extended dielectric and Amphenol SMA adapter,
+# both mounted from outside. Pitches are centre-to-centre, in mm.
+MOUNTS = [(N, 4.3, 12.7, 3.4), (SMA, 6.6, 8.64, 2.7)]
 CSK = (3 - 1.85) / tan(radians(41))
 
 
